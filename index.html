@@ -7,7 +7,7 @@
 <meta name="description" content="서울 중랑구 중랑역로 220, 참포도나무교회. 주일예배 오전 11:00. 대한예수교장로회(백석) 담임목사 오국희. 이번 주 주보와 예배 안내, 오시는 길.">
 <meta name="theme-color" content="#F8F6F1">
 <meta property="og:title" content="참포도나무교회 · 담임목사 오국희">
-<meta property="og:description" content="나는 포도나무요 너희는 가지라 — 주일예배 오전 11:00, 먹골역 7번 출구 도보 7분.">
+<meta property="og:description" content="나는 포도나무요 너희는 가지라 — 주일예배 오전 11:00, 먹골역 7번 출구 도보 약 5~7분.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lessil.github.io/truevinechurch/">
 <meta property="og:image" content="https://lessil.github.io/truevinechurch/assets/hero-cover.jpg">
@@ -91,7 +91,7 @@
             </span>
             <span class="f-txt">
               <span class="f-key">오시는 길</span>
-              <span class="f-val">먹골역 7번 출구 <b>도보 7분</b></span>
+              <span class="f-val">먹골역 7번 출구 <b>도보 약 5~7분</b></span>
             </span>
           </div>
         </div>
@@ -412,18 +412,6 @@
           <p class="s-note">교회를 처음 찾은 분들을 위한 자리</p>
         </li>
 
-        <li class="service">
-          <div class="s-top">
-            <span class="s-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 6.6C10.2 5.3 7.9 4.9 5 5.1v12.2c2.9-.2 5.2.2 7 1.5 1.8-1.3 4.1-1.7 7-1.5V5.1c-2.9-.2-5.2.2-7 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 6.6v12.2" stroke="currentColor" stroke-width="1.4"/></svg>
-            </span>
-            <span class="s-tag" hidden></span>
-            <span class="s-day">Sunday</span>
-          </div>
-          <p class="s-time"><b class="num">14:30</b><em>오후</em></p>
-          <h3 class="s-name">초등부</h3>
-          <p class="s-note">예배 후 말씀과 나눔</p>
-        </li>
 
         <li class="service" data-day="4" data-tag="오늘 상담">
           <div class="s-top">
@@ -451,12 +439,14 @@
         </div>
       </div>
 
-      <div class="directions-grid">
-        <div class="address-block">
+      <div class="address-card">
+        <div class="addr-main">
           <p class="a-label">Address</p>
           <p class="address-text" id="churchAddress">서울특별시 중랑구<br>중랑역로 <span class="num">220</span></p>
-          <p class="address-sub">지하철 <span class="num">7</span>호선 <strong>먹골역 <span class="num">7</span>번 출구</strong>에서 도보 약 <span class="num">7</span>분</p>
+          <p class="address-sub">지하철 <span class="num">7</span>호선 <strong>먹골역 <span class="num">7</span>번 출구</strong>에서 도보 약 <span class="num">5</span>~<span class="num">7</span>분</p>
+        </div>
 
+        <div class="addr-side">
           <div class="address-actions">
             <button class="btn btn--dark btn--sm" type="button" id="copyAddress" data-address="서울특별시 중랑구 중랑역로 220">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" stroke="currentColor" stroke-width="1.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -474,113 +464,95 @@
           <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
 
           <ul class="contact-list">
-            <li><a href="tel:01048180424"><span>TEL</span><span class="num">010-4818-0424</span></a></li>
+            <li><a href="tel:01048180424"><span>Tel</span><span class="num">010-4818-0424</span></a></li>
             <li><a href="mailto:yjkh0226@hanmail.net"><span>E-mail</span>yjkh0226@hanmail.net</a></li>
           </ul>
         </div>
+      </div>
 
+      <div class="dir-detail">
+        <!-- 약도 -->
+        <figure class="map-card">
+          <div class="map-head">
+            <p class="map-kicker">Map</p>
+            <h3 class="map-title">약도</h3>
+            <p class="map-sub">먹골역 <span class="num">7</span>번 출구에서 도보 약 <span class="num">5</span>~<span class="num">7</span>분</p>
+          </div>
+
+          <div class="map-frame">
+          <svg class="map-svg" viewBox="0 0 500 480" role="img" aria-labelledby="mapSvgTitle">
+            <title id="mapSvgTitle">약도 — 먹골역 7번 출구에서 동일로를 따라 약 33m 직진, 먹골역교차로에서 왼쪽 동일로163길로 약 120m, 중랑역로에서 오른쪽으로 약 130m 올라가면 오른편에 참포도나무교회(중랑역로 220). 도보 약 5~7분</title>
+            <rect x="0" y="0" width="500" height="480" fill="#FAF7F0"/>
+            <g fill="#F0EADA">
+              <rect x="-30" y="54" width="96" height="120" rx="10" transform="rotate(-8.4 18 114)"/>
+              <rect x="-30" y="196" width="96" height="130" rx="10" transform="rotate(-8.4 18 261)"/>
+              <rect x="-30" y="350" width="106" height="152" rx="10" transform="rotate(-8.4 23 426)"/>
+              <rect x="138" y="106" width="196" height="196" rx="10" transform="rotate(-8.4 236 204)"/>
+              <rect x="448" y="80" width="90" height="150" rx="10" transform="rotate(-8.4 493 155)"/>
+              <rect x="454" y="258" width="90" height="120" rx="10" transform="rotate(-8.4 499 318)"/>
+            </g>
+            <g fill="#E8EEDF">
+              <rect x="150" y="220" width="92" height="66" rx="9" transform="rotate(-8.4 196 253)"/>
+              <rect x="-16" y="270" width="70" height="76" rx="9" transform="rotate(-8.4 19 308)"/>
+            </g>
+            <g stroke-linecap="butt">
+            <line x1="339.0" y1="-30" x2="474.0" y2="510" stroke="#DCD2BA" stroke-width="62"/>
+            <line x1="339.0" y1="-30" x2="474.0" y2="510" stroke="#EFE7D2" stroke-width="56"/>
+            <line x1="69.8" y1="-30" x2="149.1" y2="510" stroke="#DCD2BA" stroke-width="39"/>
+            <line x1="69.8" y1="-30" x2="149.1" y2="510" stroke="#EFE7D2" stroke-width="34"/>
+            <line x1="480" y1="294.5" x2="96" y2="343.5" stroke="#DCD2BA" stroke-width="20"/>
+            <line x1="480" y1="294.5" x2="96" y2="343.5" stroke="#FBF8F0" stroke-width="16"/>
+            </g>
+            <line x1="339.0" y1="-30" x2="474.0" y2="510" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="16 14" opacity="0.9"/>
+            <line x1="69.8" y1="-30" x2="149.1" y2="510" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.9"/>
+            <line x1="317.0" y1="-30" x2="452.0" y2="510" stroke="#8C9440" stroke-width="5" opacity="0.6"/>
+            <path d="M 400 360 L 390 312 L 147 343 L 112 80" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <path d="M 400 360 L 390 312 L 147 343 L 112 80" fill="none" stroke="#B89352" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 13"/>
+            <path d="M 278.5 322.5 l -15 5 l 14.4 5.4 z" fill="#FFFFFF" stroke="#B89352" stroke-width="1.2"/>
+            <path d="M 132.5 203.5 l -7 -13 l 10.4 1.6 z" fill="#FFFFFF" stroke="#B89352" stroke-width="1.2"/>
+            <circle cx="400" cy="360" r="8.5" fill="#1B3B2B" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="112" cy="106" r="44" fill="#1B3B2B" opacity="0.05"/>
+            <path d="M112 86 C 97 66 86 55 86 36 a 26 26 0 1 1 52 0 c 0 19 -11 30 -26 50 z" fill="#1B3B2B" stroke="#FAF7F0" stroke-width="4.5"/>
+            <rect x="109.4" y="20" width="5.2" height="20" fill="#D9BC7E"/>
+            <rect x="102.4" y="27" width="19.2" height="5.2" fill="#D9BC7E"/>
+            <circle cx="420.0" cy="382" r="10.5" fill="#FFFFFF" stroke="#7C8531" stroke-width="3.6"/>
+            <text x="420.0" y="386.4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#616A16">7</text>
+            <text transform="rotate(-76 389.0 170)" x="389.0" y="170" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="3.5" fill="#8A8472" stroke="#FAF7F0" stroke-width="4.5" paint-order="stroke">동일로</text>
+            <text transform="rotate(-81.6 105.8 215)" x="105.8" y="215" text-anchor="middle" font-size="15.5" font-weight="600" letter-spacing="3" fill="#8A8472" stroke="#FAF7F0" stroke-width="4.5" paint-order="stroke">중랑역로</text>
+            <text transform="rotate(-7.3 300 301.5)" x="300" y="301.5" text-anchor="middle" font-size="13.5" font-weight="600" letter-spacing="1.2" fill="#8A8472" stroke="#FAF7F0" stroke-width="4.5" paint-order="stroke">동일로163길</text>
+            <circle cx="423" cy="310" r="3.6" fill="#B89352"/>
+            <text x="402" y="288" text-anchor="end" font-size="12.5" font-weight="700" fill="#55524A" stroke="#FAF7F0" stroke-width="3.5" paint-order="stroke">먹골역교차로</text>
+            <rect x="236" y="350" width="146" height="30" rx="15" fill="#FFFFFF" stroke="#1B3B2B" stroke-width="1.6"/>
+            <text x="309" y="370" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1B3B2B">먹골역 7번 출구</text>
+            <text x="414.0" y="410" text-anchor="end" font-size="11" font-weight="700" fill="#6B7418" letter-spacing="0.6" stroke="#FAF7F0" stroke-width="3.5" paint-order="stroke">7호선</text>
+            <text x="138" y="64" font-size="21" font-weight="800" fill="#16271F">참포도나무교회</text>
+            <text x="138" y="86" font-size="14" font-weight="600" fill="#55524A">중랑역로 <tspan class="num">220</tspan></text>
+            <rect x="150" y="112" width="148" height="34" rx="17" fill="#1B3B2B"/>
+            <text x="224" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#F5F1E7">도보 약 5~7분</text>
+            <circle cx="30" cy="440" r="17" fill="#FFFFFF" stroke="#E1D8C2" stroke-width="1.4"/>
+            <path d="M30 428 l 6.5 14 h -13 z" fill="#B89352"/>
+            <text x="30" y="455" text-anchor="middle" font-size="9.5" font-weight="700" fill="#857F6C">N</text>
+          </svg>
+          </div>
+
+          <figcaption class="map-caption">카카오맵 도보 길안내를 바탕으로 실제 길 모양대로 그린 약도입니다. 거리와 축척은 실제와 조금 다를 수 있습니다.</figcaption>
+        </figure>
+
+        <!-- 도보 길안내 -->
         <div class="walk-block">
           <div class="walk-head">
             <p class="w-label">How to come</p>
-            <h3>먹골역 <span class="num">7</span>번 출구에서<br>도보 <span class="num">7</span>분</h3>
+            <h3>먹골역 <span class="num">7</span>번 출구에서<br>도보 약 <span class="num">5</span>~<span class="num">7</span>분</h3>
           </div>
           <ol class="steps">
-            <li><span class="sn num">01</span><span><span class="num">7</span>호선 먹골역 <span class="num">7</span>번 출구로 나옵니다.</span></li>
-            <li><span class="sn num">02</span><span>중랑역로를 따라 교회 방향으로 올라옵니다.</span></li>
-            <li><span class="sn num">03</span><span>왼쪽 길로 꺾으면 참포도나무교회가 나옵니다.</span></li>
+            <li><span class="sn num">01</span><span><span class="num">7</span>호선 먹골역 <span class="num">7</span>번 출구로 나와 <strong>먹골역교차로</strong> 방향으로 직진합니다.</span></li>
+            <li><span class="sn num">02</span><span>교차로에서 좌회전해 <strong>동일로163길</strong>을 따라 직진합니다.</span></li>
+            <li><span class="sn num">03</span><span><strong>중랑역로</strong>에서 우회전해 조금 올라오면 오른편에 참포도나무교회가 나옵니다.</span></li>
             <li><span class="sn num">04</span><span>주차 공간이 좁으니 가급적 대중교통을 이용해 주세요.</span></li>
           </ol>
           <p class="walk-quote">“오늘도 이 길로 오셔서<br>주님의 은혜를 함께 나누시길 바랍니다.”</p>
         </div>
       </div>
-
-      <!-- 약도 — 종이 주보의 지형을 홈페이지 색으로 다시 그린 벡터 지도 -->
-      <figure class="map-card">
-        <div class="map-head">
-          <p class="map-kicker">Map</p>
-          <h3 class="map-title">약도</h3>
-          <p class="map-sub">먹골역 <span class="num">7</span>번 출구에서 도보 약 <span class="num">7</span>분</p>
-        </div>
-
-        <div class="map-frame">
-          <svg class="map-svg" viewBox="0 0 460 620" role="img" aria-labelledby="mapSvgTitle">
-            <title id="mapSvgTitle">약도 — 먹골역 7번 출구에서 동일로를 따라 북쪽으로 조금 올라가, 중랑역로에서 왼쪽으로 꺾어 참포도나무교회(중랑역로 220)까지 도보 약 7분</title>
-
-            <!-- 바탕 -->
-            <rect x="0" y="0" width="460" height="620" fill="#FAF7F0"/>
-
-            <!-- 블록(건물·주거 구역) — 장식용, 글자 없는 면 -->
-            <rect x="22" y="372" width="152" height="96" rx="10" fill="#F1EBDD"/>
-            <rect x="22" y="486" width="152" height="108" rx="10" fill="#E9EFE0"/>
-            <rect x="192" y="372" width="112" height="120" rx="10" fill="#F1EBDD"/>
-            <rect x="22" y="160" width="96" height="112" rx="10" fill="#F1EBDD"/>
-
-            <!-- 도로: 중랑역로(가로) · 동일로(세로) -->
-            <rect x="0" y="302" width="382" height="54" fill="#E6DFCD" stroke="#D9D0BA" stroke-width="1.5"/>
-            <rect x="318" y="0" width="64" height="620" fill="#E6DFCD" stroke="#D9D0BA" stroke-width="1.5"/>
-            <line x1="0" y1="329" x2="318" y2="329" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="18 14"/>
-            <line x1="350" y1="0" x2="350" y2="302" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="18 14"/>
-            <line x1="350" y1="356" x2="350" y2="620" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="18 14"/>
-
-            <!-- 7호선 -->
-            <line x1="372" y1="620" x2="372" y2="0" stroke="#8C9440" stroke-width="5" opacity="0.55"/>
-
-            <!-- 도로 이름 -->
-            <text x="96" y="339" text-anchor="middle" font-size="20" font-weight="600" letter-spacing="2.5" fill="#857F6C">중랑역로</text>
-            <rect x="321" y="36" width="58" height="30" rx="9" fill="#FFFFFF" opacity="0.92"/>
-            <text x="350" y="57" text-anchor="middle" font-size="16.5" font-weight="600" letter-spacing="0.5" fill="#6E6A5E">동일로</text>
-
-            <!-- 먹골역 -->
-            <circle cx="372" cy="545" r="13" fill="#FFFFFF" stroke="#7C8531" stroke-width="4"/>
-            <text x="372" y="551" text-anchor="middle" font-size="14" font-weight="700" fill="#616A16">7</text>
-            <text x="306" y="553" text-anchor="end" font-size="26" font-weight="700" fill="#16271F">먹골역</text>
-            <text x="372" y="580" text-anchor="middle" font-size="15" font-weight="600" fill="#6B7418">7호선</text>
-
-            <!-- 7번 출구 · 이마트24 -->
-            <rect x="206" y="452" width="104" height="32" rx="16" fill="#FFFFFF" stroke="#1B3B2B" stroke-width="1.6"/>
-            <text x="258" y="475" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1B3B2B">7번 출구</text>
-            <circle cx="388" cy="449" r="4.5" fill="#6E9A5B"/>
-            <text x="398" y="455" font-size="14.5" font-weight="600" fill="#55524A">이마트24</text>
-
-            <!-- 도보 경로 -->
-            <polyline points="310,468 310,329 208,329 208,302" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="310,468 310,329 208,329 208,302" fill="none" stroke="#B89352" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 15"/>
-            <circle cx="310" cy="468" r="8" fill="#B89352" stroke="#FFFFFF" stroke-width="3"/>
-            <path d="M304 414 l 6 -12 6 12 z" fill="#B89352"/>
-            <path d="M262 323 l -12 6 12 6 z" fill="#B89352"/>
-
-            <!-- 도보 시간 배지 -->
-            <line x1="232" y1="398" x2="304" y2="398" stroke="#B89352" stroke-width="1.6" stroke-dasharray="3 5" opacity="0.85"/>
-            <rect x="92" y="380" width="140" height="36" rx="18" fill="#1B3B2B"/>
-            <text x="162" y="405" text-anchor="middle" font-size="17.5" font-weight="700" fill="#F5F1E7">도보 약 7분</text>
-
-            <!-- 교회 -->
-            <circle cx="208" cy="250" r="46" fill="#1B3B2B" opacity="0.06"/>
-            <path d="M208 304 C 192 282 180 270 180 250 a 28 28 0 1 1 56 0 c 0 20 -12 32 -28 54 z" fill="#1B3B2B" stroke="#FAF7F0" stroke-width="4"/>
-            <rect x="205.5" y="233" width="5" height="19" fill="#D9BC7E"/>
-            <rect x="199" y="240" width="18" height="5" fill="#D9BC7E"/>
-            <text x="208" y="180" text-anchor="middle" font-size="26.5" font-weight="700" fill="#16271F">참포도나무교회</text>
-            <text x="208" y="204" text-anchor="middle" font-size="16.5" font-weight="600" fill="#55524A">중랑역로 220</text>
-
-            <!-- 방위 -->
-            <circle cx="432" cy="34" r="18" fill="#FFFFFF" stroke="#E1D8C2" stroke-width="1.4"/>
-            <path d="M432 21 l 7 15 h -14 z" fill="#B89352"/>
-            <text x="432" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#857F6C">N</text>
-          </svg>
-        </div>
-
-        <div class="map-actions">
-          <a class="btn btn--line btn--sm map-btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%A4%91%EB%9E%91%EC%97%AD%EB%A1%9C%20220" target="_blank" rel="noopener noreferrer">
-            <span class="map-ico map-ico--kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8c-5 0-9 3.2-9 7.2 0 2.6 1.7 4.9 4.3 6.2l-1 3.9 4.2-2.6c.5.1 1 .1 1.5.1 5 0 9-3.2 9-7.4s-4-7.4-9-7.4z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--map-badge)"/></svg></span>
-            카카오맵
-          </a>
-          <a class="btn btn--line btn--sm map-btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%A4%91%EB%9E%91%EC%97%AD%EB%A1%9C%20220" target="_blank" rel="noopener noreferrer">
-            <span class="map-ico map-ico--naver" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.4c-.3 0-.6-.1-.8-.4C9.8 19.2 4 12.4 4 9.4a8 8 0 1 1 16 0c0 3-5.8 9.8-7.2 11.6-.2.3-.5.4-.8.4z" fill="currentColor"/><circle cx="12" cy="9.4" r="2.9" fill="var(--map-badge)"/></svg></span>
-            네이버지도
-          </a>
-        </div>
-        <figcaption class="map-caption">종이 주보의 약도를 홈페이지 색으로 다시 그렸습니다. 실제 거리·축척과는 다릅니다.</figcaption>
-      </figure>
     </div>
   </section>
 </main>
@@ -598,7 +570,7 @@
 
       <div class="footer-col">
         <h4>오시는 길</h4>
-        <p>서울특별시 중랑구 중랑역로 <span class="num">220</span><br>먹골역 <span class="num">7</span>번 출구 도보 <span class="num">7</span>분</p>
+        <p>서울특별시 중랑구 중랑역로 <span class="num">220</span><br>먹골역 <span class="num">7</span>번 출구 도보 약 <span class="num">5</span>~<span class="num">7</span>분</p>
       </div>
 
       <div class="footer-col">
