@@ -481,85 +481,10 @@ h2.section-title {
   margin-top: clamp(28px, 3.2vw, 38px);
 }
 
-/* ---------- Quick 4 cards ---------- */
-.quick { background: var(--cream); padding-block: clamp(30px, 3.6vw, 46px) 0; }
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 18px);
-}
-.quick-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  min-height: 176px;
-  padding: clamp(20px, 2.1vw, 26px);
-  background: var(--white);
-  border: 1px solid var(--line-soft);
-  border-top: 3px solid rgba(184, 147, 82, 0.55);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.q-body { display: flex; flex-direction: column; gap: 4px; }
-.quick-card::after {
-  content: "";
-  position: absolute;
-  top: clamp(20px, 2.1vw, 26px);
-  right: clamp(20px, 2.1vw, 26px);
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: rgba(27, 59, 43, 0.07);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B3B2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M12 6l6 6-6 6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 15px 15px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-.quick-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--sh-lift);
-  border-color: rgba(184, 147, 82, 0.5);
-  border-top-color: var(--gold);
-}
-.quick-card:hover::after { background-color: rgba(184, 147, 82, 0.18); transform: translateX(2px); }
-.quick-card--jubo { background: linear-gradient(168deg, #FFFFFF 0%, #FBF7EE 100%); }
-
-.q-ico {
-  display: grid; place-items: center;
-  width: 44px; height: 44px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(27, 59, 43, 0.1);
-  border-radius: 13px;
-  background: linear-gradient(160deg, #F7F5EE 0%, #EBF0E6 100%);
-  color: var(--forest);
-}
-.q-ico svg { width: 23px; height: 23px; }
-.q-key {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--gold-ink);
-}
-.q-val {
-  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-.q-val b { font-weight: 800; }
-.q-val--tel { white-space: nowrap; }
-.q-note {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-3);
-}
-
 /* ---------- Motto ---------- */
 .motto {
-  margin-top: clamp(30px, 3.6vw, 46px);
+  /* 히어로 바로 뒤에 이어지는 표어 띠 — 사이 여백 없이 한 덩어리로 */
+  margin-top: 0;
   background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F4 100%);
   border-block: 1px solid var(--line-soft);
 }
@@ -822,6 +747,354 @@ h2.section-title {
   color: var(--text-2);
 }
 .print-note svg { width: 16px; height: 16px; flex: none; margin-top: 5px; color: var(--gold-ink); }
+
+/* ---------- Web bulletin (v4.1 · 반응형 텍스트 주보) ---------- */
+/* 어르신 기준: 본문 17px 이상 · 예배 순서 18px · 줄간격 1.7 이상 */
+.head-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.webjubo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 2.2vw, 28px);
+  margin-top: clamp(22px, 2.6vw, 32px);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--ink);
+}
+
+.wj-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+}
+
+/* ----- 1면 표지 ----- */
+.wj-cover {
+  padding: clamp(22px, 2.4vw, 30px) clamp(22px, 2.6vw, 32px) clamp(20px, 2.2vw, 26px);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(184, 147, 82, 0.24) 0%, transparent 58%),
+    linear-gradient(158deg, #24492F 0%, var(--forest) 42%, var(--forest-deep) 100%);
+  color: var(--on-dark);
+}
+.wj-cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.wj-vol { font-size: 0.875rem; font-weight: 600; color: var(--gold-pale); letter-spacing: 0.01em; }
+.wj-dot {
+  display: inline-block;
+  width: 3px; height: 3px;
+  margin: 0 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 4px;
+}
+.wj-cover-date { font-size: 0.875rem; font-weight: 600; color: var(--on-dark); }
+.wj-church {
+  margin-top: clamp(12px, 1.6vw, 18px);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: #FFFDF8;
+}
+.wj-pastor { margin-top: 6px; font-size: 1.0625rem; font-weight: 600; color: var(--gold-pale); }
+
+.wj-motto {
+  margin-top: clamp(16px, 1.8vw, 20px);
+  padding: 15px 17px 17px;
+  border: 1px solid rgba(201, 168, 99, 0.36);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.05);
+}
+.wj-motto-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wj-motto-label { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold-pale); }
+.wj-motto-ref { font-size: 0.8125rem; font-weight: 600; color: rgba(245, 241, 231, 0.78); }
+.wj-motto-text {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.92;
+  color: #F8F4EA;
+}
+
+/* ----- 본문 공통 ----- */
+.wj-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.2vw, 26px);
+  padding: clamp(22px, 2.6vw, 30px);
+}
+.wj-h-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.wj-h {
+  position: relative;
+  padding-left: 13px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.wj-h::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.46em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.wj-h--gold { color: var(--gold-ink); }
+.wj-en {
+  flex: none;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+.wj-ref { font-size: 0.875rem; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.wj-ref-strong { font-size: 0.9375rem; font-weight: 700; color: var(--forest); white-space: nowrap; }
+
+.wj-lead { margin-top: 12px; font-size: 1.0625rem; line-height: 1.85; color: var(--text-2); }
+
+.wj-news { margin-top: 16px; display: flex; flex-direction: column; gap: 11px; }
+.wj-news li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.0625rem; line-height: 1.65; }
+.wj-n {
+  flex: none;
+  min-width: 26px;
+  padding-top: 1px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+
+.wj-serving {
+  margin-top: 18px;
+  padding: 14px 16px 15px;
+  border: 1px solid rgba(184, 147, 82, 0.24);
+  border-radius: 12px;
+  background: var(--cream-2);
+}
+.wj-serving-key { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.05em; color: var(--gold-ink); }
+.wj-serving-name { margin-top: 3px; font-size: 1.1875rem; font-weight: 700; color: var(--ink); }
+.wj-serving-note { margin-top: 3px; font-size: 1rem; line-height: 1.65; color: var(--text-2); }
+.wj-sep { margin: 0 7px; color: var(--gold-ink); }
+
+.wj-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.wj-block--soft {
+  padding: 16px 16px 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #FBFAF6;
+}
+.wj-block--soft .wj-h { font-size: 1.0625rem; }
+.wj-block--soft .wj-en { font-size: 0.625rem; letter-spacing: 0.12em; }
+
+.wj-prayers { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+.wj-prayers li { display: flex; gap: 9px; align-items: flex-start; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+.wj-key {
+  flex: none;
+  min-width: 36px;
+  padding: 2px 7px 3px;
+  border-radius: 6px;
+  background: rgba(184, 147, 82, 0.15);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--gold-ink);
+}
+
+.wj-badge {
+  flex: none;
+  padding: 2px 9px 3px;
+  border-radius: var(--r-pill);
+  background: rgba(184, 147, 82, 0.16);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+.wj-duty { margin-top: 10px; }
+.wj-duty li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.wj-duty li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.wj-week { flex: none; width: 30px; font-size: 0.875rem; font-weight: 700; color: var(--gold-ink); padding-top: 3px; }
+.wj-vision { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.wj-vision-key { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold-ink); }
+.wj-vision-text { margin-top: 3px; font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
+
+/* ----- 2면 예배 순서 ----- */
+.wj-page--2 { padding: clamp(22px, 2.6vw, 30px); }
+.wj-head2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.wj-head2-brand { font-family: var(--serif); font-size: 1.0625rem; font-weight: 700; color: var(--forest); }
+.wj-head2-meta { font-size: 0.875rem; font-weight: 600; color: var(--text-2); }
+.wj-title2 {
+  margin-top: clamp(16px, 1.8vw, 20px);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.wj-title2-meta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 9px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.wj-title2-meta b { font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
+.wj-vbar { width: 1px; height: 15px; background: rgba(22, 22, 26, 0.22); }
+
+.wj-order-block {
+  margin-top: 18px;
+  padding: 15px 18px 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #FBFAF6;
+}
+.wj-legend { flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.wj-glyph { margin-right: 5px; font-size: 0.82em; color: var(--gold-ink); }
+.wj-order { margin-top: 4px; }
+.wj-order li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.wj-order li:last-child { border-bottom: 0; }
+.wj-o-label { min-width: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.55; color: var(--ink); }
+.wj-o-who { flex: none; font-size: 1rem; font-weight: 500; color: var(--text-2); }
+.wj-song { margin-left: 3px; font-size: 0.9375rem; font-weight: 500; color: var(--text-3); }
+.wj-order li.is-sermon {
+  margin: 5px 0;
+  padding: 13px 15px;
+  border-bottom: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--forest) 0%, #23452F 100%);
+}
+.wj-order li.is-sermon .wj-o-label { color: #FFFDF8; }
+.wj-order li.is-sermon .wj-o-label b { font-weight: 700; }
+.wj-order li.is-sermon .wj-o-who { color: var(--gold-pale); }
+.wj-order li.is-sermon .wj-glyph { color: var(--gold-pale); }
+
+.wj-text {
+  margin-top: 18px;
+  padding: 15px 18px 18px;
+  border: 1px solid rgba(184, 147, 82, 0.3);
+  border-left: 4px solid var(--gold);
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(180deg, #FBF8F2 0%, #F7F4EC 100%);
+}
+.wj-text p { margin-top: 10px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.95; color: var(--ink); }
+
+.wj-med {
+  margin-top: 16px;
+  padding: 15px 18px 18px;
+  border: 1px solid rgba(27, 59, 43, 0.09);
+  border-radius: 12px;
+  background: var(--sage);
+}
+.wj-med p { margin-top: 10px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.9; color: var(--ink); }
+
+.wj-closing {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--forest);
+}
+.wj-closing cite {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-ink);
+}
+
+/* ----- 하단 예배 안내 · 오시는 길 ----- */
+.wj-band {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(18px, 2.6vw, 40px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(22px, 2.6vw, 34px);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(110% 130% at 92% 0%, rgba(184, 147, 82, 0.2) 0%, transparent 58%),
+    linear-gradient(150deg, #24492F 0%, var(--forest) 45%, var(--forest-deep) 100%);
+  color: var(--on-dark);
+  box-shadow: var(--sh-card);
+}
+.wj-band-col { min-width: 0; }
+.wj-band-h { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.05em; color: var(--gold-pale); }
+.wj-band-h span { margin-left: 9px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; color: rgba(245, 241, 231, 0.55); }
+.wj-band-list { margin-top: 12px; display: grid; gap: 2px; }
+.wj-band-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+}
+.wj-band-list div:last-child { border-bottom: 0; }
+.wj-band-list dt { font-weight: 500; color: rgba(245, 241, 231, 0.76); }
+.wj-band-list dd { font-weight: 700; color: #FFFDF8; }
+.wj-band-addr { margin-top: 12px; font-size: 1.0625rem; font-weight: 600; line-height: 1.6; color: #FFFDF8; }
+.wj-band-sub { margin-top: 3px; font-size: 1rem; font-weight: 500; color: rgba(245, 241, 231, 0.8); }
+.wj-band-contact { margin-top: 7px; display: flex; align-items: baseline; gap: 10px; font-size: 1rem; }
+.wj-band-contact .k { flex: none; width: 58px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-pale); white-space: nowrap; }
+.wj-band-contact a { color: #FFFDF8; font-weight: 600; }
+.wj-band-contact a:hover { color: var(--gold-pale); }
+
+/* 화면에서는 그림 원본을 감춤 — 인쇄와 확대 뷰어에서만 사용 */
+.bulletin-print { display: none; }
 
 /* ---------- About ---------- */
 .about {
@@ -1330,11 +1603,6 @@ h2.section-title {
   .community-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 1024px) {
-  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .quick-card { min-height: 168px; }
-}
-
 @media (max-width: 980px) {
   html { scroll-padding-top: 132px; }
 
@@ -1433,6 +1701,9 @@ h2.section-title {
 @media (max-width: 900px) {
   /* 주보 두 장은 좁은 화면에서 한 장씩 — 글이 작아지지 않도록 */
   .bulletin-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* 웹 주보도 한 단으로 — 글씨 크기는 그대로 */
+  .webjubo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .wj-band { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 
 @media (max-width: 760px) {
@@ -1460,10 +1731,6 @@ h2.section-title {
   .hero-actions .btn { flex: 1 1 0; min-height: 54px; padding: 0 14px; font-size: 0.9375rem; }
   .hero-actions .btn svg { display: none; }
 
-  .quick { padding-top: 26px; }
-  .quick-card { min-height: 158px; padding: 18px; padding-bottom: 42px; }
-  .q-val { font-size: 1.3125rem; }
-  .q-note { font-size: 0.875rem; }
   .motto-inner { padding-block: 26px; }
   .motto-text { font-size: 1.0625rem; line-height: 1.92; }
 
@@ -1484,6 +1751,21 @@ h2.section-title {
   .bulletin-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .cap-title { font-size: 1.0625rem; }
   .cap-sub { font-size: 0.875rem; }
+
+  /* 웹 주보 — 모바일에서도 글씨를 줄이지 않음 */
+  .head-btns { flex-direction: column; align-items: stretch; width: 100%; }
+  .webjubo { margin-top: 20px; gap: 16px; font-size: 1.0625rem; }
+  .wj-cover { padding: 22px 20px 24px; }
+  .wj-church { font-size: 1.9rem; }
+  .wj-body { padding: 20px; gap: 20px; }
+  .wj-page--2 { padding: 20px; }
+  .wj-two { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .wj-o-label { font-size: 1.125rem; }
+  .wj-o-who { font-size: 1rem; }
+  .wj-order-block { padding: 15px 15px 6px; }
+  .wj-text, .wj-med { padding-left: 15px; padding-right: 15px; }
+  .wj-band { padding: 22px 20px; }
+  .wj-band-contact { flex-wrap: wrap; }
 
   .community { padding: 16px 18px; }
   .community h4 { margin-top: 8px; }
@@ -1510,27 +1792,8 @@ h2.section-title {
   .viewer-hint { display: none; }
 }
 
-/* 아주 좁은 화면(휴대전화): 핵심 4카드를 한 줄씩 큼직하게 */
+/* 아주 좁은 화면(휴대전화) */
 @media (max-width: 560px) {
-  .quick-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .quick-card {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 15px;
-    min-height: 0;
-    padding: 16px 52px 16px 16px;
-  }
-  .quick-card::after {
-    right: 16px;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-  .quick-card:hover::after { transform: translateY(-50%) translateX(2px); }
-  .q-ico { width: 42px; height: 42px; margin: 2px 0 0; }
-  .q-ico svg { width: 21px; height: 21px; }
-  .q-val { font-size: 1.3125rem; }
-  .q-note { font-size: 0.875rem; }
   .worship-band { flex-direction: column; gap: 8px; padding: 20px 18px; }
   .wb-text { text-wrap: balance; }
 }
@@ -1550,9 +1813,6 @@ h2.section-title {
 @media (max-width: 420px) {
   .hero h1 { font-size: 2.1rem; }
   .hero-actions .btn { font-size: 0.875rem; }
-  .quick-grid { gap: 10px; }
-  .quick-card { padding: 15px 48px 15px 15px; }
-  .q-ico { width: 38px; height: 38px; }
   .contact-list a { font-size: 1rem; }
   .s-time b { font-size: 1.9375rem; }
 }
@@ -1580,9 +1840,13 @@ h2.section-title {
   #jubo .container { max-width: none !important; padding: 0 !important; }
   #jubo .section-head,
   #jubo .sermon,
+  #jubo .webjubo,
   #jubo .bulletin-bar,
   #jubo .print-note,
   .skip-link { display: none !important; }
+
+  /* 인쇄는 기존처럼 주보 그림 1면·2면을 A4 두 장으로 */
+  .bulletin-print { display: block !important; margin: 0 !important; }
 
   .bulletin { margin-top: 0 !important; }
   .bulletin-grid {

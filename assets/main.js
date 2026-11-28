@@ -21,7 +21,7 @@
   var zoomOutBtn  = doc.getElementById('zoomOut');
   var closeBtn    = doc.getElementById('viewerClose');
   var pageBtns    = [].slice.call(doc.querySelectorAll('.page-btn'));
-  var openBtns    = [].slice.call(doc.querySelectorAll('.bulletin-thumb, .zoom-btn'));
+  var openBtns    = [].slice.call(doc.querySelectorAll('.bulletin-thumb, .zoom-btn, [data-open-viewer]'));
 
   var page = 1;
   var zoom = 1;
@@ -78,7 +78,7 @@
 
   openBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      openViewer(Number(btn.dataset.page) || 1, btn);
+      openViewer(Number(btn.dataset.page || btn.dataset.openViewer) || 1, btn);
     });
   });
 

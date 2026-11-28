@@ -101,55 +101,6 @@
     </div>
   </section>
 
-  <!-- ================= QUICK 4 ================= -->
-  <section class="quick" aria-label="주요 정보 바로가기">
-    <div class="container quick-grid">
-      <a class="quick-card" href="#worship">
-        <span class="q-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.4V12l3.1 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="q-body">
-          <span class="q-key">주일예배</span>
-          <span class="q-val">오전 <b>11:00</b></span>
-          <span class="q-note">10분 전부터 찬양으로 준비합니다</span>
-        </span>
-      </a>
-
-      <a class="quick-card" href="#directions">
-        <span class="q-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
-        </span>
-        <span class="q-body">
-          <span class="q-key">오시는 길</span>
-          <span class="q-val">먹골역 <b>7번 출구</b></span>
-          <span class="q-note">도보 약 7분 · 중랑역로 220</span>
-        </span>
-      </a>
-
-      <a class="quick-card" href="tel:01048180424">
-        <span class="q-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h2.2l1.6 4-1.9 1.4a11 11 0 0 0 5.7 5.7l1.4-1.9 4 1.6v2.2a2.5 2.5 0 0 1-2.7 2.5C10.3 18.4 5.6 13.7 4 6.2A2.5 2.5 0 0 1 6.5 3.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="q-body">
-          <span class="q-key">전화</span>
-          <span class="q-val q-val--tel num">010-4818-0424</span>
-          <span class="q-note">눌러서 바로 전화하실 수 있습니다</span>
-        </span>
-      </a>
-
-      <a class="quick-card quick-card--jubo" href="#jubo">
-        <span class="q-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h9.5L19 9v10.5H5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 4.5V9h5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="q-body">
-          <span class="q-key">이번 주 주보</span>
-          <span class="q-val"><b>11. 29</b> 주일</span>
-          <span class="q-note">제26권 48호 · 크게 보기</span>
-        </span>
-      </a>
-    </div>
-  </section>
-
   <!-- ================= MOTTO ================= -->
   <aside class="motto" aria-label="2026년 표어">
     <div class="container motto-inner">
@@ -171,13 +122,19 @@
           <h2 class="section-title" id="jubo-title">이번 주 주보</h2>
           <div class="head-actions">
             <p class="week-date"><b>2026. 11. 29</b> 주일예배</p>
-            <button class="btn btn--line btn--sm" type="button" id="printBulletin">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 14h10v6H7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              주보 인쇄 / PDF 저장
-            </button>
+            <div class="head-btns">
+              <button class="btn btn--dark btn--sm" type="button" data-open-viewer="1" id="openBulletinPicture">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.4" y="3" width="9.2" height="18" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M6 6.5H4.6v13.9h7.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 17.6h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                카톡 주보 그림 보기
+              </button>
+              <button class="btn btn--line btn--sm" type="button" id="printBulletin">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 14h10v6H7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                주보 인쇄 / PDF 저장
+              </button>
+            </div>
           </div>
         </div>
-        <p class="section-desc">이번 주 말씀과 예배 순서를 담았습니다. 주보 그림을 누르면 크게 확대해서 보실 수 있고, 필요하시면 인쇄하거나 PDF로 저장하실 수 있습니다.</p>
+        <p class="section-desc">이번 주 말씀과 예배 순서를 주보 그대로, 읽기 편한 큰 글씨로 담았습니다. 카톡으로 보내실 그림은 <strong>카톡 주보 그림 보기</strong>에서 크게 여실 수 있고, 필요하시면 인쇄하거나 PDF로 저장하실 수 있습니다.</p>
       </div>
 
       <!-- 이번 주 설교 -->
@@ -202,15 +159,157 @@
         </aside>
       </article>
 
-      <!-- 주보 이미지 -->
-      <div class="bulletin">
-        <div class="bulletin-bar">
-          <div class="bb-left">
-            <p class="bb-title">주보 <span class="num">2026. 11. 29</span> · 제<span class="num">26</span>권 <span class="num">48</span>호</p>
-            <p class="bb-note"><span class="num">1</span>면 소식·기도 / <span class="num">2</span>면 예배 순서 · 그림을 누르면 크게 볼 수 있습니다</p>
+      <!-- 웹 주보 (반응형 텍스트) -->
+      <div class="webjubo" id="webjubo">
+        <!-- ===== 1면 ===== -->
+        <article class="wj-page wj-page--1" aria-labelledby="wj1-title">
+          <header class="wj-cover">
+            <div class="wj-cover-top">
+              <p class="wj-vol">제<span class="num">26</span>권 <span class="num">48</span>호<span class="wj-dot" aria-hidden="true"></span>대한예수교장로회(백석)</p>
+              <p class="wj-cover-date"><span class="num">2026. 11. 29</span> 주일예배</p>
+            </div>
+            <h3 class="wj-church" id="wj1-title">참포도나무교회</h3>
+            <p class="wj-pastor">담임목사 오국희</p>
+
+            <div class="wj-motto">
+              <div class="wj-motto-head">
+                <span class="wj-motto-label">2026년 표어</span>
+                <span class="wj-motto-ref">골로새서 <span class="num">1:27</span></span>
+              </div>
+              <p class="wj-motto-text">“하나님이 그들로 하여금 이 비밀의 영광이 이방인 가운데 얼마나 풍성한지를 알게 하려 하심이라, 이 비밀은 너희 안에 계신 그리스도니 곧 영광의 소망이니라”</p>
+            </div>
+          </header>
+
+          <div class="wj-body">
+            <section class="wj-block" aria-labelledby="wj-news-title">
+              <div class="wj-h-row">
+                <h4 class="wj-h" id="wj-news-title">이 주의 교회소식</h4>
+                <span class="wj-en">CHURCH NEWS</span>
+              </div>
+              <p class="wj-lead">2026년 11월 마지막 주는 여기까지 인도하신 하나님의 은혜에 감사드리며, 지난날의 우리의 부족함과 연약함에도 불구하고 내 힘으로 살아온 것이 아니라 하나님의 은혜로 살아왔음에 감사드립니다.</p>
+
+              <ol class="wj-news">
+                <li><span class="wj-n num" aria-hidden="true">01</span><span>예배 시간 <span class="num">10</span>분 전에 찬양이 시작됩니다.</span></li>
+                <li><span class="wj-n num" aria-hidden="true">02</span><span>다음 주 기도 : 이성실 집사님</span></li>
+                <li><span class="wj-n num" aria-hidden="true">03</span><span>땅끝까지 복음 전파에 힘쓰는 교회가 됩시다.</span></li>
+                <li><span class="wj-n num" aria-hidden="true">04</span><span>브리스길라와 아굴라와 같은 신실한 <span class="num">12</span>가정을 세워주옵소서!</span></li>
+              </ol>
+
+              <div class="wj-serving">
+                <p class="wj-serving-key">안내 · 봉헌 위원</p>
+                <p class="wj-serving-name">이성실 집사</p>
+                <p class="wj-serving-note">새가족 모임 오후 <span class="num">2:00</span><span class="wj-sep" aria-hidden="true">·</span>초등부 오후 <span class="num">2:30</span></p>
+              </div>
+            </section>
+
+            <div class="wj-two">
+              <section class="wj-block wj-block--soft" aria-labelledby="wj-prayer-title">
+                <div class="wj-h-row">
+                  <h4 class="wj-h" id="wj-prayer-title">기도제목</h4>
+                  <span class="wj-en">PRAYER</span>
+                </div>
+                <ul class="wj-prayers">
+                  <li><span class="wj-key">예배</span><span>주의 영광 가득한 예배 되게 하옵소서!</span></li>
+                  <li><span class="wj-key">훈련</span><span>예수님을 닮게 하옵소서!</span></li>
+                  <li><span class="wj-key">교제</span><span>함께 나누고, 함께 성장하게 하옵소서!</span></li>
+                  <li><span class="wj-key">전도</span><span>한 영혼을 마음에 품고 기도하게 하옵소서!</span></li>
+                  <li><span class="wj-key">섬김</span><span>받은 은사대로 헌신하게 하옵소서!</span></li>
+                </ul>
+              </section>
+
+              <section class="wj-block wj-block--soft" aria-labelledby="wj-duty-title">
+                <div class="wj-h-row">
+                  <h4 class="wj-h" id="wj-duty-title">이달의 대표기도 봉사위원</h4>
+                  <span class="wj-badge num"><span class="num">11</span>월</span>
+                </div>
+                <ol class="wj-duty">
+                  <li><span class="wj-week num">1주</span><span>주명국 성도</span></li>
+                  <li><span class="wj-week num">2주</span><span>이성실 집사</span></li>
+                  <li><span class="wj-week num">3주</span><span>유형민 성도</span></li>
+                  <li><span class="wj-week num">4주</span><span>유영진 집사</span></li>
+                  <li><span class="wj-week num">5주</span><span>유혜민 집사</span></li>
+                </ol>
+                <div class="wj-vision">
+                  <p class="wj-vision-key">사명과 비전</p>
+                  <p class="wj-vision-text">예배 · 훈련 · 섬김 · 전도 · 선교공동체</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== 2면 ===== -->
+        <article class="wj-page wj-page--2" aria-labelledby="wj2-title">
+          <div class="wj-head2">
+            <p class="wj-head2-brand">참포도나무교회</p>
+            <p class="wj-head2-meta"><span class="num">2026. 11. 29</span> · 제<span class="num">26</span>권 <span class="num">48</span>호 · 주일</p>
+          </div>
+
+          <h3 class="wj-title2" id="wj2-title">주일 오전 예배</h3>
+          <p class="wj-title2-meta"><b>오전 <span class="num">11:00</span></b><span class="wj-vbar" aria-hidden="true"></span>인도 오국희 목사</p>
+
+          <section class="wj-order-block" aria-labelledby="wj-order-title">
+            <div class="wj-h-row">
+              <h4 class="wj-h" id="wj-order-title">예배 순서</h4>
+              <span class="wj-legend"><span class="wj-glyph" aria-hidden="true">❖</span>기립</span>
+            </div>
+            <ol class="wj-order">
+              <li><span class="wj-o-label">사도신경</span><span class="wj-o-who">다함께</span></li>
+              <li><span class="wj-o-label"><span class="wj-glyph" aria-hidden="true">❖</span>예배의 부름 <span class="wj-song">찬 <span class="num">428</span>장</span></span><span class="wj-o-who">다함께</span></li>
+              <li><span class="wj-o-label"><span class="wj-glyph" aria-hidden="true">❖</span>참회기도</span><span class="wj-o-who">다함께</span></li>
+              <li><span class="wj-o-label">찬양 <span class="wj-song">찬 <span class="num">137</span>장</span></span><span class="wj-o-who">다함께</span></li>
+              <li><span class="wj-o-label">대표기도</span><span class="wj-o-who">주명국 성도</span></li>
+              <li><span class="wj-o-label">성경봉독 <span class="wj-song">마 <span class="num">7:16-20</span></span></span><span class="wj-o-who">인도자</span></li>
+              <li class="is-sermon"><span class="wj-o-label">설교 <b>「아름다운 열매」</b></span><span class="wj-o-who">오국희 목사</span></li>
+              <li><span class="wj-o-label">봉헌기도</span><span class="wj-o-who">인도자</span></li>
+              <li><span class="wj-o-label">광고</span><span class="wj-o-who">인도자</span></li>
+              <li><span class="wj-o-label"><span class="wj-glyph" aria-hidden="true">❖</span>폐회송 <span class="wj-song">찬 <span class="num">496</span>장</span></span><span class="wj-o-who">다함께</span></li>
+              <li><span class="wj-o-label"><span class="wj-glyph" aria-hidden="true">❖</span>축도</span><span class="wj-o-who">오국희 목사</span></li>
+            </ol>
+          </section>
+
+          <section class="wj-text" aria-labelledby="wj-text-title">
+            <div class="wj-h-row">
+              <h4 class="wj-h wj-h--gold" id="wj-text-title">오늘의 본문</h4>
+              <span class="wj-ref-strong">마태복음 <span class="num">7:16-20</span></span>
+            </div>
+            <p>그들의 열매로 그들을 알지니 가시나무에서 포도를, 또는 엉겅퀴에서 무화과를 따겠느냐 이와 같이 좋은 나무마다 아름다운 열매를 맺고 못된 나무가 나쁜 열매를 맺나니 좋은 나무가 나쁜 열매를 맺을 수 없고 못된 나무가 아름다운 열매를 맺을 수 없느니라 아름다운 열매를 맺지 아니하는 나무마다 찍혀 불에 던져지느니라 이러므로 그들의 열매로 그들을 알리라</p>
+          </section>
+
+          <section class="wj-med" aria-labelledby="wj-med-title">
+            <div class="wj-h-row">
+              <h4 class="wj-h" id="wj-med-title"><span class="num">11</span>월 묵상 말씀</h4>
+              <span class="wj-ref">시편 <span class="num">1:1-2</span></span>
+            </div>
+            <p>복 있는 사람은 악인의 꾀를 따르지 아니하며 죄인들의 길에 서지 아니하며 오만한 자들의 자리에 앉지 아니하고 오직 여호와의 율법을 즐거워하여 그의 율법을 주야로 묵상하는도다</p>
+          </section>
+
+          <p class="wj-closing">나는 포도나무요 너희는 가지라<cite>요한복음 <span class="num">15:5</span></cite></p>
+        </article>
+
+        <!-- ===== 예배 안내 · 오시는 길 ===== -->
+        <div class="wj-band">
+          <div class="wj-band-col">
+            <p class="wj-band-h">예배 안내<span>WORSHIP</span></p>
+            <dl class="wj-band-list">
+              <div><dt>주일예배</dt><dd>오전 <span class="num">11:00</span></dd></div>
+              <div><dt>수요기도회</dt><dd>오후 <span class="num">7:00</span></dd></div>
+              <div><dt>금요기도회</dt><dd>오후 <span class="num">7:30</span></dd></div>
+              <div><dt>신앙상담</dt><dd>수 · 목 PM <span class="num">4~6</span></dd></div>
+            </dl>
+          </div>
+          <div class="wj-band-col">
+            <p class="wj-band-h">오시는 길<span>DIRECTIONS</span></p>
+            <p class="wj-band-addr">서울특별시 중랑구 중랑역로 <span class="num">220</span></p>
+            <p class="wj-band-sub">먹골역 <span class="num">7</span>번 출구 도보 <span class="num">7</span>분</p>
+            <p class="wj-band-contact"><span class="k">TEL</span><a href="tel:01048180424"><span class="num">010-4818-0424</span></a></p>
+            <p class="wj-band-contact"><span class="k">E-MAIL</span><a href="mailto:yjkh0226@hanmail.net">yjkh0226@hanmail.net</a></p>
           </div>
         </div>
+      </div>
 
+      <!-- 주보 그림 원본 — 확대 뷰어와 인쇄(A4 2장)용. 화면에서는 위 버튼으로만 엽니다 -->
+      <div class="bulletin bulletin-print">
         <div class="bulletin-grid" id="bulletinGrid">
           <figure class="bulletin-card">
             <button class="bulletin-thumb" type="button" data-page="1" aria-label="주보 1면 크게 보기">
