@@ -479,6 +479,45 @@ footer{background:#2A1A33;color:#B9A8BE;padding:70px 0 42px}
 /* ---------- 앵커 별칭(하단 바로가기용) ---------- */
 .anchor{display:block;position:relative;height:0;scroll-margin-top:84px}
 
+/* ---------- 숫자 정렬 ----------
+   명조 계열(Cormorant Garamond)의 구식(oldstyle) 숫자는 0·4·6·8·9의 높이가
+   제각각이라 전화번호·시간이 들쭉날쭉해 보인다. 숫자가 들어가는 곳은
+   Pretendard + lining-nums(높이 통일) / tabular-nums(폭 통일)로 고정한다. */
+.num,
+.nav .tel,
+.times .t b,
+.contact a b,
+.mission .num,
+.steps li b,
+figure.bulletin figcaption .n,
+.sermon-verse p em,
+.foot-cols a[href^="tel"]{
+  font-family:var(--sans);
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.num{letter-spacing:.01em}
+.nav .tel{font-weight:500;letter-spacing:.03em}
+.times .t b{font-weight:600;letter-spacing:.005em}
+.contact a b{font-weight:500;letter-spacing:.02em}
+.mission .num{font-weight:600;letter-spacing:.16em}
+.steps li b{font-weight:600;letter-spacing:.06em}
+figure.bulletin figcaption .n{font-weight:500;letter-spacing:.08em}
+.sermon-verse p em{font-weight:600;letter-spacing:.03em}
+.foot-cols a[href^="tel"]{font-weight:500;letter-spacing:.02em}
+.date-chip,
+.sermon-main .ref,
+.sermon-verse .av,
+.eyebrow,
+.foot-bottom,
+.direction-main .addr,
+.direction-side h3,
+.worship-foot,
+.hero-bar .wrap > div b{
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+
 /* ---------- 모바일 하단 바로가기 탭바 ---------- */
 .tabbar{display:none}
 @media (max-width:768px){
@@ -578,9 +617,9 @@ footer{background:#2A1A33;color:#B9A8BE;padding:70px 0 42px}
 
   <div class="hero-bar">
     <div class="wrap">
-      <div><span>Sunday</span><b>주일예배 오전 11:00</b></div>
-      <div><span>Location</span><b>중랑역로 220 · 먹골역 7번 출구 도보 7분</b></div>
-      <div><span>Contact</span><b>010-4818-0424</b></div>
+      <div><span>Sunday</span><b>주일예배 오전 <span class="num">11:00</span></b></div>
+      <div><span>Location</span><b>중랑역로 <span class="num">220</span> · 먹골역 <span class="num">7</span>번 출구 도보 <span class="num">7</span>분</b></div>
+      <div><span>Contact</span><b><span class="num">010-4818-0424</span></b></div>
     </div>
   </div>
 </section>
@@ -746,10 +785,10 @@ footer{background:#2A1A33;color:#B9A8BE;padding:70px 0 42px}
 
     <div class="direction-grid">
       <div class="direction-main">
-        <div class="addr"><small>Address</small>서울특별시 중랑구<br>중랑역로 220</div>
+        <div class="addr"><small>Address</small>서울특별시 중랑구<br>중랑역로 <span class="num">220</span></div>
         <div class="route">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span>지하철 7호선 <b>먹골역 7번 출구</b>에서 도보 약 7분</span>
+          <span>지하철 <span class="num">7</span>호선 <b>먹골역 <span class="num">7</span>번 출구</b>에서 도보 약 <span class="num">7</span>분</span>
         </div>
         <div class="contact">
           <a href="tel:01048180424"><span>TEL</span><b>010-4818-0424</b></a>
@@ -770,10 +809,10 @@ footer{background:#2A1A33;color:#B9A8BE;padding:70px 0 42px}
       <aside class="direction-side">
         <div>
           <div class="label">How to come</div>
-          <h3>먹골역 7번 출구에서<br>도보 7분</h3>
+          <h3>먹골역 <span class="num">7</span>번 출구에서<br>도보 <span class="num">7</span>분</h3>
         </div>
         <ol class="steps">
-          <li><b>01</b><p>7호선 먹골역 7번 출구로 나옵니다.</p></li>
+          <li><b>01</b><p><span class="num">7</span>호선 먹골역 <span class="num">7</span>번 출구로 나옵니다.</p></li>
           <li><b>02</b><p>중랑역로를 따라 교회 방향으로 올라옵니다.</p></li>
           <li><b>03</b><p>왼쪽 길로 꺾으면 참포도나무교회가 나옵니다.</p></li>
           <li><b>04</b><p>주차 공간이 좁으니 가급적 대중교통을 이용해 주세요.</p></li>
@@ -800,8 +839,8 @@ footer{background:#2A1A33;color:#B9A8BE;padding:70px 0 42px}
         </div>
         <div>
           <div class="h">오시는 길</div>
-          <span>서울특별시 중랑구 중랑역로 220</span>
-          <span>먹골역 7번 출구 도보 7분</span>
+          <span>서울특별시 중랑구 중랑역로 <span class="num">220</span></span>
+          <span>먹골역 <span class="num">7</span>번 출구 도보 <span class="num">7</span>분</span>
         </div>
         <div>
           <div class="h">문의</div>
