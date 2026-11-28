@@ -125,6 +125,44 @@
     }
   });
 
+  /* ---------------- 주보 전체 펼치기 / 접기 ---------------- */
+  var juboBtn  = doc.getElementById('juboToggle');
+  var juboEnd  = doc.getElementById('juboToggleEnd');
+  var webjubo  = doc.getElementById('webjubo');
+
+  if (juboBtn && webjubo) {
+    var juboLabel = juboBtn.querySelector('.jt-label');
+
+    var setJuboOpen = function (next) {
+      juboBtn.setAttribute('aria-expanded', String(next));
+      if (juboLabel) juboLabel.textContent = next ? '주보 접기' : '주보 전체 펼치기';
+      webjubo.classList.remove('is-open');
+      if (next) {
+        webjubo.hidden = false;
+        void webjubo.offsetWidth; /* 애니메이션을 다시 재생하기 위한 리플로우 */
+        webjubo.classList.add('is-open');
+      } else {
+        webjubo.hidden = true;
+      }
+    };
+
+    juboBtn.addEventListener('click', function () {
+      setJuboOpen(juboBtn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    /* 펼친 주보 맨 아래의 '주보 접기' — 접은 뒤 카드 자리로 돌아갑니다 */
+    if (juboEnd) {
+      juboEnd.addEventListener('click', function () {
+        setJuboOpen(false);
+        var section = doc.getElementById('jubo');
+        if (section && section.scrollIntoView) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (juboBtn.focus) { juboBtn.focus({ preventScroll: true }); }
+      });
+    }
+  }
+
   /* ---------------- 주보 인쇄 / PDF ---------------- */
   var printBtn = doc.getElementById('printBulletin');
   if (printBtn) {
