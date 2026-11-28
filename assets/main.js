@@ -206,6 +206,44 @@
     });
   }
 
+  /* ---------------- 오늘 요일에 맞춰 예배 카드 강조 ---------------- */
+  /* 교회가 서울에 있으므로 방문자 기기 시간대와 관계없이 한국 시간(Asia/Seoul) 기준으로 셉니다.
+     일(0) 주일예배 · 수(3) 수요기도회 · 목(4) 신앙상담 · 금(5) 금요기도회,
+     예배·상담이 없는 월·화·토는 주일예배 카드를 기본 강조(배지 '주일')로 둡니다. */
+  var serviceCards = [].slice.call(doc.querySelectorAll('.service[data-day]'));
+
+  if (serviceCards.length) {
+    var now = new Date();
+    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    var kstDay = new Date(utcMs + 9 * 3600000).getDay();
+
+    var pick = serviceCards.filter(function (el) {
+      return el.dataset.day.split(',').map(Number).indexOf(kstDay) !== -1;
+    })[0];
+
+    var isToday = !!pick;
+    if (!pick) {
+      pick = serviceCards.filter(function (el) { return el.dataset.day === '0'; })[0];
+    }
+
+    serviceCards.forEach(function (el) {
+      var tag = el.querySelector('.s-tag');
+      var featured = el === pick;
+      el.classList.toggle('is-featured', featured);
+      el.classList.toggle('is-today', featured && isToday);
+      if (featured) el.setAttribute('aria-current', 'date');
+      else el.removeAttribute('aria-current');
+      if (!tag) return;
+      if (featured) {
+        tag.textContent = isToday ? (el.dataset.tag || '오늘 예배') : '주일';
+        tag.hidden = false;
+      } else {
+        tag.textContent = '';
+        tag.hidden = true;
+      }
+    });
+  }
+
   /* ---------------- 현재 섹션 메뉴 표시 ---------------- */
   var navLinks = [].slice.call(doc.querySelectorAll('.nav a'));
   var sections = navLinks.map(function (a) {
