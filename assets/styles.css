@@ -1430,7 +1430,7 @@ h2.section-title {
   letter-spacing: -0.01em;
 }
 .map-sub { font-size: 1rem; color: var(--text-2); }
-.map-frame { display: flex; justify-content: center; }
+.map-frame { display: flex; justify-content: center; align-items: center; }
 .map-svg {
   display: block;
   width: 100%;
@@ -1469,6 +1469,7 @@ h2.section-title {
 .walk-block {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid rgba(27, 59, 43, 0.12);
   border-radius: var(--r-card);
@@ -1502,7 +1503,7 @@ h2.section-title {
   letter-spacing: -0.01em;
   color: var(--forest);
 }
-.walk-head + .steps + .walk-quote { margin-top: 20px; }
+.walk-head + .steps + .walk-quote { margin-top: auto; }
 
 /* ---------- Footer ---------- */
 .site-footer {
