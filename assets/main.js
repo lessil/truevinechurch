@@ -227,34 +227,31 @@
 
   /* ---------------- 오늘 요일에 맞춰 예배 카드 강조 ---------------- */
   /* 교회가 서울에 있으므로 방문자 기기 시간대와 관계없이 한국 시간(Asia/Seoul) 기준으로 셉니다.
-     일(0) 주일예배 · 수(3) 수요기도회 · 목(4) 신앙상담 · 금(5) 금요기도회,
-     예배·상담이 없는 월·화·토는 주일예배 카드를 기본 강조(배지 '주일')로 둡니다. */
-  var serviceCards = [].slice.call(doc.querySelectorAll('.service[data-day]'));
+     일(0) 주일예배 · 수(3) 수요기도회 · 목(4) 신앙상담 · 금(5) 금요기도회만 그날 카드를 강조하고,
+     예배·상담이 없는 월·화·토는 어떤 카드도 강조하지 않아 5개 카드가 모두 흰색으로 보입니다. */
+  var serviceCards = [].slice.call(doc.querySelectorAll('.service'));
 
   if (serviceCards.length) {
     var now = new Date();
     var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
     var kstDay = new Date(utcMs + 9 * 3600000).getDay();
 
+    /* 한국시간 요일과 맞는 카드 하나만 고릅니다. 없으면(null) 강조 없음. */
     var pick = serviceCards.filter(function (el) {
+      if (!el.dataset.day) return false;
       return el.dataset.day.split(',').map(Number).indexOf(kstDay) !== -1;
-    })[0];
-
-    var isToday = !!pick;
-    if (!pick) {
-      pick = serviceCards.filter(function (el) { return el.dataset.day === '0'; })[0];
-    }
+    })[0] || null;
 
     serviceCards.forEach(function (el) {
       var tag = el.querySelector('.s-tag');
       var featured = el === pick;
       el.classList.toggle('is-featured', featured);
-      el.classList.toggle('is-today', featured && isToday);
+      el.classList.toggle('is-today', featured);
       if (featured) el.setAttribute('aria-current', 'date');
       else el.removeAttribute('aria-current');
       if (!tag) return;
       if (featured) {
-        tag.textContent = isToday ? (el.dataset.tag || '오늘 예배') : '주일';
+        tag.textContent = el.dataset.tag || '오늘 예배';
         tag.hidden = false;
       } else {
         tag.textContent = '';
