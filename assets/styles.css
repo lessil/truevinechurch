@@ -1704,11 +1704,6 @@ h2.section-title {
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .about-quote { max-width: 24ch; }
 
-  .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .services > .service,
-  .services > .service:nth-last-child(2) { grid-column: span 2; }
-  .services > .service:nth-last-child(1) { grid-column: span 4; }
-
   .address-card { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .addr-side .address-actions { margin-top: 4px; }
   .dir-detail { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
