@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231B3B2B'/%3E%3Cpath d='M16 7.5v17' stroke='%23C9A863' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M16 14c4.2 0 7-2.4 7-2.4s-.9 4.4-4 5.4' fill='none' stroke='%23C9A863' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='1.6' fill='%23C9A863'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NanumMyeongjo-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=7">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body id="top">
 <a class="skip-link" href="#jubo">주보로 바로 가기</a>
@@ -91,7 +91,7 @@
             </span>
             <span class="f-txt">
               <span class="f-key">오시는 길</span>
-              <span class="f-val">먹골역 7번 출구 <b>도보 약 5~7분</b></span>
+              <span class="f-val">서울특별시 중랑구 <b>중랑역로 <span class="num">220</span></b></span>
             </span>
           </div>
         </div>
@@ -429,6 +429,31 @@
           <p class="s-note">담임목사와의 개인 상담</p>
         </li>
       </ul>
+
+      <!-- 온라인 헌금 · 후원 안내 -->
+      <div class="offering" aria-labelledby="offering-title">
+        <span class="of-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.6s-6.9-4.3-6.9-9.2a3.9 3.9 0 0 1 6.9-2.4 3.9 3.9 0 0 1 6.9 2.4c0 4.9-6.9 9.2-6.9 9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="of-txt">
+          <p class="of-label">Offering</p>
+          <h3 class="of-title" id="offering-title">온라인 헌금 · 후원 안내</h3>
+          <p class="of-meta">
+            <span class="of-bank">신한은행</span>
+            <span class="of-dot" aria-hidden="true"></span>
+            <span class="of-account num">011-346-923511</span>
+            <span class="of-dot of-dot--holder" aria-hidden="true"></span>
+            <span class="of-holder">예금주 <b>오국희</b></span>
+          </p>
+        </div>
+        <div class="of-action">
+          <button class="btn btn--gold btn--sm" type="button" id="copyAccount" data-account="011-346-923511">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" stroke="currentColor" stroke-width="1.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            계좌번호 복사
+          </button>
+          <p class="copy-status" id="accountStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -649,6 +674,6 @@
   <p class="viewer-hint" id="viewerHint"><span class="num">+</span> <span class="num">−</span> 로 확대·축소 · <span class="num">1</span>면/<span class="num">2</span>면 전환 · <kbd>Esc</kbd> 닫기</p>
 </div>
 
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v=8" defer></script>
 </body>
 </html>

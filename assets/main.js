@@ -164,27 +164,43 @@
   }
 
   /* ---------------- 주보 인쇄 / PDF ---------------- */
+  /* PC 일반 브라우저는 인쇄 대화상자, 아이폰·안드로이드·카톡/네이버 등 인앱 브라우저는
+     window.print() 가 막히므로 A4 2쪽 PDF(assets/bulletin.pdf)를 바로 엽니다. */
   var printBtn = doc.getElementById('printBulletin');
   if (printBtn) {
-    printBtn.addEventListener('click', function () { window.print(); });
+    printBtn.addEventListener('click', function () {
+      var ua = navigator.userAgent || '';
+      var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|wadiz|inapp/i.test(ua);
+      var iPad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+      var mobile = /iPhone|iPad|iPod|Android/i.test(ua) || iPad;
+      var canPrint = !mobile && !inApp && typeof window.print === 'function';
+
+      if (canPrint) { window.print(); return; }
+
+      var url = 'assets/bulletin.pdf';
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (err) { w = null; }
+      if (!w) { window.location.href = url; }
+    });
   }
 
-  /* ---------------- 주소 복사 ---------------- */
-  var copyBtn = doc.getElementById('copyAddress');
-  var copyStatus = doc.getElementById('copyStatus');
-  var copyTimer = null;
+  /* ---------------- 주소 · 계좌번호 복사 ---------------- */
+  function bindCopy(btnId, statusId, okMsg, label) {
+    var btn = doc.getElementById(btnId);
+    var status = doc.getElementById(statusId);
+    var timer = null;
 
-  function sayCopy(msg) {
-    if (!copyStatus) return;
-    copyStatus.textContent = msg;
-    window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(function () { copyStatus.textContent = ''; }, 4000);
-  }
+    function say(msg) {
+      if (!status) return;
+      status.textContent = msg;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { status.textContent = ''; }, 4000);
+    }
 
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var text = copyBtn.dataset.address || '';
-      function done() { sayCopy('주소를 복사했습니다. 붙여넣기 해 보세요.'); }
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.address || btn.dataset.account || '';
+      function done() { say(okMsg); }
       function fallback() {
         var ta = doc.createElement('textarea');
         ta.value = text;
@@ -196,7 +212,7 @@
         var ok = false;
         try { ok = doc.execCommand('copy'); } catch (err) { ok = false; }
         doc.body.removeChild(ta);
-        sayCopy(ok ? '주소를 복사했습니다. 붙여넣기 해 보세요.' : '주소: ' + text);
+        say(ok ? okMsg : label + ': ' + text);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
@@ -205,6 +221,9 @@
       }
     });
   }
+
+  bindCopy('copyAddress', 'copyStatus', '주소를 복사했습니다. 붙여넣기 해 보세요.', '주소');
+  bindCopy('copyAccount', 'accountStatus', '계좌번호가 복사되었습니다', '계좌번호');
 
   /* ---------------- 오늘 요일에 맞춰 예배 카드 강조 ---------------- */
   /* 교회가 서울에 있으므로 방문자 기기 시간대와 관계없이 한국 시간(Asia/Seoul) 기준으로 셉니다.

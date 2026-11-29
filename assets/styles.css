@@ -1337,6 +1337,85 @@ h2.section-title {
 .service.is-featured .s-name { color: #FFFFFF; }
 .service.is-featured .s-note { color: #D6DDD1; }
 
+/* ---------- 온라인 헌금 · 후원 안내 (v4.5) ---------- */
+.offering {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: clamp(14px, 1.8vw, 20px);
+  padding: clamp(20px, 2.2vw, 26px) clamp(20px, 2.6vw, 32px);
+  border: 1px solid rgba(201, 168, 99, 0.4);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(130% 170% at 100% 0%, rgba(201, 168, 99, 0.2) 0%, transparent 58%),
+    linear-gradient(115deg, #1E402E 0%, #12211A 100%);
+  color: var(--on-dark);
+  box-shadow: 0 14px 34px rgba(20, 38, 29, 0.22);
+}
+.of-ico {
+  display: grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  flex: none;
+  border: 1px solid rgba(201, 168, 99, 0.38);
+  border-radius: 15px;
+  background: rgba(201, 168, 99, 0.15);
+  color: var(--gold-pale);
+}
+.of-ico svg { width: 27px; height: 27px; }
+.of-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  line-height: 1.3;
+}
+.of-title {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+.of-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #D6DDD1;
+}
+.of-meta .of-account {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+}
+.of-meta b { font-weight: 700; color: #FFFFFF; }
+.of-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(201, 168, 99, 0.65);
+  transform: translateY(-4px);
+}
+.of-action { display: flex; flex-direction: column; align-items: flex-end; }
+.offering .btn--gold { box-shadow: 0 8px 20px rgba(8, 18, 13, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.offering .copy-status {
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  text-align: right;
+  color: var(--gold-pale);
+}
+
 /* ---------- Directions ---------- */
 .directions { padding-bottom: clamp(58px, 7vw, 104px); }
 /* 주소·연락처 카드 (위, 풀와이드) */
@@ -1749,13 +1828,27 @@ h2.section-title {
   body { font-size: 17px; }
   .section { padding-block: clamp(52px, 10vw, 74px); }
 
-  .hero { min-height: 560px; align-items: center; }
-  .hero-media img { object-position: 64% 46%; }
-  .hero-scrim {
-    background:
-      linear-gradient(180deg, rgba(12, 24, 18, 0.62) 0%, rgba(12, 24, 18, 0.46) 26%, rgba(12, 24, 18, 0.86) 62%, rgba(12, 24, 18, 0.95) 100%);
+  /* v4.5 휴대전화 히어로: 사진(십자가·강대상·채광 창)은 위쪽 띠로 온전히 보여 주고,
+     교회 이름과 예배·오시는 길·버튼은 그 아래 어두운 면에 둡니다 (글씨가 십자가를 가리지 않도록). */
+  .hero { display: block; min-height: 0; background: #0B1710; }
+  .hero-media { position: relative; padding-top: min(72%, 340px); }
+  .hero-media img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 58% 40%;
   }
-  .hero-inner { padding-block: 44px 40px; }
+  .hero-media::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(11, 23, 16, 0.14) 0%,
+      rgba(11, 23, 16, 0) 34%,
+      rgba(11, 23, 16, 0.58) 80%,
+      #0B1710 100%);
+  }
+  .hero-scrim { display: none; }
+  .hero-inner { padding-block: 12px 34px; }
   .hero-badge { font-size: 0.875rem; gap: 8px; padding: 8px 14px 8px 12px; }
   .hero-badge .sep { width: 16px; }
   .hero h1 { margin-top: 18px; font-size: clamp(2.25rem, 11.6vw, 3rem); }
@@ -1815,6 +1908,25 @@ h2.section-title {
   .services > .service:nth-last-child(2) { grid-column: auto; }
   .service { padding: 20px; }
   .s-time b { font-size: 2.125rem; }
+
+  /* 온라인 헌금 · 후원 안내 카드 — 휴대전화에서는 아이콘·설명 한 줄, 복사 버튼은 아래 가득 */
+  .offering {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    margin-top: 14px;
+    padding: 20px 18px;
+  }
+  .of-ico { width: 46px; height: 46px; border-radius: 13px; align-self: start; margin-top: 2px; }
+  .of-ico svg { width: 23px; height: 23px; }
+  .of-title { font-size: 1.125rem; margin-top: 4px; }
+  .of-meta { margin-top: 8px; font-size: 0.9375rem; gap: 4px 8px; }
+  .of-meta .of-bank { white-space: nowrap; }
+  .of-meta .of-account { font-size: 1.125rem; white-space: nowrap; }
+  .of-dot { display: none; }
+  .of-holder { flex: 1 0 100%; }
+  .of-action { grid-column: 1 / -1; align-items: stretch; margin-top: 12px; }
+  .of-action .btn { width: 100%; }
+  .offering .copy-status { text-align: left; margin-top: 6px; }
 
   .address-actions .btn { flex: 1 1 auto; }
   .address-actions .btn--dark { flex: 1 1 100%; }
