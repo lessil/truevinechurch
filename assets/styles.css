@@ -1687,7 +1687,7 @@ h2.section-title {
   .brand-sub { font-size: 0.5625rem; }
 
   .hero { min-height: clamp(520px, 72vh, 660px); }
-  .hero-media img { object-position: 70% 46%; }
+  .hero-media img { object-position: 66% 46%; }
   .hero-copy { max-width: 560px; }
   .hero-inner { padding-block: 56px 60px; }
 
@@ -1750,7 +1750,7 @@ h2.section-title {
   .section { padding-block: clamp(52px, 10vw, 74px); }
 
   .hero { min-height: 560px; align-items: center; }
-  .hero-media img { object-position: 68% 42%; }
+  .hero-media img { object-position: 64% 46%; }
   .hero-scrim {
     background:
       linear-gradient(180deg, rgba(12, 24, 18, 0.62) 0%, rgba(12, 24, 18, 0.46) 26%, rgba(12, 24, 18, 0.86) 62%, rgba(12, 24, 18, 0.95) 100%);
