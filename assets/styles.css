@@ -1828,27 +1828,6 @@ h2.section-title {
   body { font-size: 17px; }
   .section { padding-block: clamp(52px, 10vw, 74px); }
 
-  /* v4.5 휴대전화 히어로: 사진(십자가·강대상·채광 창)은 위쪽 띠로 온전히 보여 주고,
-     교회 이름과 예배·오시는 길·버튼은 그 아래 어두운 면에 둡니다 (글씨가 십자가를 가리지 않도록). */
-  .hero { display: block; min-height: 0; background: #0B1710; }
-  .hero-media { position: relative; padding-top: min(72%, 340px); }
-  .hero-media img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: 58% 40%;
-  }
-  .hero-media::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg,
-      rgba(11, 23, 16, 0.14) 0%,
-      rgba(11, 23, 16, 0) 34%,
-      rgba(11, 23, 16, 0.58) 80%,
-      #0B1710 100%);
-  }
-  .hero-scrim { display: none; }
-  .hero-inner { padding-block: 12px 34px; }
   .hero-badge { font-size: 0.875rem; gap: 8px; padding: 8px 14px 8px 12px; }
   .hero-badge .sep { width: 16px; }
   .hero h1 { margin-top: 18px; font-size: clamp(2.25rem, 11.6vw, 3rem); }
@@ -1942,6 +1921,34 @@ h2.section-title {
   .zoom-label { min-width: 46px; font-size: 0.875rem; }
   .vb-close { min-height: 44px; padding: 0 14px; font-size: 0.9375rem; }
   .viewer-hint { display: none; }
+}
+
+/* ============================================================
+   v4.5 히어로 — 사진과 글씨를 위아래로 분리
+   휴대전화와 세로 화면 태블릿에서는 사진 띠(십자가·원목 강대상·채광 창)를
+   위에 온전히 두고, 교회 이름·예배·오시는 길·버튼은 그 아래 어두운 면에 둡니다.
+   가로 화면(데스크톱·태블릿 가로)의 히어로는 그대로 둡니다.
+   ============================================================ */
+@media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) {
+  .hero { display: block; min-height: 0; background: #0B1710; }
+  .hero-media { position: relative; padding-top: min(72%, 340px); }
+  .hero-media img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 58% 40%;
+  }
+  .hero-media::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(11, 23, 16, 0.14) 0%,
+      rgba(11, 23, 16, 0) 34%,
+      rgba(11, 23, 16, 0.58) 80%,
+      #0B1710 100%);
+  }
+  .hero-scrim { display: none; }
+  .hero-inner { padding-block: 12px 34px; }
 }
 
 @media (max-width: 480px) {
