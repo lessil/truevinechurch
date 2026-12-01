@@ -1941,6 +1941,8 @@ h2.section-title {
   .sb-star { display: none; }
   .sb-dot { display: none; }
   .hero-stars { display: none; }
+  .praise-note { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pn-ico { width: 36px; height: 36px; }
   .season-card { padding: 28px 22px 30px; border-radius: var(--r-card); }
   .sc-note { font-size: 0.9375rem; }
 }
