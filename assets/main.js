@@ -260,6 +260,81 @@
     });
   }
 
+  /* ---------------- 히어로 성탄 트리 반짝임 ---------------- */
+  /* 사진은 object-fit: cover 로 잘려 보입니다. 사진 속 트리 꼭대기 별·전구 좌표(%)를
+     화면에 실제로 그려진 사진 영역의 좌표로 옮겨 빛망울을 얹습니다.
+     창 크기나 사진이 바뀌면 다시 계산합니다. (움직임은 styles.css @keyframes) */
+  (function heroTwinkle() {
+    var layer = doc.querySelector('.hero-twinkles');
+    if (!layer) return;
+    var hero = layer.parentNode;
+    var photo = hero ? hero.querySelector('.hero-media img') : null;
+    if (!hero || !photo) return;
+
+    var dots = [].slice.call(layer.children);
+    if (!dots.length) return;
+
+    /* 사진 기준 % 값 → 0~1 */
+    function ratio(value) {
+      var n = parseFloat(value);
+      if (isNaN(n)) n = 50;
+      return Math.min(1, Math.max(0, n / 100));
+    }
+
+    /* object-position 의 한 축 → 0~1 (백분율이 아니면 가운데) */
+    function align(token) {
+      if (!token || token.indexOf('%') === -1) return 0.5;
+      return ratio(token);
+    }
+
+    function place() {
+      var boxW = photo.clientWidth;
+      var boxH = photo.clientHeight;
+      var natW = photo.naturalWidth;
+      var natH = photo.naturalHeight;
+      if (!boxW || !boxH || !natW || !natH) return;
+
+      var drawScale = Math.max(boxW / natW, boxH / natH); /* cover 배율 */
+      var drawW = natW * drawScale;
+      var drawH = natH * drawScale;
+
+      var pos = (getComputedStyle(photo).objectPosition || '50% 50%').split(/\s+/);
+      var offX = (boxW - drawW) * align(pos[0]);
+      var offY = (boxH - drawH) * align(pos[1]);
+
+      var heroBox = hero.getBoundingClientRect();
+      var photoBox = photo.getBoundingClientRect();
+      var originX = photoBox.left - heroBox.left + offX;
+      var originY = photoBox.top - heroBox.top + offY;
+
+      /* 빛망울 크기는 사진이 그려진 폭에 비례 (휴대전화 5px ~ 데스크톱 13px) */
+      var unit = Math.min(13, Math.max(5, drawW * 0.0088));
+      layer.style.setProperty('--k', unit.toFixed(2) + 'px');
+
+      dots.forEach(function (dot) {
+        var x = originX + ratio(dot.style.getPropertyValue('--x')) * drawW;
+        var y = originY + ratio(dot.style.getPropertyValue('--y')) * drawH;
+        dot.style.left = x.toFixed(1) + 'px';
+        dot.style.top = y.toFixed(1) + 'px';
+      });
+    }
+
+    place();
+    if (photo.complete) place();
+    else photo.addEventListener('load', place);
+
+    window.addEventListener('resize', place, { passive: true });
+    window.addEventListener('orientationchange', place);
+    window.addEventListener('load', place);
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        window.requestAnimationFrame(place);
+      }).observe(hero);
+    }
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(place);
+  })();
+
   /* ---------------- 현재 섹션 메뉴 표시 ---------------- */
   var navLinks = [].slice.call(doc.querySelectorAll('.nav a'));
   var sections = navLinks.map(function (a) {

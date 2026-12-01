@@ -1865,6 +1865,73 @@ h2.section-title {
   text-shadow: 0 0 20px rgba(227, 203, 159, 0.4);
 }
 
+/* ---------- v4.9 히어로 성탄 트리 반짝임 ----------
+   사진(hero-christmas.jpg) 속 트리 꼭대기 별과 금빛 전구 위치에 얹는 빛망울.
+   좌표(% )는 사진 기준이며, 사진이 잘려 보이는 영역에 맞춰 main.js가 배치합니다.
+   촛불처럼 서서히 숨 쉬는 정도로만 밝기를 올려 좌측 글씨 가독성은 건드리지 않습니다. */
+.hero-twinkles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--k, 10px) * var(--s, 0.9));
+  height: calc(var(--k, 10px) * var(--s, 0.9));
+  margin-left: calc(var(--k, 10px) * var(--s, 0.9) / -2);
+  margin-top: calc(var(--k, 10px) * var(--s, 0.9) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 251, 240, 0.98) 0%,
+      rgba(255, 235, 192, 0.88) 26%,
+      rgba(246, 203, 130, 0.46) 52%,
+      rgba(226, 168, 84, 0) 76%);
+  box-shadow:
+    0 0 calc(var(--k, 10px) * 1.5) rgba(255, 214, 150, 0.5),
+    0 0 calc(var(--k, 10px) * 3.2) rgba(240, 186, 110, 0.26);
+  opacity: 0.2;
+  transform: scale(0.78);
+  animation: tw-breathe var(--du, 4.2s) ease-in-out var(--dl, 0s) infinite;
+  will-change: opacity, transform;
+}
+.tw--star {
+  background: radial-gradient(circle,
+      #FFFDF7 0%,
+      rgba(255, 243, 213, 0.95) 22%,
+      rgba(250, 216, 148, 0.55) 46%,
+      rgba(233, 180, 96, 0) 74%);
+  box-shadow:
+    0 0 calc(var(--k, 10px) * 2.1) rgba(255, 226, 168, 0.62),
+    0 0 calc(var(--k, 10px) * 4.6) rgba(243, 196, 122, 0.3);
+  opacity: 0.6;
+  animation-name: tw-star;
+}
+
+@keyframes tw-breathe {
+  0%, 100% { opacity: 0.16; transform: scale(0.76); }
+  42%      { opacity: 0.92; transform: scale(1); }
+  58%      { opacity: 0.50; transform: scale(0.90); }
+  74%      { opacity: 0.78; transform: scale(0.97); }
+}
+@keyframes tw-star {
+  0%, 100% { opacity: 0.55; transform: scale(0.88); }
+  50%      { opacity: 1;    transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 움직임을 줄인 설정에서는 깜빡이지 않고 은은한 빛만 남깁니다 */
+  .tw { animation: none; opacity: 0.4; transform: none; }
+  .tw--star { opacity: 0.7; }
+}
+
+@media print {
+  .hero-twinkles { display: none !important; }
+}
+
 /* 성탄 인사 카드 */
 .season { padding-block: clamp(44px, 5.2vw, 72px); }
 .season-card {
