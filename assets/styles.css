@@ -1875,7 +1875,11 @@ h2.section-title {
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+  /* 배치가 끝나기 전에는 감춥니다 (스크립트가 없으면 반짝임도 없음) */
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
+.hero-twinkles.is-ready { opacity: 1; }
 .tw {
   position: absolute;
   left: 0;
@@ -1926,6 +1930,7 @@ h2.section-title {
   /* 움직임을 줄인 설정에서는 깜빡이지 않고 은은한 빛만 남깁니다 */
   .tw { animation: none; opacity: 0.4; transform: none; }
   .tw--star { opacity: 0.7; }
+  .hero-twinkles { transition: none; }
 }
 
 @media print {

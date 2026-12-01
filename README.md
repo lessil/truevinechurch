@@ -30,7 +30,7 @@
   - 위치: 사진(1672×941) 속 별·전구의 실제 좌표를 백분율로 두고, 사진이 `object-fit: cover`로 잘려 보이는 영역에 맞춰 `main.js`가 화면 좌표로 옮깁니다. PC(가로 히어로 · `object-position` 64% 50%)와 모바일(사진 띠 390×281 · 64% 42%) 모두 트리 위에 정확히 올라갑니다.
   - 속도: `2.8~4.8s` 사이로 엇갈린 `@keyframes tw-breathe`(전구)·`tw-star`(별) — 원색 점멸이 아니라 밝기 0.16~1 사이의 은은한 호흡.
   - 좌측 글씨 위에는 빛망울이 닿지 않고, `prefers-reduced-motion: reduce`에서는 깜빡임 없이 은은한 빛만, 인쇄(`@media print`)에서는 숨김.
-  - 캐시 갱신 `styles.css?v=12` · `main.js?v=11`
+  - 캐시 갱신 `styles.css?v=13` · `main.js?v=12`
 
 ---
 

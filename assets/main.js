@@ -317,6 +317,9 @@
         dot.style.left = x.toFixed(1) + 'px';
         dot.style.top = y.toFixed(1) + 'px';
       });
+
+      /* 좌표를 다 잡은 뒤에야 서서히 나타납니다 */
+      layer.classList.add('is-ready');
     }
 
     place();
