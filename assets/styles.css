@@ -631,6 +631,19 @@ h2.section-title {
   line-height: 1.8;
   color: var(--text-2);
 }
+.sum--news .sum-praise {
+  margin: 6px 0 18px;
+  padding: 13px 16px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(184, 147, 82, 0.1);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
 .sum-list { margin: 14px 0 16px; display: flex; flex-direction: column; gap: 9px; }
 .sum-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 1.0625rem; line-height: 1.65; color: var(--ink); }
 .sum-list .n { flex: none; min-width: 24px; padding-top: 2px; font-size: 0.875rem; font-weight: 700; color: var(--gold-ink); }
@@ -1925,6 +1938,7 @@ h2.section-title {
 
 @media (max-width: 860px) {
   .season-bar-inner { padding: 8px var(--pad); font-size: 0.875rem; }
+  .sb-star { display: none; }
   .hero-stars { display: none; }
   .season-card { padding: 28px 22px 30px; border-radius: var(--r-card); }
   .sc-note { font-size: 0.9375rem; }
