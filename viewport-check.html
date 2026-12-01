@@ -15,7 +15,7 @@
   var w = parseInt(q.get('w') || '1440', 10);
   var h = parseInt(q.get('h') || '900', 10);
   var f = document.createElement('iframe');
-  f.src = 'index.html';
+  f.src = 'index.html?_=' + Date.now();
   f.width = w;
   f.height = h;
   document.body.appendChild(f);
