@@ -255,7 +255,7 @@ cite { font-style: normal; }
 
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .kino { color: var(--ink); -webkit-text-fill-color: currentColor; background: none; }
-  .dark .kino, .bcard--herald .kino { color: var(--on-dark); }
+  .dark .kino { color: var(--on-dark); }
 }
 
 /* ---------- Buttons ---------- */
@@ -363,40 +363,6 @@ cite { font-style: normal; }
   transition: opacity 0.3s ease, transform 0.4s var(--ease-out), visibility 0.3s;
 }
 .toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-
-/* ---------- Season ribbon ---------- */
-.season-bar {
-  position: relative;
-  z-index: 190;
-  background:
-    radial-gradient(120% 240% at 82% 0%, rgba(201, 168, 99, 0.24) 0%, transparent 62%),
-    linear-gradient(90deg, #4A1B24 0%, #321520 52%, #0C1712 100%);
-  color: #F3E6C9;
-}
-.season-bar::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(227, 203, 159, 0.5), transparent);
-}
-.season-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 10px var(--pad);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  text-align: center;
-}
-.sb-star { flex: none; font-size: 0.75rem; line-height: 1; color: var(--gold-pale); }
-.sb-text { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
-.sb-text b { font-weight: 700; letter-spacing: 0.04em; color: #FFF3DA; }
-.sb-dot { flex: none; width: 3px; height: 3px; border-radius: 50%; background: rgba(227, 203, 159, 0.7); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -922,85 +888,15 @@ cite { font-style: normal; }
 
 /* ---------- WEEK ---------- */
 .week { background: var(--ivory); }
+/* 카드 2장 — 말씀(좌)과 듣기(우)를 같은 폭·같은 높이로 나란히 */
 .bento--week {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: auto;
+  align-items: stretch;
 }
-.bcard--herald {
-  grid-column: span 7;
-  grid-row: span 2;
-  justify-content: center;
-  border-color: rgba(201, 168, 99, 0.28);
-  background:
-    radial-gradient(85% 120% at 6% 0%, rgba(94, 31, 40, 0.5) 0%, transparent 58%),
-    radial-gradient(120% 140% at 100% 100%, rgba(201, 168, 99, 0.18) 0%, transparent 62%),
-    linear-gradient(135deg, #1E402E 0%, #0E2118 58%, #241820 100%);
-  color: var(--on-dark);
-  padding: clamp(28px, 3.2vw, 46px);
-}
-.bcard--herald::before {
-  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%),
-              rgba(255, 236, 205, 0.16) 0%, transparent 62%);
-}
-.hd-top { display: flex; align-items: center; gap: 13px; }
-.hd-orn {
-  display: inline-grid;
-  place-items: center;
-  width: 40px; height: 40px;
-  flex: none;
-  border: 1px solid rgba(201, 168, 99, 0.5);
-  border-radius: 50%;
-  background: rgba(201, 168, 99, 0.12);
-  color: var(--gold-pale);
-}
-.hd-orn svg { width: 20px; height: 20px; }
-.hd-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-pale);
-  line-height: 1.4;
-}
-.hd-title {
-  margin-top: clamp(20px, 2.4vw, 30px);
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.022em;
-  color: #FFFFFF;
-}
-.hd-verse {
-  margin-top: clamp(16px, 2vw, 24px);
-  max-width: 26ch;
-  font-family: var(--serif);
-  font-size: clamp(1.25rem, 1.85vw, 1.6875rem);
-  font-weight: 400;
-  line-height: 1.72;
-  letter-spacing: -0.018em;
-  color: #F8F2E4;
-  text-wrap: pretty;
-}
-.hd-ref {
-  margin-top: 14px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--gold-light);
-}
-.hd-note {
-  margin-top: clamp(22px, 2.6vw, 30px);
-  padding-top: clamp(18px, 2.2vw, 24px);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 1rem;
-  line-height: 1.8;
-  color: #D7DFD4;
-  text-wrap: pretty;
-}
+.bento--week > .bcard { min-height: clamp(260px, 22vw, 330px); }
 
 .bcard--word {
-  grid-column: span 5;
   background: linear-gradient(170deg, #FBF8F0 0%, #F3ECDD 100%);
   border-color: rgba(184, 147, 82, 0.22);
 }
@@ -1035,7 +931,6 @@ cite { font-style: normal; }
 }
 
 .bcard--listen {
-  grid-column: span 5;
   justify-content: center;
   background: var(--white);
 }
@@ -1131,6 +1026,14 @@ cite { font-style: normal; }
 .pl-stop svg { width: 15px; height: 15px; }
 .pl-stop:hover { background: rgba(18, 24, 15, 0.06); color: var(--ink); }
 .pl-status { margin-top: 12px; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+
+/* 두 카드가 나란한 좁은 화면(태블릿) — 플레이어 한 줄 유지 */
+@media (min-width: 761px) and (max-width: 980px) {
+  .player { gap: 8px; }
+  .pl-main { padding: 0 12px 0 11px; gap: 8px; font-size: 0.875rem; }
+  .eq { gap: 2px; padding: 0 2px; }
+  .pl-stop { padding: 0 10px 0 8px; }
+}
 
 /* ---------- BULLETIN ---------- */
 .jubo-sec { background: linear-gradient(180deg, var(--ivory-3) 0%, #FFFFFF 42%, var(--ivory) 100%); }
@@ -2157,8 +2060,6 @@ cite { font-style: normal; }
   .footer-brand-block { grid-column: 1 / -1; }
 
   .bento--week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bcard--herald { grid-column: span 2; grid-row: auto; }
-  .bcard--word, .bcard--listen { grid-column: span 1; }
   .bento--worship { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scr, .scr--sun { grid-column: span 1; grid-row: auto; }
   .bcard--praise, .bcard--offering { grid-column: span 2; }
@@ -2168,8 +2069,6 @@ cite { font-style: normal; }
   .sum-grid { grid-template-columns: minmax(0, 1fr); }
   .bulletin-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .webjubo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .season-bar-inner { padding: 9px var(--pad); font-size: 0.875rem; }
-  .sb-star, .sb-dot { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -2211,10 +2110,8 @@ cite { font-style: normal; }
   .section-desc { margin-top: 14px; font-size: 1rem; }
 
   .bento--week { grid-template-columns: minmax(0, 1fr); }
-  .bcard--herald, .bcard--word, .bcard--listen { grid-column: span 1; }
+  .bento--week > .bcard { min-height: 0; }
   .bcard { padding: 22px 20px 24px; border-radius: var(--r-card); }
-  .hd-verse { max-width: none; font-size: 1.25rem; }
-  .hd-title { font-size: 1.5rem; }
 
   .player { flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: 20px; }
   .pl-main { flex: 1 1 auto; min-height: 48px; padding: 0 16px 0 13px; font-size: 0.9375rem; }

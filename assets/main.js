@@ -2,7 +2,7 @@
    참포도나무교회 v5 「Cinematic」 — main.js
    · 시네마틱 히어로 (스크롤 고정 + 파랄락스 + Canvas 파티클)
    · 상단 진행 바 · 플로팅 글래스 내비게이션
-   · 말씀 낭독 플레이어 (Web Speech API · ko-KR · 0.92)
+   · 말씀 낭독 플레이어 (성우 음성 MP3 · HTMLAudioElement)
    · 주보 3D 틸트 · 확대 뷰어 · 인쇄
    · 벤토 골드 스포트라이트 · 스크롤 리빌
    · 모바일 플로팅 캡슐 독 · 주소/계좌 복사 토스트 · 공유 · 큰 글씨
@@ -539,7 +539,7 @@
     });
   })();
 
-  /* ---------------- 말씀 낭독 플레이어 ---------------- */
+  /* ---------------- 말씀 낭독 플레이어 (성우 음성 MP3) ---------------- */
   (function player() {
     var btn = $('listenBtn');
     var stopBtn = $('stopBtn');
@@ -548,68 +548,24 @@
     var status = $('playerStatus');
     if (!btn || !box) return;
 
-    var synth = window.speechSynthesis;
-    var canSpeak = !!(synth && window.SpeechSynthesisUtterance);
+    var TRACK = { part: '12월 묵상 말씀', src: 'assets/audio/month-word.mp3' };
+    var LABEL_PLAY = '오늘의 말씀 듣기';
+    var LABEL_PAUSE = '일시정지';
+    var LABEL_RESUME = '이어서 듣기';
+
+    var audio = $('wordAudio');
+    if (!audio) {
+      audio = new window.Audio();
+      audio.preload = 'metadata';
+    }
+    if (!audio.getAttribute('src')) audio.src = TRACK.src;
+
     var state = 'idle'; /* idle | playing | paused */
-    var queue = [];
-    var qi = 0;
-    var voice = null;
-    var runId = 0;
-
-    function clean(s) {
-      return (s || '').replace(/\s+/g, ' ').trim();
-    }
-    function toSpeech(s) {
-      return clean(s).replace(/(\d+)\s*:\s*(\d+)/g, '$1장 $2절');
-    }
-    function pickVoice() {
-      if (!synth) return null;
-      var list = synth.getVoices() || [];
-      for (var i = 0; i < list.length; i++) {
-        if (/^ko/i.test(list[i].lang)) return list[i];
-      }
-      return null;
-    }
-
-    function buildQueue() {
-      var items = [];
-      var word = doc.querySelector('.bcard--word');
-      var herald = doc.querySelector('.bcard--herald');
-
-      if (word) {
-        var wv = word.querySelector('.wd-verse');
-        var wr = word.querySelector('.wd-ref');
-        items.push({
-          part: '12월 묵상 말씀',
-          text: '12월 묵상 말씀. ' + toSpeech(wv ? wv.textContent : '') + ' ' + toSpeech(wr ? wr.textContent : '')
-        });
-      }
-      if (herald) {
-        var hv = herald.querySelector('.hd-verse');
-        var hr = herald.querySelector('.hd-ref');
-        var hn = herald.querySelector('.hd-note');
-        items.push({
-          part: '대강절 인사',
-          text: '대강절 인사. ' + toSpeech(hv ? hv.textContent : '') + ' ' + toSpeech(hr ? hr.textContent : '') +
-                ' ' + toSpeech(hn ? hn.textContent : '')
-        });
-      }
-
-      /* 긴 문장은 나눠서 — 일부 브라우저에서 긴 낭독이 끊기는 문제 방지 */
-      var out = [];
-      items.forEach(function (item) {
-        var chunks = item.text.split(/(?<=[.!?。])\s+/);
-        if (!chunks.length) chunks = [item.text];
-        chunks.forEach(function (c) {
-          if (clean(c)) out.push({ part: item.part, text: clean(c) });
-        });
-      });
-      return out;
-    }
 
     function setLabel() {
       if (!label) return;
-      label.textContent = state === 'playing' ? '일시정지' : (state === 'paused' ? '이어서 듣기' : '오늘의 말씀 듣기');
+      label.textContent = state === 'playing' ? LABEL_PAUSE
+        : (state === 'paused' ? LABEL_RESUME : LABEL_PLAY);
     }
     function setState(next) {
       state = next;
@@ -619,95 +575,68 @@
     function say(msg) {
       if (status) status.textContent = msg;
     }
-
-    function next() {
-      if (qi >= queue.length) {
-        setState('idle');
-        say('낭독을 마쳤습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
-        return;
-      }
-      var item = queue[qi];
-      var myRun = runId;
-      var u = new window.SpeechSynthesisUtterance(item.text);
-      u.lang = 'ko-KR';
-      u.rate = 0.92;
-      u.pitch = 1;
-      if (voice) u.voice = voice;
-
-      u.onstart = function () {
-        if (myRun !== runId) return;
-        say(item.part + ' 낭독 중…');
-      };
-      u.onend = function () {
-        if (myRun !== runId) return;
-        if (state !== 'playing' && state !== 'paused') return;
-        qi += 1;
-        next();
-      };
-      u.onerror = function (e) {
-        if (myRun !== runId) return;
-        if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
-        setState('idle');
-        say('음성 낭독을 이 기기에서 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요. (기기에 한국어 음성이 없을 수 있습니다)');
-      };
-      try { synth.speak(u); }
-      catch (err) {
-        setState('idle');
-        say('이 브라우저에서는 음성 낭독을 시작하지 못했습니다. 글로 읽어 주세요.');
-      }
+    function fail() {
+      setState('idle');
+      say('음성을 재생하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
     }
-
-    function start() {
-      runId += 1;
-      voice = pickVoice();
-      queue = buildQueue();
-      qi = 0;
-      setState('playing');
-      synth.cancel();
-      window.setTimeout(function () {
-        if (state === 'playing') next();
-      }, 90);
-    }
-
-    if (!canSpeak) {
-      say('이 브라우저에서는 음성 듣기를 지원하지 않습니다. 글로 읽어 주세요.');
-      btn.disabled = true;
-      btn.style.opacity = '0.55';
-      if (stopBtn) stopBtn.disabled = true;
-      return;
-    }
-
-    if (didChangeVoicesNeeded()) {
-      synth.addEventListener('voiceschanged', function () { voice = pickVoice(); });
-    }
-    function didChangeVoicesNeeded() {
-      return typeof synth.addEventListener === 'function';
+    function play() {
+      var p;
+      try { p = audio.play(); }
+      catch (err) { fail(); return; }
+      if (p && typeof p.catch === 'function') p.catch(fail);
     }
 
     btn.addEventListener('click', function () {
       if (state === 'playing') {
-        try { synth.pause(); } catch (err) {}
+        try { audio.pause(); } catch (err) {}
         setState('paused');
         say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
-      } else if (state === 'paused') {
-        try { synth.resume(); } catch (err) {}
-        setState('playing');
-        say('이어서 낭독합니다…');
-      } else {
-        start();
+        return;
       }
+      if (state === 'paused') {
+        setState('playing');
+        say(TRACK.part + ' 낭독 중…');
+        play();
+        return;
+      }
+      try { audio.currentTime = 0; } catch (err) {}
+      setState('playing');
+      say(TRACK.part + ' 낭독 중…');
+      play();
     });
 
     if (stopBtn) {
       stopBtn.addEventListener('click', function () {
-        runId += 1;
-        try { synth.cancel(); } catch (err) {}
+        try { audio.pause(); } catch (err) {}
+        try { audio.currentTime = 0; } catch (err) {}
         setState('idle');
         say('멈췄습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
       });
     }
 
-    window.addEventListener('pagehide', function () { try { synth.cancel(); } catch (err) {} });
+    audio.addEventListener('playing', function () {
+      if (state !== 'playing') setState('playing');
+      say(TRACK.part + ' 낭독 중…');
+    });
+    audio.addEventListener('waiting', function () {
+      if (state === 'playing') say('잠시 음성을 준비하고 있습니다…');
+    });
+    audio.addEventListener('pause', function () {
+      if (state === 'playing' && !audio.ended) {
+        setState('paused');
+        say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
+      }
+    });
+    audio.addEventListener('ended', function () {
+      setState('idle');
+      say('낭독을 마쳤습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
+      try { audio.currentTime = 0; } catch (err) {}
+    });
+    audio.addEventListener('error', fail);
+
+    window.addEventListener('pagehide', function () {
+      try { audio.pause(); } catch (err) {}
+    });
   })();
 
   /* ---------------- 주보 확대 뷰어 ---------------- */
@@ -939,8 +868,8 @@
     if (!heroStage) return;
     var ribbon = doc.querySelector('.season-bar');
     var head = $('siteHeader');
-    if (!ribbon || !head) return;
-    var off = ribbon.offsetHeight + head.offsetHeight;
+    if (!head) return;
+    var off = (ribbon ? ribbon.offsetHeight : 0) + head.offsetHeight;
     heroStage.style.marginTop = off ? '-' + off + 'px' : '';
   }
   fitHeroTop();
