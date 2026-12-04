@@ -127,6 +127,32 @@
     });
   })();
 
+  /* ---------------- 시간대별 앰비언트 라이트 ---------------- */
+  /* 아침 06–11 맑은 햇살 · 낮 11–17 아이보리와 초록 · 저녁 17–21 노을 · 밤 21–06 촛불
+     CSS 변수만 바꾸므로 레이아웃·페인트 부하는 없습니다. */
+  (function ambientLight() {
+    var body = doc.body;
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    var theme = { morning: '#FBF7EC', day: '#F7F4EC', evening: '#FAF4E9', night: '#F3F2EB' };
+    function period(h) {
+      if (h >= 6 && h < 11) return 'morning';
+      if (h >= 11 && h < 17) return 'day';
+      if (h >= 17 && h < 21) return 'evening';
+      return 'night';
+    }
+    var last = '';
+    function apply() {
+      var p = period(new Date().getHours());
+      if (p === last) return;
+      last = p;
+      body.setAttribute('data-time', p);
+      if (meta) meta.setAttribute('content', theme[p]);
+    }
+    apply();
+    window.setInterval(apply, 60000);
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) apply(); });
+  })();
+
   /* ---------------- 스크롤 진행 · 헤더 · 독 ---------------- */
   var progress = doc.querySelector('.progress');
   var progressBar = $('progressBar');
@@ -1036,7 +1062,7 @@
     wordParas.forEach(function (p) {
       var r = p.el.getBoundingClientRect();
       if (r.bottom < -120 || r.top > vh + 120) return;
-      var prog = clamp((vh * 0.92 - r.top) / (vh * 0.38), 0, 1);
+      var prog = clamp((vh * 0.94 - r.top) / (vh * 0.30), 0, 1);
       var n = Math.round(prog * p.spans.length);
       if (n === p.lit) return;
       for (var i = 0; i < p.spans.length; i++) {
@@ -1129,7 +1155,67 @@
     if (numEl) numEl.textContent = String(count);
     if (btn) btn.tabIndex = -1;
 
+    /* 오늘의 말씀 — 1일부터 31일까지, 그날의 한 구절 */
+    var VERSES = [
+      ['시편 23:1', '여호와는 나의 목자시니 내게 부족함이 없으리로다'],
+      ['이사야 41:10', '두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라'],
+      ['마태복음 11:28', '수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라'],
+      ['시편 46:1', '하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라'],
+      ['시편 34:18', '여호와는 마음이 상한 자를 가까이 하시고 충심으로 통회하는 자를 구원하시는도다'],
+      ['빌립보서 4:13', '내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라'],
+      ['시편 121:2', '나의 도움은 천지를 지으신 여호와에게서로다'],
+      ['잠언 3:5', '너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라'],
+      ['이사야 40:31', '오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요'],
+      ['시편 27:1', '여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요'],
+      ['마태복음 5:9', '화평하게 하는 자는 복이 있나니 그들이 하나님의 아들이라 일컬음을 받을 것임이요'],
+      ['요한복음 14:27', '평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라'],
+      ['시편 119:105', '주의 말씀은 내 발에 등이요 내 길에 빛이니이다'],
+      ['로마서 15:13', '소망의 하나님이 모든 기쁨과 평강을 믿음 안에서 너희에게 충만하게 하시기를 원하노라'],
+      ['시편 62:1', '나의 영혼이 잠잠히 하나님만 바람이여 나의 구원이 그에게서 나오는도다'],
+      ['이사야 43:1', '두려워하지 말라 내가 너를 구속하였고 내가 너를 지명하여 불렀나니 너는 내 것이라'],
+      ['시편 16:8', '내가 여호와를 항상 내 앞에 모심이여 그가 나의 오른쪽에 계시므로 내가 흔들리지 아니하리로다'],
+      ['갈라디아서 5:22', '오직 성령의 열매는 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과'],
+      ['시편 37:5', '너의 길을 여호와께 맡기라 저를 의지하면 저가 이루시고'],
+      ['데살로니가전서 5:16-18', '항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라'],
+      ['시편 91:1', '지존자의 은밀한 곳에 거주하며 전능자의 그늘 아래에 사는 자여'],
+      ['마태복음 6:34', '그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일이 염려할 것이요'],
+      ['시편 118:24', '이 날은 여호와께서 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다'],
+      ['요한복음 8:12', '나는 세상의 빛이니 나를 따르는 자는 어둠에 다니지 아니하고 생명의 빛을 얻으리라'],
+      ['잠언 16:3', '너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라'],
+      ['시편 42:11', '내 영혼아 네가 어찌하여 낙심하며 어찌하여 내 속에서 불안해 하는가 너는 하나님께 소망을 두라'],
+      ['이사야 26:3', '심지가 견고한 자를 평강하고 평강하도록 지키시리니 이는 그가 주를 신뢰함이니이다'],
+      ['시편 145:18', '여호와께서는 자기에게 간구하는 모든 자 곧 진실하게 간구하는 모든 자에게 가까이 하시는도다'],
+      ['요한복음 16:33', '세상에서는 너희가 환난을 당하나 담대하라 내가 세상을 이기었노라'],
+      ['시편 121:8', '여호와께서 너의 출입을 지금부터 영원까지 지키시리로다'],
+      ['시편 121:1', '내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올까']
+    ];
+    var litWrap = $('amenLit');
+    var dwText = $('dwText');
+    var dwRef = $('dwRef');
+    var wordShare = $('wordShare');
+    var todayVerse = VERSES[(new Date().getDate() - 1) % VERSES.length];
+    if (dwText) dwText.textContent = '\u201C' + todayVerse[1] + '\u201D';
+    if (dwRef) dwRef.textContent = todayVerse[0];
+
+    var lit = false;
     var flipped = false;
+    function syncFocus() {
+      if (btn) btn.tabIndex = flipped ? 0 : -1;
+      if (wordShare) wordShare.tabIndex = (flipped && lit) ? 0 : -1;
+    }
+    function lightCandle() {
+      if (lit) return;
+      lit = true;
+      if (litWrap) {
+        litWrap.classList.add('is-on');
+        litWrap.setAttribute('aria-hidden', 'false');
+      }
+      if (back) back.classList.add('is-lit');
+      syncFocus();
+    }
+    if (count > 0) lightCandle();
+    syncFocus();
+
     function setFlip(next) {
       flipped = next;
       card.classList.toggle('is-flipped', next);
@@ -1137,7 +1223,7 @@
       card.setAttribute('aria-label', next ? '합심 기도 카드 — 눌러서 접기' : '합심 기도 카드 — 눌러서 함께 기도하기');
       if (front) front.setAttribute('aria-hidden', String(next));
       if (back) back.setAttribute('aria-hidden', String(!next));
-      if (btn) btn.tabIndex = next ? 0 : -1;
+      syncFocus();
     }
 
     card.addEventListener('click', function (e) {
@@ -1184,8 +1270,32 @@
           countEl.classList.add('is-bump');
         }
         burst(e);
+        lightCandle();
       });
       btn.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    }
+
+    /* 오늘의 말씀 나누기 — Web Share API, 미지원이면 복사 후 안내 */
+    if (wordShare) {
+      wordShare.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var text = '오늘의 말씀\n' + '\u201C' + todayVerse[1] + '\u201D\n\u2014 ' + todayVerse[0];
+        var url = location.href.split('#')[0];
+        if (navigator.share) {
+          navigator.share({ title: '오늘의 말씀 · 참포도나무교회', text: text, url: url }).catch(function (err) {
+            if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+            fallback();
+          });
+          return;
+        }
+        fallback();
+        function fallback() {
+          Promise.resolve(copyText(text + '\n' + url)).then(function (ok) {
+            toast(ok === false ? '복사하지 못했습니다. 길게 눌러 선택해 주세요.' : '오늘의 말씀과 주소가 복사되었습니다');
+          });
+        }
+      });
+      wordShare.addEventListener('keydown', function (e) { e.stopPropagation(); });
     }
   })();
 
