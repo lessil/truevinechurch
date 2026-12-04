@@ -522,8 +522,20 @@ cite { font-style: normal; }
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
-  background: #07100B;
+  background: radial-gradient(120% 92% at 50% 38%, #FCF9F2 0%, var(--ivory) 54%, #EDE7D8 100%);
   isolation: isolate;
+}
+/* 1막 · 빛의 문 — 스크롤하면 둥근 액자로 줄어드는 프레임 */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #07100B;
+  transform-origin: 50% 44%;
+  transform: scale(var(--fs, 1));
+  border-radius: var(--fr, 0px);
+  box-shadow: 0 28px 64px rgb(8 18 12 / calc(var(--mo, 0) * 0.3));
+  will-change: transform, border-radius;
 }
 .hero-media {
   position: absolute;
@@ -2028,6 +2040,365 @@ cite { font-style: normal; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ============================================================
+   v6 · CINEMATIC LAYER
+   오프닝 커튼 · 빛의 문 · 말씀 리빌 · 주보 스튜디오 · 기도 카드
+   ============================================================ */
+
+/* ---------- 1. 오프닝 커튼 ---------- */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 40% at 50% 46%, rgba(201, 168, 99, 0.16) 0%, rgba(201, 168, 99, 0.04) 48%, transparent 74%),
+    linear-gradient(180deg, #06110C 0%, #0B1B13 54%, #050E09 100%);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.55s ease, transform 0.62s var(--ease-out);
+  will-change: opacity, transform;
+}
+.intro-curtain.is-open { opacity: 0; transform: scale(1.055); }
+.intro-curtain.is-done { display: none; }.ic-stage { display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vw, 30px); }
+.ic-cross { width: clamp(58px, 8vw, 86px); height: auto; overflow: visible; }
+.ic-stroke {
+  stroke: #DFC796;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 9px rgba(223, 199, 150, 0.6));
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.ic-stroke--arm { transition-duration: 0.3s; transition-delay: 0.32s; }
+.intro-curtain.is-draw .ic-stroke { stroke-dashoffset: 0; }
+.ic-caption {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(233, 214, 178, 0.62);
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.5s ease 0.42s, transform 0.7s var(--ease-out) 0.42s;
+}
+.intro-curtain.is-draw .ic-caption { opacity: 1; transform: none; }
+
+/* ---------- 2. 빛의 문 · 카운트다운 ---------- */
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.hero-count {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  padding: 7px 16px 7px 13px;
+  border: 1px solid rgba(217, 190, 143, 0.36);
+  border-radius: var(--r-pill);
+  background: rgba(5, 14, 10, 0.42);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #F1E8D6;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+.hc-dot {
+  width: 6px; height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold-light);
+  animation: hc-pulse 2.8s ease-out infinite;
+}
+@keyframes hc-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 190, 143, 0.5); }
+  68%  { box-shadow: 0 0 0 9px rgba(217, 190, 143, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 190, 143, 0); }
+}
+.hc-label { color: rgba(242, 236, 222, 0.72); font-weight: 500; }
+.hc-time { color: #FFFFFF; font-weight: 700; letter-spacing: 0.015em; }
+.hero-count.is-live {
+  border-color: rgba(240, 218, 176, 0.8);
+  background: linear-gradient(115deg, #E7CFA4 0%, #C9A766 100%);
+  color: #112016;
+  box-shadow: 0 10px 26px rgba(8, 18, 12, 0.28);
+}
+.hero-count.is-live .hc-dot { background: #17301F; animation: none; }
+.hero-count.is-live .hc-label { color: rgba(17, 32, 22, 0.74); }
+.hero-count.is-live .hc-time { color: #112016; }
+
+/* ---------- 3. 한 줄씩 불이 켜지는 말씀 ---------- */
+.wd-verse .word-reveal {
+  opacity: 0.22;
+  color: #767A6F;
+  transition: opacity 0.55s ease, color 0.55s ease, text-shadow 0.7s ease;
+}
+.wd-verse .word-reveal.is-on { opacity: 1; color: var(--ink); }
+.wd-verse .word-reveal.is-on.is-lit {
+  color: var(--gold-ink);
+  text-shadow: 0 0 22px rgba(184, 147, 82, 0.5);
+}
+
+/* ---------- 4. 주보 스튜디오 · 금빛 쉬머 ---------- */
+.bc-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: linear-gradient(105deg,
+    rgba(255, 246, 226, 0) 42%,
+    rgba(255, 240, 208, 0.26) 48%,
+    rgba(228, 190, 126, 0.22) 52%,
+    rgba(255, 246, 226, 0) 58%);
+  background-size: 270% 270%;
+  background-repeat: no-repeat;
+  background-position: var(--shim, 10%) 0;
+  mix-blend-mode: soft-light;
+  opacity: var(--sho, 0);
+  transition: opacity 0.5s ease;
+}
+
+/* ---------- 5. 3D 플립 기도 카드 ---------- */
+.prayer-wrap {
+  margin-top: clamp(34px, 4.4vw, 56px);
+  text-align: center;
+}
+.pc-kicker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: clamp(14px, 1.8vw, 20px);
+}
+.prayer-card {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  perspective: 1500px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.prayer-card:focus-visible { outline-offset: 6px; border-radius: var(--r-xl); }
+.pcard-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.32, 0.9, 0.24, 1);
+  will-change: transform;
+}
+.prayer-card.is-flipped .pcard-inner { transform: rotateY(180deg); }
+.prayer-card:not(.is-flipped) .pcard-back { pointer-events: none; }
+.prayer-card.is-flipped .pcard-front { pointer-events: none; }
+.pcard-face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(300px, 40vw, 340px);
+  padding: clamp(26px, 3.2vw, 38px);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.pcard-front {
+  border: 1px solid rgba(201, 168, 99, 0.42);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(201, 168, 99, 0.24) 0%, transparent 56%),
+    radial-gradient(110% 110% at 0% 100%, rgba(44, 84, 66, 0.55) 0%, transparent 62%),
+    linear-gradient(158deg, #16301F 0%, #0A1710 100%);
+  color: var(--on-dark);
+  box-shadow: 0 20px 48px rgba(5, 12, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.pcf-halo {
+  position: absolute;
+  left: 50%; top: 42%;
+  width: 320px; height: 320px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(217, 190, 143, 0.16), transparent);
+  pointer-events: none;
+}
+.pcf-ico {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border: 1px solid rgba(233, 208, 164, 0.36);
+  border-radius: 14px;
+  background: rgba(201, 168, 99, 0.13);
+  color: var(--gold-pale);
+}
+.pcf-ico svg { width: 24px; height: 24px; }
+.pcf-kicker {
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+.pcf-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  line-height: 1.35;
+  color: #FFFCF4;
+}
+.pcf-sub { font-size: 1rem; line-height: 1.8; color: #CBD3C6; text-wrap: pretty; }
+.pcf-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 18px;
+  border: 1px solid rgba(233, 208, 164, 0.42);
+  border-radius: var(--r-pill);
+  background: rgba(233, 208, 164, 0.12);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #F6EAD2;
+}
+.pcf-hint svg { width: 15px; height: 15px; }
+.pcard-back {
+  transform: rotateY(180deg);
+  border: 1px solid rgba(184, 147, 82, 0.32);
+  background:
+    radial-gradient(105% 100% at 100% 0%, rgba(184, 147, 82, 0.14) 0%, transparent 58%),
+    linear-gradient(170deg, #FCFAF3 0%, #F2ECDE 100%);
+  color: var(--ink);
+  box-shadow: var(--sh-card);
+}
+.pcb-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.pcb-text {
+  max-width: 32ch;
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.9;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.amen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 0 24px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #DFC393 0%, #C6A263 100%);
+  color: #112016;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(120, 90, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.amen-btn:hover { background: linear-gradient(135deg, #E9D0A4 0%, #CFAC6E 100%); }
+.amen-btn .amen-emoji { font-size: 1.125rem; line-height: 1; }
+.amen-count { font-size: 0.8125rem; line-height: 1.6; color: var(--text); }
+.amen-count.is-bump { animation: amen-bump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes amen-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.09); color: var(--gold-ink); }
+  100% { transform: scale(1); }
+}
+.pcb-hint { font-size: 0.75rem; color: var(--muted); }
+.amen-spark {
+  position: absolute;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #FFFDF4 0%, #F2D79F 34%, rgba(216, 170, 96, 0) 72%);
+  filter: drop-shadow(0 0 6px rgba(240, 205, 140, 0.75));
+  will-change: transform, opacity;
+  animation: amen-pop 0.95s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+@keyframes amen-pop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  22%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px))) scale(var(--sc, 1)); }
+}
+
+/* ---------- 6. 그려지는 오시는 길 ---------- */
+.js .route-arrow { opacity: 0; }
+.route-line { will-change: stroke-dashoffset; }
+
+/* ---------- 7. 쫀득한 스프링 터치 ---------- */
+.btn {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn:active,
+.zoom-btn:active,
+.pl-main:active,
+.jubo-toggle:active,
+.amen-btn:active,
+.textsize:active,
+.share-btn:active,
+.header-tel:active,
+.footer-share:active,
+.dock a:active {
+  transform: scale(0.96);
+  transition-duration: 0.1s;
+}
+.bcard:active { transform: scale(0.985); }
+.bulletin-thumb:active { transform: scale(0.992); }
+.bulletin-thumb { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* 스크롤 연동 3D 틸트 — 손가락 기기·작은 화면 */
+@media (hover: none), (max-width: 760px) {
+  .bulletin-card { perspective: 1050px; }
+  .bc-inner {
+    transform: rotateX(var(--sx, 0deg)) rotateY(var(--sy, 0deg));
+    transition: transform 0.35s ease-out, box-shadow 0.5s ease, border-color 0.4s ease;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-count { font-size: 0.75rem; padding: 6px 13px 6px 11px; gap: 3px 7px; }
+  .hero-pills { gap: 8px 10px; margin-bottom: 2px; }
+  .hero-count.is-live .hc-time { font-size: 0.75rem; }
+  .pcard-face { min-height: 300px; padding: 24px 20px 26px; }
+  .pcard-front { justify-content: center; }
+  .pcb-text { font-size: 1rem; line-height: 1.85; }
+  .prayer-wrap { margin-top: 30px; }
+}
+
+/* 새 요소들의 모션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain { display: none !important; }
+  .hero-frame { transform: none !important; border-radius: 0 !important; }
+  .hero-count .hc-dot { animation: none !important; }
+  .wd-verse .word-reveal { opacity: 1 !important; color: inherit !important; text-shadow: none !important; }
+  .bc-shimmer { display: none !important; }
+  .pcard-inner { transition: none !important; transform: none !important; }
+  .pcard-face { transform: none !important; backface-visibility: visible !important; }
+  .prayer-card:not(.is-flipped) .pcard-back { display: none; }
+  .prayer-card.is-flipped .pcard-front { display: none; }
+  .amen-spark { display: none !important; }
+  .js .route-arrow { opacity: 1; }
+  .bcard:active, .btn:active, .bulletin-thumb:active { transform: none; }
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1180px) {
@@ -2123,8 +2494,6 @@ cite { font-style: normal; }
   .sum-title { font-size: 1.6rem; }
   .sum-verse p { font-size: 1rem; }
   .bulletin { margin-top: 30px; }
-  .bulletin-card { perspective: none; }
-  .bc-inner { transform: none !important; }
 
   .bento--worship { grid-template-columns: minmax(0, 1fr); }
   .scr, .scr--sun, .bcard--praise, .bcard--offering { grid-column: span 1; }
@@ -2233,6 +2602,7 @@ cite { font-style: normal; }
   #jubo .webjubo,
   #jubo .print-note,
   #jubo .bulletin,
+  #jubo .prayer-wrap,
   .skip-link,
   .progress,
   .toast,

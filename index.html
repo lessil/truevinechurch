@@ -19,10 +19,20 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NanumMyeongjo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-christmas.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/styles.css?v=16">
+<link rel="stylesheet" href="assets/styles.css?v=17">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
+<!-- ================= OPENING CURTAIN · 황금 십자가가 그려진 뒤 열리는 1.3초 ================= -->
+<div class="intro-curtain" id="introCurtain" aria-hidden="true">
+  <div class="ic-stage">
+    <svg class="ic-cross" viewBox="0 0 120 168" fill="none" focusable="false" aria-hidden="true">
+      <path class="ic-stroke" pathLength="1" d="M60 10V158"/>
+      <path class="ic-stroke ic-stroke--arm" pathLength="1" d="M16 64H104"/>
+    </svg>
+    <p class="ic-caption"><span class="num">2026</span> · True Vine Church</p>
+  </div>
+</div>
 <a class="skip-link" href="#jubo">주보로 바로 가기</a>
 <div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -75,6 +85,7 @@
   <!-- ================= HERO · 시네마틱 ================= -->
   <div class="hero-stage" id="heroStage">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-frame" id="heroFrame">
       <figure class="hero-media" id="heroMedia">
         <img id="heroPhoto" src="assets/hero-christmas.jpg" width="1672" height="941" fetchpriority="high"
              alt="원목 강단과 나무 십자가, 금색 불빛의 성탄 트리와 촛불, 창밖 겨울 볕으로 꾸며진 따뜻하고 평화로운 예배당">
@@ -109,13 +120,23 @@
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-dim" id="heroDim" aria-hidden="true"></div>
       <div class="hero-vignette" aria-hidden="true"></div>
+      </div><!-- /hero-frame -->
 
       <div class="hero-copy hero-copy--intro" id="heroIntro">
         <div class="container hero-intro-inner">
-          <p class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>대한예수교장로회(백석)</span><span class="sep" aria-hidden="true"></span><span>담임목사 오국희</span>
-          </p>
+          <div class="hero-pills">
+            <p class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>대한예수교장로회(백석)</span><span class="sep" aria-hidden="true"></span><span>담임목사 오국희</span>
+            </p>
+
+            <p class="hero-count" id="heroCount">
+              <span class="hc-dot" aria-hidden="true"></span>
+              <span class="hc-label" id="heroCountLabel">다음 주일예배까지</span>
+              <span class="hc-time num" id="heroCountTime" role="timer">D-1 · 00:00:00</span>
+            </p>
+          </div>
+
           <h1 id="hero-title" class="kino">참포도나무교회</h1>
           <p class="hero-en" aria-hidden="true">True Vine Church</p>
 
@@ -191,7 +212,7 @@
         <!-- 이달의 말씀 -->
         <article class="bcard bcard--word spot reveal" style="--i:0">
           <p class="wd-label"><span class="wd-dot" aria-hidden="true"></span><span class="num">12</span>월 묵상 말씀</p>
-          <p class="wd-verse">“그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새 것이 되었도다”</p>
+          <p class="wd-verse" data-word-reveal>“그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새 것이 되었도다”</p>
           <p class="wd-ref">고린도후서 <span class="num">5:17</span></p>
           <p class="wd-note">이전 것은 지나갔습니다. 새 것이 되었습니다.</p>
         </article>
@@ -247,7 +268,7 @@
             <span class="s-tag" hidden></span>
             <span class="s-day">Sunday</span>
           </div>
-          <p class="s-time"><b class="num">11:00</b><em>오전</em></p>
+          <p class="s-time"><b class="num" data-roll>11:00</b><em>오전</em></p>
           <h3 class="s-name">주일예배</h3>
           <p class="s-note">한 주의 중심, 온 성도가 함께 드리는 예배</p>
         </article>
@@ -261,7 +282,7 @@
             <span class="s-tag" hidden></span>
             <span class="s-day">Wednesday</span>
           </div>
-          <p class="s-time"><b class="num">19:00</b><em>오후</em></p>
+          <p class="s-time"><b class="num" data-roll>19:00</b><em>오후</em></p>
           <h3 class="s-name">수요기도회</h3>
           <p class="s-note">한 주간을 말씀과 기도로 지킵니다</p>
         </article>
@@ -275,7 +296,7 @@
             <span class="s-tag" hidden></span>
             <span class="s-day">Friday</span>
           </div>
-          <p class="s-time"><b class="num">19:00</b><em>오후</em></p>
+          <p class="s-time"><b class="num" data-roll>19:00</b><em>오후</em></p>
           <h3 class="s-name">금요기도회</h3>
           <p class="s-note">금요일 저녁, 함께 무릎 꿇고 기도합니다</p>
         </article>
@@ -289,7 +310,7 @@
             <span class="s-tag" hidden></span>
             <span class="s-day">Sunday</span>
           </div>
-          <p class="s-time"><b class="num">14:00</b><em>오후</em></p>
+          <p class="s-time"><b class="num" data-roll>14:00</b><em>오후</em></p>
           <h3 class="s-name">새가족 모임</h3>
           <p class="s-note">교회를 처음 찾은 분들을 위한 자리</p>
         </article>
@@ -419,6 +440,7 @@
               <button class="bulletin-thumb" type="button" data-page="1" aria-label="주보 1면 크게 보기">
                 <img src="assets/bulletin_1.png" width="1080" height="1910" decoding="async"
                      alt="2026년 11월 29일 주보 1면 — 표지, 이 주의 교회소식, 기도제목, 예배 안내">
+                <span class="bc-shimmer" aria-hidden="true"></span>
                 <span class="bc-gloss" aria-hidden="true"></span>
               </button>
               <figcaption>
@@ -439,6 +461,7 @@
               <button class="bulletin-thumb" type="button" data-page="2" aria-label="주보 2면 크게 보기">
                 <img src="assets/bulletin_2.png" width="1080" height="1890" decoding="async"
                      alt="2026년 11월 29일 주보 2면 — 주일예배 순서, 오늘의 본문, 예배 안내">
+                <span class="bc-shimmer" aria-hidden="true"></span>
                 <span class="bc-gloss" aria-hidden="true"></span>
               </button>
               <figcaption>
@@ -460,6 +483,41 @@
           <span>주보는 매주 주일 예배를 앞두고 새 주보로 올라갑니다. 인쇄하거나 PDF로 저장하시면 <span class="num">1</span>면과 <span class="num">2</span>면이 각각 A4 한 장씩 깔끔하게 출력됩니다.</span>
         </p>
       </div>
+
+      <!-- 3D 플립 기도 카드 — 눌러서 뒤집고, 함께 아멘 -->
+      <section class="prayer-wrap reveal" aria-label="이번 주 합심 기도제목">
+        <p class="pc-kicker">Prayer</p>
+
+        <div class="prayer-card" id="prayerCard" role="button" tabindex="0" aria-pressed="false"
+             aria-label="합심 기도 카드 — 눌러서 함께 기도하기">
+          <div class="pcard-inner">
+            <div class="pcard-face pcard-front" id="prayerFront">
+              <span class="pcf-halo" aria-hidden="true"></span>
+              <span class="pcf-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.6s-6.9-4.3-6.9-9.2a3.9 3.9 0 0 1 6.9-2.4 3.9 3.9 0 0 1 6.9 2.4c0 4.9-6.9 9.2-6.9 9.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </span>
+              <p class="pcf-kicker"><span class="num">12월</span> · 합심기도</p>
+              <p class="pcf-title">이번 주 합심 기도제목</p>
+              <p class="pcf-sub">예배 · 훈련 · 교제 · 전도 · 섬김<br>다섯 가지 기도제목을 마음에 품고 함께 기도합니다.</p>
+              <span class="pcf-hint">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                눌러서 함께 기도하기
+              </span>
+            </div>
+
+            <div class="pcard-face pcard-back" id="prayerBack" aria-hidden="true">
+              <p class="pcb-label">함께 드리는 기도</p>
+              <p class="pcb-text">주님, 주의 영광 가득한 예배 되게 하옵소서. 예수님을 닮아가게 하시고, 함께 나누고 함께 성장하게 하시며, 한 영혼을 마음에 품고 기도하게 하시고, 받은 은사대로 헌신하게 하옵소서.</p>
+              <button class="amen-btn" type="button" id="amenBtn">
+                <span class="amen-emoji" aria-hidden="true">🙏</span>
+                함께 아멘하기
+              </button>
+              <p class="amen-count" id="amenCount" aria-live="polite"><span class="num" id="amenNum">0</span>번 함께했습니다 · 이 기기에 저장됩니다</p>
+              <p class="pcb-hint">카드를 다시 누르면 돌아갑니다</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="jubo-more">
         <button class="btn jubo-toggle" type="button" id="juboToggle" aria-expanded="false" aria-controls="webjubo">
@@ -676,9 +734,9 @@
             <line x1="69.8" y1="-30" x2="149.1" y2="510" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.9"/>
             <line x1="317.0" y1="-30" x2="452.0" y2="510" stroke="#8C9440" stroke-width="5" opacity="0.6"/>
             <path d="M 400 360 L 390 312 L 147 343 L 112 80" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
-            <path d="M 400 360 L 390 312 L 147 343 L 112 80" fill="none" stroke="#B89352" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 13"/>
-            <path d="M 278.5 322.5 l -15 5 l 14.4 5.4 z" fill="#B89352" stroke="#FFFFFF" stroke-width="1.6"/>
-            <path d="M 132.5 203.5 l -7 -13 l 10.4 1.6 z" fill="#B89352" stroke="#FFFFFF" stroke-width="1.6"/>
+            <path id="routePath" class="route-line" d="M 400 360 L 390 312 L 147 343 L 112 80" fill="none" stroke="#B89352" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="route-arrow" d="M 278.5 322.5 l -15 5 l 14.4 5.4 z" fill="#B89352" stroke="#FFFFFF" stroke-width="1.6"/>
+            <path class="route-arrow" d="M 132.5 203.5 l -7 -13 l 10.4 1.6 z" fill="#B89352" stroke="#FFFFFF" stroke-width="1.6"/>
             <circle cx="400" cy="360" r="8.5" fill="#1B3B2B" stroke="#FFFFFF" stroke-width="3.5"/>
             <circle cx="112" cy="106" r="44" fill="#1B3B2B" opacity="0.05"/>
             <path d="M112 86 C 97 66 86 55 86 36 a 26 26 0 1 1 52 0 c 0 19 -11 30 -26 50 z" fill="#1B3B2B" stroke="#FAF7F0" stroke-width="4.5"/>
@@ -819,6 +877,6 @@
   <p class="viewer-hint" id="viewerHint"><span class="num">+</span> <span class="num">−</span> 로 확대·축소 · <span class="num">1</span>면/<span class="num">2</span>면 전환 · <kbd>Esc</kbd> 닫기</p>
 </div>
 
-<script src="assets/main.js?v=16" defer></script>
+<script src="assets/main.js?v=17" defer></script>
 </body>
 </html>

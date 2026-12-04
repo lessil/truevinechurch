@@ -134,6 +134,7 @@
   var navLinks = [].slice.call(doc.querySelectorAll('.nav a'));
   var dockLinks = [].slice.call(doc.querySelectorAll('.dock a'));
   var heroStage = $('heroStage');
+  var heroFrame = $('heroFrame');
   var heroIntro = $('heroIntro');
   var heroVerse = $('heroVerse');
   var heroMedia = $('heroMedia');
@@ -185,11 +186,21 @@
         heroVerse.style.transform = 'translate3d(0,' + (36 * (1 - inn)).toFixed(1) + 'px,0)';
       }
       if (heroMedia) {
-        heroMedia.style.transform = 'scale(' + (1.06 + 0.13 * hp).toFixed(4) + ') translate3d(0,' + (-1.4 * hp).toFixed(2) + '%,0)';
+        heroMedia.style.transform = 'scale(' + (1.04 + 0.08 * hp).toFixed(4) + ') translate3d(0,' + (-1.2 * hp).toFixed(2) + '%,0)';
+      }
+      /* 빛의 문 — 스크롤에 따라 히어로 액자가 둥근 카드로 축소 */
+      if (heroFrame) {
+        var morph = smooth(0.16, 0.78, hp);
+        heroFrame.style.setProperty('--fs', (1 - 0.10 * morph).toFixed(4));
+        heroFrame.style.setProperty('--fr', (28 * morph).toFixed(1) + 'px');
+        heroFrame.style.setProperty('--mo', morph.toFixed(3));
       }
       if (heroDim) heroDim.style.opacity = (0.16 * out + 0.58 * inn).toFixed(3);
       if (heroCue) heroCue.style.opacity = (1 - out).toFixed(3);
     }
+
+    /* v6 — 말씀 리빌 · 주보 쉬머/틸트 */
+    v6Scroll();
 
     /* 현재 위치 메뉴 — 기준선보다 위에 있는 섹션 중 가장 가까운 곳 */
     var line = y + window.innerHeight * 0.42;
@@ -221,8 +232,9 @@
     if (!ctx) return;
 
     var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    var bokeh = [], snow = [], raf = 0, last = 0, visible = true;
+    var bokeh = [], snow = [], sparks = [], raf = 0, last = 0, visible = true;
     var tx = 0, ty = 0, px = 0, py = 0;
+    var sparkBudget = 0;
 
     function sprite(size, stops) {
       var c = doc.createElement('canvas');
@@ -248,6 +260,12 @@
       [0, 'rgba(255, 255, 255, 0.95)'],
       [0.36, 'rgba(240, 248, 255, 0.55)'],
       [1, 'rgba(230, 240, 255, 0)']
+    ]);
+    var sparkSprite = sprite(64, [
+      [0, 'rgba(255, 253, 245, 1)'],
+      [0.2, 'rgba(255, 238, 200, 0.95)'],
+      [0.48, 'rgba(235, 190, 118, 0.5)'],
+      [1, 'rgba(226, 168, 84, 0)']
     ]);
 
     function rand(a, b) { return a + Math.random() * (b - a); }
@@ -305,15 +323,20 @@
         ctx.globalAlpha = s.a;
         ctx.drawImage(flake, sx - size / 2, sy - size / 2, size, size);
       }
+      for (i = 0; i < sparks.length; i++) {
+        var k = sparks[i];
+        var ks = k.r * (0.45 + 0.55 * k.life);
+        ctx.globalAlpha = Math.max(0, k.life) * k.a;
+        ctx.drawImage(sparkSprite, k.x - ks / 2, k.y - ks / 2, ks, ks);
+      }
       ctx.globalAlpha = 1;
 
       if (t !== undefined) last = t;
     }
 
     function resize() {
-      var box = cvs.getBoundingClientRect();
-      W = Math.max(1, Math.round(box.width));
-      H = Math.max(1, Math.round(box.height));
+      W = Math.max(1, Math.round(cvs.clientWidth || 1));
+      H = Math.max(1, Math.round(cvs.clientHeight || 1));
       cvs.width = Math.round(W * dpr);
       cvs.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -349,6 +372,15 @@
         if (s.x < -10) s.x = W + 10;
         else if (s.x > W + 10) s.x = -10;
       }
+      for (i = sparks.length - 1; i >= 0; i--) {
+        var k = sparks[i];
+        k.life -= dts / k.ttl;
+        if (k.life <= 0) { sparks.splice(i, 1); continue; }
+        k.x += k.vx * dts;
+        k.y += k.vy * dts;
+        k.vx += k.ax * dts;
+        k.vy += (k.ay - 18) * dts;
+      }
       paint();
     }
 
@@ -383,10 +415,49 @@
       if (doc.hidden) stop(); else if (visible) start();
     });
 
-    var hero = cvs.parentNode;
+    var hero = cvs.closest('.hero') || cvs.parentNode;
+
+    /* 손끝 금빛 입자 — 프레임이 축소돼도 좌표가 어긋나지 않게 화면→캔버스 변환 */
+    function localPoint(clientX, clientY) {
+      var r = cvs.getBoundingClientRect();
+      var kx = r.width ? W / r.width : 1;
+      var ky = r.height ? H / r.height : 1;
+      return { x: (clientX - r.left) * kx, y: (clientY - r.top) * ky };
+    }
+    function spark(x, y, n, strong) {
+      if (reduceMQ.matches) return;
+      var count = n || 3;
+      for (var i = 0; i < count; i++) {
+        if (sparks.length > 90) sparks.shift();
+        sparks.push({
+          x: x + rand(-7, 7),
+          y: y + rand(-7, 7),
+          vx: rand(-13, 13),
+          vy: rand(-34, -10) * (strong ? 1.7 : 1),
+          ax: rand(-9, 9),
+          ay: rand(-5, 6),
+          r: rand(5, strong ? 17 : 12),
+          a: rand(0.5, 0.95),
+          life: 1,
+          ttl: rand(0.75, strong ? 1.6 : 1.15)
+        });
+      }
+    }
+
     hero.addEventListener('pointermove', function (e) {
       tx = (e.clientX / window.innerWidth - 0.5) * 2;
       ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      /* 터치 드래그는 조금 더 촘촘히, 마우스는 가볍게 */
+      sparkBudget += e.pointerType === 'touch' ? 1 : 0.42;
+      if (sparkBudget >= 1) {
+        sparkBudget = 0;
+        var p = localPoint(e.clientX, e.clientY);
+        spark(p.x, p.y, 1, false);
+      }
+    }, { passive: true });
+    hero.addEventListener('pointerdown', function (e) {
+      var p = localPoint(e.clientX, e.clientY);
+      spark(p.x, p.y, 7, true);
     }, { passive: true });
     hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; }, { passive: true });
 
@@ -861,6 +932,296 @@
         { enableHighAccuracy: false, timeout: 9000, maximumAge: 600000 }
       );
     });
+  })();
+
+  /* ============================================================
+     v6 · 시네마틱 인터랙션
+     1) 오프닝 커튼 2) 다음 예배 카운트다운 3) 말씀 단어 리빌
+     4) 예배 시간 숫자 롤링 5) 주보 스크롤 틸트·쉬머
+     6) 기도 카드 플립·아멘 7) 약도 경로 드로잉
+     ============================================================ */
+
+  /* ---------------- 1. 오프닝 커튼 ---------------- */
+  (function introCurtain() {
+    var c = $('introCurtain');
+    if (!c) return;
+    if (reduceMQ.matches) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      return;
+    }
+    window.requestAnimationFrame(function () { c.classList.add('is-draw'); });
+    window.setTimeout(function () { c.classList.add('is-open'); }, 660);
+    window.setTimeout(function () { c.classList.add('is-done'); }, 1280);
+  })();
+
+  /* ---------------- 2. 다음 주일예배 카운트다운 (한국 시간 기준) ---------------- */
+  (function countdown() {
+    var box = $('heroCount');
+    var label = $('heroCountLabel');
+    var time = $('heroCountTime');
+    if (!box || !time) return;
+
+    var KST = 9 * 3600000;
+    var DAY = 86400000;
+    var HOUR = 3600000;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    function paint() {
+      var now = Date.now() + KST;            /* UTC 필드 = 한국 벽시계 */
+      var d = new Date(now);
+      var day = d.getUTCDay();
+      var hh = d.getUTCHours();
+      var midnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+
+      if (day === 0 && hh === 11) {
+        box.classList.add('is-live');
+        if (label) label.textContent = '지금';
+        time.textContent = '주일예배 시간입니다';
+        return;
+      }
+      box.classList.remove('is-live');
+      if (label) label.textContent = '다음 주일예배까지';
+
+      var targetMidnight = midnight + ((7 - day) % 7) * DAY;
+      var target = targetMidnight + 11 * HOUR;
+      if (target <= now) {
+        target += 7 * DAY;
+        targetMidnight += 7 * DAY;
+      }
+      var diff = Math.max(0, target - now);
+      var days = Math.max(0, Math.round((targetMidnight - midnight) / DAY));
+      var h2 = Math.floor((diff % DAY) / HOUR);
+      var m = Math.floor((diff % HOUR) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      time.textContent = 'D-' + days + ' · ' + pad(h2) + ':' + pad(m) + ':' + pad(s);
+    }
+
+    paint();
+    window.setInterval(function () { if (!doc.hidden) paint(); }, 1000);
+  })();
+
+  /* ---------------- 3. 한 어절씩 불이 켜지는 말씀 ---------------- */
+  var wordParas = [];
+  (function wordReveal() {
+    var els = [].slice.call(doc.querySelectorAll('[data-word-reveal]'));
+    if (!els.length) return;
+
+    els.forEach(function (el) {
+      var source = el.textContent.replace(/\s+/g, ' ').trim();
+      var parts = source.split(' ');
+      el.textContent = '';
+      var spans = [];
+      parts.forEach(function (w, i) {
+        var sp = doc.createElement('span');
+        sp.className = 'word-reveal';
+        sp.textContent = w;
+        el.appendChild(sp);
+        if (i < parts.length - 1) el.appendChild(doc.createTextNode(' '));
+        spans.push(sp);
+      });
+      wordParas.push({ el: el, spans: spans, lit: -1 });
+    });
+
+    if (reduceMQ.matches || !('IntersectionObserver' in window)) {
+      wordParas.forEach(function (p) {
+        p.spans.forEach(function (s) { s.classList.add('is-on'); });
+      });
+      wordParas = [];
+    }
+  })();
+
+  function v6Words() {
+    if (!wordParas || !wordParas.length) return;
+    var vh = window.innerHeight;
+    wordParas.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) return;
+      var prog = clamp((vh * 0.92 - r.top) / (vh * 0.38), 0, 1);
+      var n = Math.round(prog * p.spans.length);
+      if (n === p.lit) return;
+      for (var i = 0; i < p.spans.length; i++) {
+        var on = i < n;
+        p.spans[i].classList.toggle('is-on', on);
+        p.spans[i].classList.toggle('is-lit', on && i === n - 1 && n < p.spans.length);
+      }
+      p.lit = n;
+    });
+  }
+
+  /* ---------------- 4. 예배 시간 숫자 롤링 ---------------- */
+  (function rollNumbers() {
+    var els = [].slice.call(doc.querySelectorAll('[data-roll]'));
+    if (!els.length) return;
+    if (reduceMQ.matches || !('IntersectionObserver' in window)) return;
+
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    function roll(el) {
+      var target = (el.textContent || '').trim();
+      var m = /^(\d{1,2}):(\d{2})$/.exec(target);
+      if (!m) return;
+      var total = Number(m[1]) * 60 + Number(m[2]);
+      var dur = 1150;
+      var start = 0;
+      function step(t) {
+        if (!start) start = t;
+        var p = clamp((t - start) / dur, 0, 1);
+        var e = 1 - Math.pow(1 - p, 3);
+        var v = Math.round(total * e);
+        el.textContent = pad(Math.floor(v / 60)) + ':' + pad(v % 60);
+        if (p < 1) window.requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        roll(en.target);
+      });
+    }, { threshold: 0.45 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------------- 5. 주보 스크롤 틸트 · 금빛 쉬머 ---------------- */
+  var tiltCards = [].slice.call(doc.querySelectorAll('[data-tilt]'));
+  var coarseMQ = window.matchMedia('(hover: none), (max-width: 760px)');
+
+  function v6Tilt() {
+    if (!tiltCards || !tiltCards.length || reduceMQ.matches) return;
+    var vh = window.innerHeight;
+    var coarse = coarseMQ.matches;
+    tiltCards.forEach(function (card) {
+      var r = card.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) return;
+      var c = clamp((r.top + r.height / 2 - vh / 2) / (vh * 0.9), -1, 1);
+      var inner = card.querySelector('.bc-inner');
+      if (inner) {
+        inner.style.setProperty('--shim', (50 + c * 72).toFixed(1) + '%');
+        inner.style.setProperty('--sho', (0.16 + 0.42 * (1 - Math.abs(c))).toFixed(3));
+      }
+      if (coarse) {
+        card.style.setProperty('--sx', (c * -4.2).toFixed(2) + 'deg');
+        card.style.setProperty('--sy', (c * 3.4).toFixed(2) + 'deg');
+      }
+    });
+  }
+
+  function v6Scroll() {
+    v6Words();
+    v6Tilt();
+  }
+
+  /* ---------------- 6. 3D 플립 기도 카드 · 함께 아멘 ---------------- */
+  (function prayerCard() {
+    var card = $('prayerCard');
+    if (!card) return;
+    var front = $('prayerFront');
+    var back = $('prayerBack');
+    var btn = $('amenBtn');
+    var numEl = $('amenNum');
+    var countEl = $('amenCount');
+    var KEY = 'tv-amen-count';
+    var count = 0;
+    try { count = Math.max(0, parseInt(window.localStorage.getItem(KEY), 10) || 0); } catch (err) { count = 0; }
+    if (numEl) numEl.textContent = String(count);
+    if (btn) btn.tabIndex = -1;
+
+    var flipped = false;
+    function setFlip(next) {
+      flipped = next;
+      card.classList.toggle('is-flipped', next);
+      card.setAttribute('aria-pressed', String(next));
+      card.setAttribute('aria-label', next ? '합심 기도 카드 — 눌러서 접기' : '합심 기도 카드 — 눌러서 함께 기도하기');
+      if (front) front.setAttribute('aria-hidden', String(next));
+      if (back) back.setAttribute('aria-hidden', String(!next));
+      if (btn) btn.tabIndex = next ? 0 : -1;
+    }
+
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.amen-btn')) return;
+      setFlip(!flipped);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        setFlip(!flipped);
+      }
+    });
+
+    function burst(ev) {
+      if (!back || reduceMQ.matches) return;
+      var r = back.getBoundingClientRect();
+      var x = r.width / 2, y = r.height / 2;
+      if (ev && ev.clientX) { x = ev.clientX - r.left; y = ev.clientY - r.top; }
+      for (var i = 0; i < 16; i++) {
+        var s = doc.createElement('span');
+        var ang = (Math.PI * 2) * (i / 16) + Math.random() * 0.5;
+        var dist = 46 + Math.random() * 66;
+        s.className = 'amen-spark';
+        s.style.left = x.toFixed(1) + 'px';
+        s.style.top = y.toFixed(1) + 'px';
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist - 26).toFixed(1) + 'px');
+        s.style.setProperty('--sc', (0.5 + Math.random() * 0.9).toFixed(2));
+        back.appendChild(s);
+        (function (el) { window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1000); })(s);
+      }
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        count += 1;
+        if (numEl) numEl.textContent = String(count);
+        try { window.localStorage.setItem(KEY, String(count)); } catch (err) {}
+        if (countEl) {
+          countEl.classList.remove('is-bump');
+          void countEl.offsetWidth;
+          countEl.classList.add('is-bump');
+        }
+        burst(e);
+      });
+      btn.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    }
+  })();
+
+  /* ---------------- 7. 그려지는 오시는 길 ---------------- */
+  (function routeDraw() {
+    var line = $('routePath');
+    if (!line) return;
+    var arrows = [].slice.call(doc.querySelectorAll('.route-arrow'));
+
+    function showArrows() {
+      arrows.forEach(function (a) { a.style.opacity = '1'; });
+    }
+    if (reduceMQ.matches || !('IntersectionObserver' in window) || !line.getTotalLength) {
+      showArrows();
+      return;
+    }
+
+    var L = 0;
+    try { L = line.getTotalLength(); } catch (err) { L = 0; }
+    if (!L) { showArrows(); return; }
+
+    line.style.strokeDasharray = L + ' ' + L;
+    line.style.strokeDashoffset = String(L);
+
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      line.style.transition = 'stroke-dashoffset 1.7s cubic-bezier(0.3, 0.7, 0.2, 1)';
+      window.requestAnimationFrame(function () { line.style.strokeDashoffset = '0'; });
+      arrows.forEach(function (a, i) {
+        a.style.transition = 'opacity 0.5s ease ' + (1.45 + i * 0.18).toFixed(2) + 's';
+        a.style.opacity = '1';
+      });
+      window.setTimeout(function () { line.style.transition = ''; }, 1900);
+    }, { threshold: 0.35 });
+    io.observe(line.closest('.map-card') || line);
   })();
 
   /* ---------------- 히어로를 상단 바 아래까지 끌어올림 ---------------- */
