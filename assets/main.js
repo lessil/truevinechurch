@@ -589,8 +589,8 @@
         var hr = herald.querySelector('.hd-ref');
         var hn = herald.querySelector('.hd-note');
         items.push({
-          part: '성탄절 인사',
-          text: '성탄절 인사. ' + toSpeech(hv ? hv.textContent : '') + ' ' + toSpeech(hr ? hr.textContent : '') +
+          part: '대강절 인사',
+          text: '대강절 인사. ' + toSpeech(hv ? hv.textContent : '') + ' ' + toSpeech(hr ? hr.textContent : '') +
                 ' ' + toSpeech(hn ? hn.textContent : '')
         });
       }
