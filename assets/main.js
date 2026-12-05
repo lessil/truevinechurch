@@ -815,7 +815,7 @@
       page = n;
       errBox.hidden = true;
       img.hidden = false;
-      img.src = 'assets/bulletin_' + n + '.png?v=50';
+      img.src = 'assets/bulletin_' + n + '.png?v=51';
       img.alt = '주보 ' + n + '면 — 2026년 12월 6일';
       title.innerHTML = '주보 <span class="num">' + n + '</span>면';
       pageBtns.forEach(function (b) {
@@ -952,7 +952,7 @@
 
       if (canPrint) { window.print(); return; }
 
-      var url = 'assets/bulletin.pdf?v=50';
+      var url = 'assets/bulletin.pdf?v=51';
       var w = null;
       try { w = window.open(url, '_blank'); } catch (err) { w = null; }
       if (!w) window.location.href = url;
