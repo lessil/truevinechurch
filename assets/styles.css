@@ -1251,6 +1251,23 @@ cite { font-style: normal; }
   color: var(--gold-ink);
 }
 
+/* 이번 주 설교 삽화 — 크림 카드 안 4:3 액자 (둥근 모서리 · 은은한 그림자) */
+.sermon-art {
+  margin: clamp(16px, 2vw, 22px) 0 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-gold);
+  background: var(--ivory-3);
+  box-shadow: 0 1px 2px rgba(18, 24, 15, 0.05), 0 16px 34px rgba(18, 24, 15, 0.09);
+}
+.sermon-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 /* 이번 주 설교 카드 안 — 본문 낭독 플레이어 (말씀 섹션의 것과 같은 순정 디자인) */
 .sum--sermon .player { margin: 2px 0 0; }
 .sum--sermon .pl-status { margin: 10px 0 0; font-size: 0.8125rem; }
