@@ -18,11 +18,22 @@
     var w = parseInt(q.get('w') || '390', 10);
     var h = parseInt(q.get('h') || '844', 10);
     var t = q.get('t') || '';
+    var e = q.get('e') || '';
+    var s = parseInt(q.get('s') || '0', 10);
     var f = document.createElement('iframe');
     f.style.width = w + 'px';
     f.style.height = h + 'px';
     f.title = 'preview ' + w;
     f.src = 'index.html' + (t ? '#' + t : '');
+    f.addEventListener('load', function () {
+      setTimeout(function () {
+        try {
+          var d = f.contentDocument;
+          if (e && d.getElementById(e)) d.getElementById(e).scrollIntoView({ block: 'start' });
+          else if (s) f.contentWindow.scrollTo(0, s);
+        } catch (err) {}
+      }, 700);
+    });
     document.body.appendChild(f);
   })();
 </script>
