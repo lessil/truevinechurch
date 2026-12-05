@@ -15,7 +15,9 @@
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231B3B2B'/%3E%3Cpath d='M16 7.5v17' stroke='%23C9A863' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M16 14c4.2 0 7-2.4 7-2.4s-.9 4.4-4 5.4' fill='none' stroke='%23C9A863' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='1.6' fill='%23C9A863'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png?v=1">
 <!-- 홈 화면에 앱처럼 추가 (PWA · iOS). 서비스 워커는 쓰지 않습니다 — 주보 캐시 꼬임 방지 -->
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
@@ -25,7 +27,7 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NanumMyeongjo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-christmas.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/styles.css?v=19">
+<link rel="stylesheet" href="assets/styles.css?v=20">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -48,12 +50,19 @@
     <a class="brand" href="#top" aria-label="참포도나무교회 홈으로">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 40 40" fill="none">
-          <rect width="40" height="40" rx="12" fill="#1B3B2B"/>
-          <path d="M20 10.5v19.5" stroke="#C9A863" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M20 18.5c4.4 0 7.4-2.6 7.4-2.6s-1 4.8-4.3 5.8" stroke="#C9A863" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="20" cy="13" r="1.7" fill="#C9A863"/>
-          <circle cx="17.2" cy="15.4" r="1.5" fill="#C9A863"/>
-          <circle cx="20.4" cy="16.4" r="1.4" fill="#C9A863"/>
+          <rect width="40" height="40" rx="10.5" fill="#FBF8F0"/>
+          <rect x="0.6" y="0.6" width="38.8" height="38.8" rx="10" stroke="#E7DDC6" stroke-opacity="0.9"/>
+          <path d="M20 8.4v17.4" stroke="#C9A863" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M13.4 14.1h13.2" stroke="#C9A863" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M19.5 25.3C15 24.5 10.7 20.3 9.5 15.3c5.2.6 9.4 4.8 10 10Z" fill="#7F8E6C"/>
+          <path d="M20.5 25.3c4.5-.8 8.8-5 10-10-5.2.6-9.4 4.8-10 10Z" fill="#7F8E6C"/>
+          <path d="M19.1 24.6c-3.4-2-6.2-5.2-7.6-8.4" stroke="#6E7C5C" stroke-width="0.55" stroke-linecap="round" opacity="0.55"/>
+          <path d="M20.9 24.6c3.4-2 6.2-5.2 7.6-8.4" stroke="#6E7C5C" stroke-width="0.55" stroke-linecap="round" opacity="0.55"/>
+          <path d="M19.2 26.6c-.5.9-.5 1.7 0 2.2M20.8 26.6c.5.9.5 1.7 0 2.2" stroke="#C9A863" stroke-width="0.7" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="20" cy="29.2" r="1.75" fill="#8B6C90"/>
+          <circle cx="17.9" cy="31.1" r="1.75" fill="#957598"/>
+          <circle cx="22.1" cy="31.1" r="1.75" fill="#957598"/>
+          <circle cx="20" cy="32.9" r="1.75" fill="#8B6C90"/>
         </svg>
       </span>
       <span class="brand-text">
@@ -413,6 +422,29 @@
             <p><span class="vnum num">17</span>오직 위로부터 난 지혜는 첫째 성결하고 다음에 화평하고 관용하고 양순하며 긍휼과 선한 열매가 가득하고 편견과 거짓이 없나니</p>
             <p><span class="vnum num">18</span>화평하게 하는 자들은 화평으로 심어 의의 열매를 거두느니라</p>
           </blockquote>
+
+          <!-- 본문 낭독 — 성우 음성 MP3. 12월 묵상 말씀 듣기와 서로 겹치지 않게 한쪽만 재생됩니다 -->
+          <div class="player player--sermon" id="sermonPlayer">
+            <audio id="sermonAudio" preload="none" src="assets/audio/week-word.mp3?v=1" hidden></audio>
+            <button class="pl-main" type="button" id="sermonListenBtn" aria-describedby="sermonStatus">
+              <span class="pl-ico" aria-hidden="true">
+                <svg class="ico-play" viewBox="0 0 24 24" fill="none"><path d="M8.4 5.6 18 12l-9.6 6.4z" fill="currentColor"/></svg>
+                <svg class="ico-pause" viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>
+              </span>
+              <span class="pl-label" id="sermonListenLabel">본문 말씀 듣기</span>
+            </button>
+
+            <div class="eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <button class="pl-stop" type="button" id="sermonStop" aria-label="본문 낭독 정지">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+              <span>정지</span>
+            </button>
+          </div>
+          <p class="pl-status" id="sermonStatus" role="status" aria-live="polite">약 <span class="num">32</span>초 · 한국어 성우 음성</p>
+
           <p class="sum-when"><span class="num">2026.12.06</span><span class="dot" aria-hidden="true">·</span>주일예배 오전 <span class="num">11:00</span></p>
         </article>
 
@@ -914,6 +946,6 @@
   <p class="viewer-hint" id="viewerHint"><span class="num">+</span> <span class="num">−</span> 로 확대·축소 · <span class="num">1</span>면/<span class="num">2</span>면 전환 · <kbd>Esc</kbd> 닫기</p>
 </div>
 
-<script src="assets/main.js?v=21" defer></script>
+<script src="assets/main.js?v=22" defer></script>
 </body>
 </html>

@@ -1251,6 +1251,10 @@ cite { font-style: normal; }
   color: var(--gold-ink);
 }
 
+/* 이번 주 설교 카드 안 — 본문 낭독 플레이어 (말씀 섹션의 것과 같은 순정 디자인) */
+.sum--sermon .player { margin: 2px 0 0; }
+.sum--sermon .pl-status { margin: 10px 0 0; font-size: 0.8125rem; }
+
 /* 주보 이미지 카드 — 3D 틸트 + 글래스 광택 */
 .bulletin { margin-top: clamp(34px, 4.4vw, 58px); }
 .bulletin-grid {

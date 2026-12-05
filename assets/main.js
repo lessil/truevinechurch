@@ -637,102 +637,146 @@
   })();
 
   /* ---------------- 말씀 낭독 플레이어 (성우 음성 MP3) ---------------- */
-  (function player() {
-    var btn = $('listenBtn');
-    var stopBtn = $('stopBtn');
-    var box = $('player');
-    var label = $('listenLabel');
-    var status = $('playerStatus');
-    if (!btn || !box) return;
+  /* 두 낭독(12월 묵상 말씀 · 이번 주 설교 본문)이 겹쳐 재생되지 않도록
+     한쪽을 누르면 다른 쪽은 스스로 멈춥니다. */
+  (function players() {
+    var live = [];
 
-    var TRACK = { part: '12월 묵상 말씀', src: 'assets/audio/month-word.mp3' };
-    var LABEL_PLAY = '오늘의 말씀 듣기';
-    var LABEL_PAUSE = '일시정지';
-    var LABEL_RESUME = '이어서 듣기';
+    function init(cfg) {
+      var btn = $(cfg.btn);
+      var stopBtn = $(cfg.stopBtn);
+      var box = $(cfg.box);
+      var label = $(cfg.label);
+      var status = $(cfg.status);
+      if (!btn || !box) return;
 
-    var audio = $('wordAudio');
-    if (!audio) {
-      audio = new window.Audio();
-      audio.preload = 'metadata';
-    }
-    if (!audio.getAttribute('src')) audio.src = TRACK.src;
+      var TRACK = { part: cfg.part, src: cfg.src };
+      var LABEL_PLAY = cfg.play;
+      var LABEL_PAUSE = '일시정지';
+      var LABEL_RESUME = '이어서 듣기';
 
-    var state = 'idle'; /* idle | playing | paused */
-
-    function setLabel() {
-      if (!label) return;
-      label.textContent = state === 'playing' ? LABEL_PAUSE
-        : (state === 'paused' ? LABEL_RESUME : LABEL_PLAY);
-    }
-    function setState(next) {
-      state = next;
-      box.classList.toggle('is-playing', next === 'playing');
-      setLabel();
-    }
-    function say(msg) {
-      if (status) status.textContent = msg;
-    }
-    function fail() {
-      setState('idle');
-      say('음성을 재생하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
-    }
-    function play() {
-      var p;
-      try { p = audio.play(); }
-      catch (err) { fail(); return; }
-      if (p && typeof p.catch === 'function') p.catch(fail);
-    }
-
-    btn.addEventListener('click', function () {
-      if (state === 'playing') {
-        try { audio.pause(); } catch (err) {}
-        setState('paused');
-        say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
-        return;
+      var audio = $(cfg.audio);
+      if (!audio) {
+        audio = new window.Audio();
+        audio.preload = 'metadata';
       }
-      if (state === 'paused') {
+      if (!audio.getAttribute('src')) audio.src = TRACK.src;
+
+      var state = 'idle'; /* idle | playing | paused */
+
+      function setLabel() {
+        if (!label) return;
+        label.textContent = state === 'playing' ? LABEL_PAUSE
+          : (state === 'paused' ? LABEL_RESUME : LABEL_PLAY);
+      }
+      function setState(next) {
+        state = next;
+        box.classList.toggle('is-playing', next === 'playing');
+        setLabel();
+      }
+      function say(msg) {
+        if (status) status.textContent = msg;
+      }
+      function fail() {
+        setState('idle');
+        say('음성을 재생하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+      }
+      function play() {
+        var p;
+        try { p = audio.play(); }
+        catch (err) { fail(); return; }
+        if (p && typeof p.catch === 'function') p.catch(fail);
+      }
+      function rewind() {
+        try { audio.pause(); } catch (err) {}
+        try { audio.currentTime = 0; } catch (err) {}
+      }
+
+      var api = {
+        pauseFromOther: function () {
+          if (state === 'idle') {
+            try { audio.pause(); } catch (err) {}
+            return;
+          }
+          setState('idle');
+          rewind();
+          say('다른 말씀을 듣고 계셔서 멈췄습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
+        }
+      };
+      live.push(api);
+
+      function hushOthers() {
+        live.forEach(function (other) {
+          if (other !== api) other.pauseFromOther();
+        });
+      }
+
+      btn.addEventListener('click', function () {
+        if (state === 'playing') {
+          try { audio.pause(); } catch (err) {}
+          setState('paused');
+          say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
+          return;
+        }
+        if (state === 'paused') {
+          hushOthers();
+          setState('playing');
+          say(TRACK.part + ' 낭독 중…');
+          play();
+          return;
+        }
+        hushOthers();
+        try { audio.currentTime = 0; } catch (err) {}
         setState('playing');
         say(TRACK.part + ' 낭독 중…');
         play();
-        return;
-      }
-      try { audio.currentTime = 0; } catch (err) {}
-      setState('playing');
-      say(TRACK.part + ' 낭독 중…');
-      play();
-    });
+      });
 
-    if (stopBtn) {
-      stopBtn.addEventListener('click', function () {
-        try { audio.pause(); } catch (err) {}
-        try { audio.currentTime = 0; } catch (err) {}
+      if (stopBtn) {
+        stopBtn.addEventListener('click', function () {
+          rewind();
+          setState('idle');
+          say('멈췄습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
+        });
+      }
+
+      audio.addEventListener('playing', function () {
+        if (state !== 'playing') setState('playing');
+        say(TRACK.part + ' 낭독 중…');
+      });
+      audio.addEventListener('waiting', function () {
+        if (state === 'playing') say('잠시 음성을 준비하고 있습니다…');
+      });
+      audio.addEventListener('pause', function () {
+        if (state === 'playing' && !audio.ended) {
+          setState('paused');
+          say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
+        }
+      });
+      audio.addEventListener('ended', function () {
         setState('idle');
-        say('멈췄습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
+        say('낭독을 마쳤습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
+        try { audio.currentTime = 0; } catch (err) {}
+      });
+      audio.addEventListener('error', fail);
+
+      window.addEventListener('pagehide', function () {
+        try { audio.pause(); } catch (err) {}
       });
     }
 
-    audio.addEventListener('playing', function () {
-      if (state !== 'playing') setState('playing');
-      say(TRACK.part + ' 낭독 중…');
+    /* ① 12월 묵상 말씀 (이번 주 · 말씀 섹션) */
+    init({
+      btn: 'listenBtn', stopBtn: 'stopBtn', box: 'player',
+      label: 'listenLabel', status: 'playerStatus', audio: 'wordAudio',
+      part: '12월 묵상 말씀', src: 'assets/audio/month-word.mp3', play: '오늘의 말씀 듣기'
     });
-    audio.addEventListener('waiting', function () {
-      if (state === 'playing') say('잠시 음성을 준비하고 있습니다…');
-    });
-    audio.addEventListener('pause', function () {
-      if (state === 'playing' && !audio.ended) {
-        setState('paused');
-        say('잠시 멈췄습니다. 이어서 들으시려면 다시 눌러 주세요.');
-      }
-    });
-    audio.addEventListener('ended', function () {
-      setState('idle');
-      say('낭독을 마쳤습니다. 다시 들으시려면 위 버튼을 눌러 주세요.');
-      try { audio.currentTime = 0; } catch (err) {}
-    });
-    audio.addEventListener('error', fail);
 
-    window.addEventListener('pagehide', function () {
-      try { audio.pause(); } catch (err) {}
+    /* ② 이번 주 설교 본문 (주보 섹션 · 이번 주 설교 카드) */
+    init({
+      btn: 'sermonListenBtn', stopBtn: 'sermonStop', box: 'sermonPlayer',
+      label: 'sermonListenLabel', status: 'sermonStatus', audio: 'sermonAudio',
+      part: '이번 주 설교 본문', src: 'assets/audio/week-word.mp3', play: '본문 말씀 듣기'
     });
   })();
 
