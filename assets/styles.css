@@ -1183,6 +1183,7 @@ cite { font-style: normal; }
   line-height: 1.3;
   letter-spacing: -0.028em;
   color: var(--ink);
+  text-wrap: balance;   /* 긴 제목이 두 줄이 될 때 한 글자만 남는 꺾임 방지 */
 }
 .sum-meta { margin-top: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); }
 .sum-meta .dot, .sum-when .dot { margin-inline: 8px; color: var(--gold-ink); }
@@ -2573,7 +2574,13 @@ cite { font-style: normal; }
   .pl-status { font-size: 0.8125rem; }
 
   .sum-card { padding: 22px 20px 24px; }
-  .sum-title { font-size: 1.6rem; }
+  /* 설교 제목 — 화면 폭에 맞춰 크기를 정해 「하늘의 지혜와 땅의 지혜」(15자)가
+     360~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다(여유 5~7%).
+     더 긴 제목은 text-wrap: balance로 두 줄을 고르게 나눈다. */
+  .sum-title {
+    font-size: clamp(1.1875rem, 7.7vw - 5.5px, 1.6rem);
+    letter-spacing: -0.032em;
+  }
   .sum-verse p { font-size: 1rem; }
   .bulletin { margin-top: 30px; }
   .jubo-switch + .bulletin,
