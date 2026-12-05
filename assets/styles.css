@@ -1251,14 +1251,15 @@ cite { font-style: normal; }
   color: var(--gold-ink);
 }
 
-/* 이번 주 설교 삽화 — 크림 카드 안 4:3 액자 (둥근 모서리 · 은은한 그림자) */
+/* 이번 주 설교 삽화 — 크림 마운트에 얹은 4:3 액자 */
 .sermon-art {
-  margin: clamp(16px, 2vw, 22px) 0 0;
-  border-radius: 16px;
-  overflow: hidden;
+  margin: clamp(20px, 2.6vw, 30px) auto 0;
+  max-width: 720px;
+  padding: 12px 12px 13px;
   border: 1px solid var(--line-gold);
-  background: var(--ivory-3);
-  box-shadow: 0 1px 2px rgba(18, 24, 15, 0.05), 0 16px 34px rgba(18, 24, 15, 0.09);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--ivory-3) 100%);
+  box-shadow: 0 1px 2px rgba(18, 24, 15, 0.05), 0 18px 38px rgba(18, 24, 15, 0.09);
 }
 .sermon-art img {
   display: block;
@@ -1266,6 +1267,27 @@ cite { font-style: normal; }
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 12px;
+}
+.sermon-art figcaption {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.sermon-art .sa-kicker {
+  margin-right: 8px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--gold-ink);
+}
+.sermon-art .sa-dot { margin: 0 7px; color: var(--gold); }
+@media (max-width: 560px) {
+  .sermon-art { padding: 8px 8px 10px; border-radius: 16px; }
+  .sermon-art img { border-radius: 10px; }
+  .sermon-art figcaption { font-size: 0.8125rem; }
 }
 
 /* 이번 주 설교 카드 안 — 본문 낭독 플레이어 (말씀 섹션의 것과 같은 순정 디자인) */
