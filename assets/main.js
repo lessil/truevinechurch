@@ -100,7 +100,7 @@
   var shareJubo = $('shareJubo');
   if (shareJubo) {
     shareJubo.addEventListener('click', function () {
-      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2026. 11. 29) · 제26권 48호', '이번 주 주보 주소가 복사되었습니다');
+      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2026. 12. 06) · 제26권 49호', '이번 주 주보 주소가 복사되었습니다');
     });
   }
 
@@ -771,8 +771,8 @@
       page = n;
       errBox.hidden = true;
       img.hidden = false;
-      img.src = 'assets/bulletin_' + n + '.png';
-      img.alt = '주보 ' + n + '면 — 2026년 11월 29일';
+      img.src = 'assets/bulletin_' + n + '.png?v=49';
+      img.alt = '주보 ' + n + '면 — 2026년 12월 6일';
       title.innerHTML = '주보 <span class="num">' + n + '</span>면';
       pageBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.dataset.page) === n));
@@ -908,7 +908,7 @@
 
       if (canPrint) { window.print(); return; }
 
-      var url = 'assets/bulletin.pdf';
+      var url = 'assets/bulletin.pdf?v=49';
       var w = null;
       try { w = window.open(url, '_blank'); } catch (err) { w = null; }
       if (!w) window.location.href = url;
