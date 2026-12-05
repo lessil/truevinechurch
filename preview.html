@@ -20,11 +20,12 @@
     var t = q.get('t') || '';
     var e = q.get('e') || '';
     var s = parseInt(q.get('s') || '0', 10);
+    var b = q.get('b') || '';
     var f = document.createElement('iframe');
     f.style.width = w + 'px';
     f.style.height = h + 'px';
     f.title = 'preview ' + w;
-    f.src = 'index.html' + (t ? '#' + t : '');
+    f.src = 'index.html' + (b ? '?v=' + b : '') + (t ? '#' + t : '');
     f.addEventListener('load', function () {
       setTimeout(function () {
         try {
