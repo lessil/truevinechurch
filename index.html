@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NanumMyeongjo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-christmas.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/styles.css?v=18">
+<link rel="stylesheet" href="assets/styles.css?v=19">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -375,10 +375,6 @@
           <div class="head-actions">
             <p class="week-date"><b>2026. 11. 29</b> 주일예배</p>
             <div class="head-btns">
-              <button class="btn btn--dark btn--sm" type="button" data-open-viewer="1" id="openBulletinPicture">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.4" y="3" width="9.2" height="18" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M6 6.5H4.6v13.9h7.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 17.6h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                주보 이미지 보기
-              </button>
               <button class="btn btn--line btn--sm" type="button" id="printBulletin">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 14h10v6H7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                 <span class="lbl-full">주보 인쇄 / PDF 저장</span>
@@ -391,7 +387,7 @@
             </div>
           </div>
         </div>
-        <p class="section-desc reveal">이번 주 설교와 교회소식을 두 장의 카드로 요약했습니다. 카드를 누르면 크게 볼 수 있고, 주보 전체는 <strong>주보 전체 펼치기</strong>로 여실 수 있습니다.</p>
+        <p class="section-desc reveal">이번 주 설교와 교회소식을 두 장의 카드로 요약했습니다. 주보는 원본 이미지로 보시고, 글씨가 작게 느껴질 때는 <strong>큰 글씨</strong>로 바꾸어 읽으실 수 있습니다.</p>
       </div>
 
       <!-- 요약 카드 두 장 -->
@@ -431,8 +427,19 @@
         </article>
       </div>
 
+      <!-- 주보 보기 방식 — 이미지 ⇄ 큰 글씨 (같은 자리에서 전환) -->
+      <div class="jubo-switch reveal">
+        <div class="jubo-seg" id="juboSeg" role="tablist" aria-label="주보 보기 방식">
+          <button class="jubo-seg-btn is-active" type="button" role="tab" id="tabJuboImage"
+                  aria-selected="true" aria-controls="bulletin" data-panel="image">이미지</button>
+          <button class="jubo-seg-btn" type="button" role="tab" id="tabJuboText"
+                  aria-selected="false" aria-controls="webjubo" data-panel="text" tabindex="-1">큰 글씨</button>
+          <span class="jubo-seg-thumb" aria-hidden="true"></span>
+        </div>
+      </div>
+
       <!-- 주보 이미지 카드 (3D 틸트 · 글래스 광택) -->
-      <div class="bulletin" id="bulletin">
+      <div class="bulletin jubo-panel" id="bulletin" role="tabpanel" aria-labelledby="tabJuboImage">
         <div class="bulletin-grid" id="bulletinGrid">
           <figure class="bulletin-card tilt reveal" style="--i:0" data-tilt>
             <div class="bc-inner">
@@ -483,75 +490,8 @@
         </p>
       </div>
 
-      <!-- 3D 플립 기도 카드 — 눌러서 뒤집고, 함께 아멘 -->
-      <section class="prayer-wrap reveal" aria-label="이번 주 합심 기도제목">
-        <p class="pc-kicker">함께 기도</p>
-
-        <div class="prayer-card" id="prayerCard" role="button" tabindex="0" aria-pressed="false"
-             aria-label="합심 기도 카드 — 눌러서 함께 기도하기">
-          <div class="pcard-inner">
-            <div class="pcard-face pcard-front" id="prayerFront">
-              <span class="pcf-halo" aria-hidden="true"></span>
-              <span class="pcf-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.6s-6.9-4.3-6.9-9.2a3.9 3.9 0 0 1 6.9-2.4 3.9 3.9 0 0 1 6.9 2.4c0 4.9-6.9 9.2-6.9 9.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </span>
-              <p class="pcf-kicker"><span class="num">12월</span> · 합심기도</p>
-              <p class="pcf-title">이번 주 합심 기도제목</p>
-              <p class="pcf-sub">예배 · 훈련 · 교제 · 전도 · 섬김<br>다섯 가지 기도제목을 마음에 품고 함께 기도합니다.</p>
-              <span class="pcf-hint">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                눌러서 함께 기도하기
-              </span>
-            </div>
-
-            <div class="pcard-face pcard-back" id="prayerBack" aria-hidden="true">
-              <p class="pcb-label">함께 드리는 기도</p>
-              <p class="pcb-text">주님, 주의 영광 가득한 예배 되게 하옵소서. 예수님을 닮아가게 하시고, 함께 나누고 함께 성장하게 하시며, 한 영혼을 마음에 품고 기도하게 하시고, 받은 은사대로 헌신하게 하옵소서.</p>
-              <button class="amen-btn" type="button" id="amenBtn">
-                <span class="amen-emoji" aria-hidden="true">🙏</span>
-                함께 아멘하기
-              </button>
-              <p class="amen-count" id="amenCount" aria-live="polite"><span class="num" id="amenNum">0</span>번 함께했습니다 · 이 기기에 저장됩니다</p>
-
-              <!-- 아멘의 촛불과 오늘의 말씀 — 아멘을 누르면 은은히 켜집니다 -->
-              <div class="amen-lit" id="amenLit" aria-hidden="true">
-                <div class="al-inner">
-                  <div class="al-row">
-                    <span class="amen-candle" aria-hidden="true">
-                      <span class="ac-halo"></span>
-                      <span class="ac-flame"></span>
-                      <span class="ac-wick"></span>
-                      <span class="ac-wax"></span>
-                    </span>
-                    <div class="dw-body">
-                      <p class="dw-label">오늘의 말씀</p>
-                      <p class="dw-text" id="dwText"></p>
-                      <p class="dw-ref" id="dwRef"></p>
-                    </div>
-                  </div>
-                  <button class="dw-share" type="button" id="wordShare">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6v11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.3 7.1 12 3.4l3.7 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 11.4H5.2A1.6 1.6 0 0 0 3.6 13v6.2a1.6 1.6 0 0 0 1.6 1.6h13.6a1.6 1.6 0 0 0 1.6-1.6V13a1.6 1.6 0 0 0-1.6-1.6h-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    오늘의 말씀 나누기
-                  </button>
-                </div>
-              </div>
-
-              <p class="pcb-hint">카드를 다시 누르면 돌아갑니다</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="jubo-more">
-        <button class="btn jubo-toggle" type="button" id="juboToggle" aria-expanded="false" aria-controls="webjubo">
-          <span class="jt-label">주보 전체 펼치기</span>
-          <svg class="jt-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9.5 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="jubo-note">예배 순서 · 오늘의 본문 · <span class="num">12</span>월 묵상 말씀 · 기도제목 · 이달의 대표기도 · 봉헌</p>
-      </div>
-
-      <!-- 웹 주보 전문 — 기본은 접힘, 위 버튼으로 펼침 -->
-      <div class="webjubo" id="webjubo" hidden>
+      <!-- 웹 주보 전문 — 「큰 글씨」 탭에서 같은 자리에 표시 -->
+      <div class="webjubo jubo-panel" id="webjubo" role="tabpanel" aria-labelledby="tabJuboText" hidden>
         <p class="wj-top">제<span class="num">26</span>권 <span class="num">48</span>호<span class="wj-dot" aria-hidden="true"></span><span class="num">2026. 11. 29</span> 주일예배<span class="wj-dot" aria-hidden="true"></span>인도 오국희 목사</p>
 
         <!-- 1면 · 예배 순서와 오늘의 본문 -->
@@ -626,13 +566,66 @@
           <p class="wj-closing">나는 포도나무요 너희는 가지라<cite>요한복음 <span class="num">15:5</span></cite></p>
         </article>
 
-        <div class="jubo-more jubo-more--end">
-          <button class="btn jubo-toggle" type="button" id="juboToggleEnd">
-            주보 접기
-            <svg class="jt-ico jt-ico--up" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14.5 6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
       </div>
+
+      <!-- 3D 플립 기도 카드 — 눌러서 뒤집고, 함께 아멘 -->
+      <section class="prayer-wrap reveal" aria-label="이번 주 합심 기도제목">
+        <p class="pc-kicker">함께 기도</p>
+
+        <div class="prayer-card" id="prayerCard" role="button" tabindex="0" aria-pressed="false"
+             aria-label="합심 기도 카드 — 눌러서 함께 기도하기">
+          <div class="pcard-inner">
+            <div class="pcard-face pcard-front" id="prayerFront">
+              <span class="pcf-halo" aria-hidden="true"></span>
+              <span class="pcf-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.6s-6.9-4.3-6.9-9.2a3.9 3.9 0 0 1 6.9-2.4 3.9 3.9 0 0 1 6.9 2.4c0 4.9-6.9 9.2-6.9 9.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </span>
+              <p class="pcf-kicker"><span class="num">12월</span> · 합심기도</p>
+              <p class="pcf-title">이번 주 합심 기도제목</p>
+              <p class="pcf-sub">예배 · 훈련 · 교제 · 전도 · 섬김<br>다섯 가지 기도제목을 마음에 품고 함께 기도합니다.</p>
+              <span class="pcf-hint">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                눌러서 함께 기도하기
+              </span>
+            </div>
+
+            <div class="pcard-face pcard-back" id="prayerBack" aria-hidden="true">
+              <p class="pcb-label">함께 드리는 기도</p>
+              <p class="pcb-text">주님, 주의 영광 가득한 예배 되게 하옵소서. 예수님을 닮아가게 하시고, 함께 나누고 함께 성장하게 하시며, 한 영혼을 마음에 품고 기도하게 하시고, 받은 은사대로 헌신하게 하옵소서.</p>
+              <button class="amen-btn" type="button" id="amenBtn">
+                <span class="amen-emoji" aria-hidden="true">🙏</span>
+                함께 아멘하기
+              </button>
+              <p class="amen-count" id="amenCount" aria-live="polite"><span class="num" id="amenNum">0</span>번 함께했습니다 · 이 기기에 저장됩니다</p>
+
+              <!-- 아멘의 촛불과 오늘의 말씀 — 아멘을 누르면 은은히 켜집니다 -->
+              <div class="amen-lit" id="amenLit" aria-hidden="true">
+                <div class="al-inner">
+                  <div class="al-row">
+                    <span class="amen-candle" aria-hidden="true">
+                      <span class="ac-halo"></span>
+                      <span class="ac-flame"></span>
+                      <span class="ac-wick"></span>
+                      <span class="ac-wax"></span>
+                    </span>
+                    <div class="dw-body">
+                      <p class="dw-label">오늘의 말씀</p>
+                      <p class="dw-text" id="dwText"></p>
+                      <p class="dw-ref" id="dwRef"></p>
+                    </div>
+                  </div>
+                  <button class="dw-share" type="button" id="wordShare">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6v11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.3 7.1 12 3.4l3.7 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 11.4H5.2A1.6 1.6 0 0 0 3.6 13v6.2a1.6 1.6 0 0 0 1.6 1.6h13.6a1.6 1.6 0 0 0 1.6-1.6V13a1.6 1.6 0 0 0-1.6-1.6h-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    오늘의 말씀 나누기
+                  </button>
+                </div>
+              </div>
+
+              <p class="pcb-hint">카드를 다시 누르면 돌아갑니다</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- 인쇄 전용 뷰 (화면에서는 감춤, 인쇄 시 A4 2장) -->
       <div class="bulletin-print" aria-hidden="true">
@@ -913,6 +906,6 @@
   <p class="viewer-hint" id="viewerHint"><span class="num">+</span> <span class="num">−</span> 로 확대·축소 · <span class="num">1</span>면/<span class="num">2</span>면 전환 · <kbd>Esc</kbd> 닫기</p>
 </div>
 
-<script src="assets/main.js?v=18" defer></script>
+<script src="assets/main.js?v=19" defer></script>
 </body>
 </html>

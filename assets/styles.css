@@ -1079,6 +1079,69 @@ cite { font-style: normal; }
 .week-date b { font-weight: 700; color: var(--ink); }
 .head-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+/* 주보 보기 방식 — iOS 순정 세그먼트 (이미지 | 큰 글씨) */
+.jubo-switch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(26px, 3.2vw, 42px);
+}
+.jubo-seg {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 268px);
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-pill);
+  background: rgba(18, 24, 15, 0.055);
+  box-shadow: inset 0 1px 2px rgba(18, 24, 15, 0.05);
+  -webkit-tap-highlight-color: transparent;
+}
+.jubo-seg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  transition: color 0.22s ease;
+  cursor: pointer;
+}
+.jubo-seg-btn.is-active { color: var(--ink); font-weight: 700; }
+.jubo-seg-btn:not(.is-active):hover { color: var(--text); }
+.jubo-seg-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.jubo-seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(18, 24, 15, 0.10), 0 3px 8px rgba(18, 24, 15, 0.07);
+  transition: transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.jubo-seg-btn[data-panel="text"].is-active ~ .jubo-seg-thumb { transform: translateX(100%); }
+
+.jubo-panel[hidden] { display: none !important; }
+.jubo-panel.is-in { animation: jubo-fade 0.32s var(--ease-out) both; }
+@keyframes jubo-fade {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.jubo-switch + .bulletin { margin-top: clamp(14px, 1.6vw, 20px); }
+.bulletin + .webjubo { margin-top: clamp(14px, 1.6vw, 20px); }
+
 .sum-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
@@ -1286,32 +1349,7 @@ cite { font-style: normal; }
 }
 .print-note svg { width: 15px; height: 15px; flex: none; margin-top: 5px; color: var(--gold-ink); }
 
-/* 주보 전체 펼치기 */
-.jubo-more {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(22px, 2.8vw, 32px);
-}
-.webjubo .jubo-more { grid-column: 1 / -1; margin-top: clamp(4px, 1vw, 10px); }
-.jubo-toggle {
-  width: min(100%, 430px);
-  min-height: 60px;
-  gap: 12px;
-  border: 1px solid rgba(27, 59, 43, 0.24);
-  background: var(--white);
-  color: var(--forest);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(18, 24, 15, 0.05);
-}
-.jubo-toggle:hover { background: var(--forest); border-color: var(--forest); color: var(--on-dark); box-shadow: 0 12px 26px rgba(12, 28, 20, 0.18); }
-.jubo-toggle .jt-ico { width: 18px; height: 18px; flex: none; transition: transform 0.3s var(--ease-out); }
-.jubo-toggle[aria-expanded="true"] .jt-ico { transform: rotate(180deg); }
-.jubo-note { font-size: 0.875rem; line-height: 1.65; text-align: center; color: var(--text); }
-
-/* 웹 주보 */
+/* 웹 주보 — 「큰 글씨」 탭에서 같은 자리에 표시 */
 .webjubo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1323,11 +1361,6 @@ cite { font-style: normal; }
   color: var(--ink);
 }
 .webjubo[hidden] { display: none; }
-.webjubo.is-open { animation: wj-reveal 0.4s var(--ease-out, ease) both; }
-@keyframes wj-reveal {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
 .wj-top {
   grid-column: 1 / -1;
   font-size: 0.875rem;
@@ -2353,7 +2386,6 @@ cite { font-style: normal; }
 .btn:active,
 .zoom-btn:active,
 .pl-main:active,
-.jubo-toggle:active,
 .amen-btn:active,
 .textsize:active,
 .share-btn:active,
@@ -2479,10 +2511,13 @@ cite { font-style: normal; }
   .head-actions .week-date { align-self: flex-start; }
   .head-btns { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
   .head-btns .btn { width: 100%; }
-  .head-btns .btn:first-child { grid-column: 1 / -1; }
   .jubo-sec .head-btns .lbl-full { display: none; }
   .jubo-sec .head-btns .lbl-short { display: inline; }
   .section-desc { margin-top: 14px; font-size: 1rem; }
+
+  .jubo-switch { margin-top: 22px; }
+  .jubo-seg { width: 100%; }
+  .jubo-seg-btn { min-height: 44px; font-size: 1rem; }
 
   .bento--week { grid-template-columns: minmax(0, 1fr); }
   .bento--week > .bcard { min-height: 0; }
@@ -2498,6 +2533,8 @@ cite { font-style: normal; }
   .sum-title { font-size: 1.6rem; }
   .sum-verse p { font-size: 1rem; }
   .bulletin { margin-top: 30px; }
+  .jubo-switch + .bulletin,
+  .bulletin + .webjubo { margin-top: 16px; }
 
   .bento--worship { grid-template-columns: minmax(0, 1fr); }
   .scr, .scr--sun, .bcard--praise, .bcard--offering { grid-column: span 1; }
@@ -2916,7 +2953,7 @@ body { background: var(--amb-ivory); }
   #jubo .container { max-width: none !important; padding: 0 !important; }
   #jubo .section-head,
   #jubo .sum-grid,
-  #jubo .jubo-more,
+  #jubo .jubo-switch,
   #jubo .webjubo,
   #jubo .print-note,
   #jubo .bulletin,

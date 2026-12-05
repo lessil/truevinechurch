@@ -840,39 +840,59 @@
     });
   })();
 
-  /* ---------------- 주보 전체 펼치기 ---------------- */
-  (function jubo() {
-    var btn = $('juboToggle');
-    var end = $('juboToggleEnd');
-    var wrap = $('webjubo');
-    if (!btn || !wrap) return;
-    var label = btn.querySelector('.jt-label');
+  /* ---------------- 주보 보기 방식 — 이미지 ⇄ 큰 글씨 ---------------- */
+  (function juboSeg() {
+    var seg = $('juboSeg');
+    if (!seg) return;
+    var tabs = [].slice.call(seg.querySelectorAll('[role="tab"]'));
+    var panels = { image: $('bulletin'), text: $('webjubo') };
+    if (!tabs.length || !panels.image || !panels.text) return;
+    var keys = ['image', 'text'];
+    var current = 'image';
 
-    function setOpen(next) {
-      btn.setAttribute('aria-expanded', String(next));
-      if (label) label.textContent = next ? '주보 접기' : '주보 전체 펼치기';
-      wrap.classList.remove('is-open');
-      if (next) {
-        wrap.hidden = false;
-        void wrap.offsetWidth;
-        wrap.classList.add('is-open');
-      } else {
-        wrap.hidden = true;
-      }
-    }
-
-    btn.addEventListener('click', function () {
-      setOpen(btn.getAttribute('aria-expanded') !== 'true');
-    });
-
-    if (end) {
-      end.addEventListener('click', function () {
-        setOpen(false);
-        var sec = $('jubo');
-        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (btn.focus) btn.focus({ preventScroll: true });
+    function show(key) {
+      current = key;
+      tabs.forEach(function (t) {
+        var on = t.dataset.panel === key;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      keys.forEach(function (k) {
+        var panel = panels[k];
+        if (!panel) return;
+        if (k === key) {
+          panel.hidden = false;
+          panel.classList.remove('is-in');
+          void panel.offsetWidth;
+          panel.classList.add('is-in');
+        } else {
+          panel.hidden = true;
+          panel.classList.remove('is-in');
+        }
       });
     }
+
+    seg.addEventListener('click', function (e) {
+      var tab = e.target.closest('[role="tab"]');
+      if (!tab) return;
+      var key = tab.dataset.panel;
+      if (key && key !== current) show(key);
+    });
+
+    seg.addEventListener('keydown', function (e) {
+      var idx = keys.indexOf(current);
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % keys.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx + keys.length - 1) % keys.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = keys.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      show(keys[next]);
+      var focusTab = tabs.filter(function (t) { return t.dataset.panel === keys[next]; })[0];
+      if (focusTab) focusTab.focus();
+    });
   })();
 
   /* ---------------- 주보 인쇄 / PDF ---------------- */
