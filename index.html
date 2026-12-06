@@ -18,8 +18,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png?v=1">
-<!-- 홈 화면에 앱처럼 추가 (PWA · iOS). 서비스 워커는 쓰지 않습니다 — 주보 캐시 꼬임 방지 -->
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<!-- 홈 화면에 앱처럼 추가 (PWA). 서비스 워커는 네트워크 우선 — 주보가 매주 바뀌어도 늘 최신본을 씁니다 -->
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NanumMyeongjo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-christmas.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/styles.css?v=24">
+<link rel="stylesheet" href="assets/styles.css?v=25">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -858,6 +858,27 @@
   </section>
 </main>
 
+<!-- ================= APP INSTALL · 홈 화면에 담기 ================= -->
+<section class="install-band" id="installBand" aria-labelledby="installTitle">
+  <div class="container install-inner">
+    <div class="install-lead">
+      <span class="app-icon" aria-hidden="true">
+        <img src="assets/icons/icon-192.png?v=2" alt="" width="60" height="60" decoding="async" loading="lazy">
+      </span>
+      <div class="install-text">
+        <p class="install-kicker">홈 화면에 앱으로 담기</p>
+        <h2 class="install-title" id="installTitle">참포도나무교회</h2>
+        <p class="install-desc"><span class="d-line">폰 바탕화면에 담아 두면</span> <span class="d-line">아이콘 한 번으로 열 수 있어요.</span></p>
+      </div>
+    </div>
+
+    <button class="btn btn--dark install-btn" type="button" id="installBtn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.6" y="3.2" width="10.8" height="17.6" rx="2.8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.6v5.6M9.2 11.4h5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      홈 화면에 추가하기
+    </button>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
@@ -942,6 +963,32 @@
   <p class="viewer-hint" id="viewerHint"><span class="num">+</span> <span class="num">−</span> 로 확대·축소 · <span class="num">1</span>면/<span class="num">2</span>면 전환 · <kbd>Esc</kbd> 닫기</p>
 </div>
 
-<script src="assets/main.js?v=24" defer></script>
+<!-- ================= APP INSTALL GUIDE ================= -->
+<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-describedby="installModalDesc" hidden>
+  <div class="im-backdrop" data-im-close></div>
+  <div class="im-panel" role="document">
+    <button class="im-close" type="button" id="installClose" aria-label="설치 안내 닫기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="im-head">
+      <span class="app-icon app-icon--lg" aria-hidden="true">
+        <img src="assets/icons/icon-192.png?v=2" alt="" width="76" height="76" decoding="async">
+      </span>
+      <p class="im-kicker">참포도나무교회</p>
+      <h2 class="im-title" id="installModalTitle">홈 화면에 앱으로 담기</h2>
+      <p class="im-desc" id="installModalDesc">아래 순서대로 두세 번만 눌러 주시면 됩니다.</p>
+    </div>
+
+    <p class="im-note" id="installNote" hidden></p>
+    <ol class="im-steps" id="installSteps"></ol>
+
+    <div class="im-actions">
+      <button class="btn btn--dark im-ok" type="button" id="installOk">확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/main.js?v=25" defer></script>
 </body>
 </html>

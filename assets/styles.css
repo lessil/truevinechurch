@@ -2977,6 +2977,250 @@ body { background: var(--amb-ivory); }
   .amen-lit { transition: none !important; }
 }
 
+/* ---------- App install band · 홈 화면에 담기 ---------- */
+.install-band {
+  display: none;
+  padding-block: clamp(26px, 3.2vw, 40px);
+  background: var(--ivory-3);
+  border-top: 1px solid var(--line-soft);
+}
+html.has-install .install-band { display: block; }
+.install-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 3vw, 44px);
+  flex-wrap: wrap;
+}
+.install-lead { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 22px); min-width: 0; }
+.install-text { min-width: 0; }
+.install-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+.install-title {
+  font-size: clamp(1.125rem, 0.55vw + 0.82rem, 1.3125rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.install-desc {
+  margin-top: 5px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.install-desc .d-line { display: inline; }
+.install-btn { flex: none; min-height: 52px; }
+.install-btn svg { width: 19px; height: 19px; }
+
+/* 앱 아이콘 — 스마트폰 런처처럼 둥근 사각(스쿼클) + 입체 그림자 + 얇은 테두리 + 광택 */
+.app-icon {
+  --app-ico: 60px;
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--app-ico);
+  height: var(--app-ico);
+  border-radius: 24%;
+  background: #FAF9F5;
+  overflow: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  box-shadow:
+    0 1px 1px rgba(12, 20, 14, 0.18),
+    0 4px 10px rgba(12, 26, 18, 0.16),
+    0 12px 24px rgba(12, 26, 18, 0.10),
+    0 0 0 1px rgba(18, 24, 15, 0.12);
+}
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  -webkit-transform: scale(1.1);
+  transform: scale(1.1);
+}
+.app-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(176deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 13%, rgba(255, 255, 255, 0) 34%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -10px 16px rgba(12, 26, 18, 0.09);
+}
+.app-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(18, 24, 15, 0.06);
+}
+.app-icon--lg { --app-ico: 76px; }
+
+/* ---------- App install guide modal ---------- */
+.install-modal[hidden] { display: none !important; }
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 360;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 4vw, 32px);
+}
+.im-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 16, 11, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: imFade 0.26s ease both;
+}
+.im-panel {
+  position: relative;
+  width: min(100%, 468px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(26px, 4.6vw, 36px) clamp(20px, 4.6vw, 32px) clamp(20px, 4vw, 26px);
+  border-radius: var(--r-xl);
+  background: var(--ivory-3);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 32px 74px rgba(4, 10, 6, 0.42), 0 2px 6px rgba(4, 10, 6, 0.22);
+  animation: imRise 0.34s var(--ease-out) both;
+}
+.im-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.im-close svg { width: 17px; height: 17px; }
+.im-close:hover { background: #FFFFFF; border-color: var(--forest); color: var(--forest); }
+.im-head { text-align: center; padding-top: 4px; }
+.im-head .app-icon { margin: 0 auto 16px; }
+.im-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-deep);
+}
+.im-title {
+  margin-top: 6px;
+  font-size: clamp(1.25rem, 1vw + 0.95rem, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.im-desc {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--text-2);
+}
+.im-note {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(184, 147, 82, 0.1);
+  border: 1px solid var(--line-gold);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.68;
+  color: var(--gold-ink);
+  text-align: left;
+}
+.im-note[hidden] { display: none !important; }
+.im-steps { display: grid; gap: 10px; margin-top: 16px; }
+.im-step {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  text-align: left;
+}
+.im-step .im-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--on-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.im-step .im-glyph svg { width: 17px; height: 17px; }
+.im-step b { color: var(--ink); font-weight: 700; }
+.im-step .im-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  margin: 0 1px;
+  vertical-align: -7px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--ivory-2);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.im-actions { margin-top: 18px; }
+.im-ok { width: 100%; min-height: 54px; font-size: 1.0625rem; }
+.install-modal :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+html.install-lock { overflow: hidden; }
+@keyframes imFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes imRise { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .install-band { padding-block: 24px 26px; }
+  .install-inner { flex-direction: column; align-items: stretch; gap: 16px; }
+  .app-icon { --app-ico: 56px; }
+  .app-icon--lg { --app-ico: 72px; }
+  .install-desc { font-size: 0.9375rem; }
+  .install-desc .d-line { display: block; }
+  .install-btn { width: 100%; min-height: 56px; font-size: 1.0625rem; }
+  .im-panel { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .install-lead { gap: 12px; }
+  .app-icon { --app-ico: 52px; }
+  .app-icon--lg { --app-ico: 68px; }
+}
+
 /* ---------- Motion preference ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -2998,6 +3242,7 @@ body { background: var(--amb-ivory); }
   .tw--star { opacity: 0.7; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .bcard:hover { transform: none; }
+  .im-backdrop, .im-panel { animation: none !important; }
 }
 
 /* ---------- Print: 주보 A4 2장 ---------- */

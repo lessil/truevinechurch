@@ -8,6 +8,25 @@
 
 ---
 
+## 0-11. v6.7 「앱으로 담기」 — 서비스 워커 · 설치 안내 (2026-12-06)
+
+목사님이 "어플 형식이면 좋겠다" 하셔서, 링크로 들어온 성도가 **폰 바탕화면에 앱처럼 담아 쓰는** PWA 설치를 마무리했습니다. 화면 디자인(순정)은 그대로 두고, 하단에 조용한 안내 띠 하나와 안내 모달만 더했습니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 서비스 워커 | `sw.js` **네트워크 우선(Network-First)** — 온라인일 때는 늘 서버 최신본을 받고, 주보가 매주 바뀌어도 예전 캐시가 고착되지 않습니다. 오프라인일 때만 캐시 사본, 페이지 요청이 실패하면 저장해 둔 `index.html`. 캐시 이름 `tvc-<버전>` ·상한 80개 자동 정리 |
+| 등록 | `assets/main.js` — `load` 이후 `navigator.serviceWorker.register('./sw.js')`. 파일로 바로 열 때(`file:`)는 건너뜀 |
+| 매니페스트 | `id`·`description`·`display_override` 추가 · 아이콘 `purpose: "any maskable"`(안드로이드 런처가 둥글게·스쿼클로 깎음, 수채화 여백이 80% 안전권 안에 있어 잘리지 않음) · `theme_color` `#0B1712`(상단 바 색과 일치) · `background_color` `#F7F4EC`(본문 바탕과 일치) |
+| 설치 띠 | `</main>` 뒤·푸터 앞 — 60px 앱 아이콘(`border-radius: 24%` 스쿼클 · 입체 그림자 · 헤어라인 · 상단 광택) + `참포도나무교회` + 한 줄 설명 + `홈 화면에 추가하기` |
+| 설치 안내 | 카카오톡 인앱(다른 브라우저로 열기) · 아이폰 사파리(공유 → 홈 화면에 추가) · 아이폰 다른 브라우저(Safari로 열기) · 삼성 인터넷 · 안드로이드 크롬 · PC(휴대폰에서 열기) — 환경별 3단계 모달 |
+| 동작 | `beforeinstallprompt` 가 있으면 버튼 한 번에 브라우저 기본 설치창 · 이미 `standalone`이면 띠를 아예 지움 · 설치되면 `appinstalled`로 띠를 닫음 |
+| 접근성 | `role="dialog"` · `aria-modal` · `aria-labelledby/describedby` · ESC·바깥 클릭·X로 닫기 · Tab 가둠 · 닫을 때 원래 버튼으로 초점 복귀 · 배경 스크롤 잠금 |
+| 캐시 버스팅 | `styles.css?v=25` · `main.js?v=25` · `manifest.webmanifest?v=3` |
+
+검증(로컬 HTTP + Chromium): 서비스 워커 `activated`·스코프 `/` · 콘솔 에러 0건 · 가로 넘침 0px(1440/390/360) · 파일을 바꾼 뒤 새로 고치면 바뀐 내용이 그대로 보임(Network-First 증명) · 오프라인 새로 고침에서도 첫 화면 열림 · `standalone`에서 띠 사라짐 · 큰 글씨 모드·JS 끔에서도 깨짐 없음. 스크린샷 `work/truevine-pwa-preview/`.
+
+---
+
 ## 0-10. 상단 로고를 수채화 앱 아이콘으로 (2026-12-05)
 
 헤더 왼쪽 로고를 v6.6에서 벡터로 다시 그린 `mark.svg` 대신, **사용자가 가장 마음에 들어 한 3번 수채화 앱 아이콘**(`assets/icons/icon-192.png`)으로 바꿨습니다. 홈 화면에 추가할 때 쓰는 앱 아이콘(`apple-touch-icon`·`icon-192`)과 헤더가 같은 그림이 되어 한 세트로 보입니다.
@@ -108,7 +127,7 @@
 | 아이콘 | `assets/icons/apple-touch-icon.png`(180) · `icon-192.png` · `icon-512.png` — 헤더 브랜드 마크(`#1B3B2B` 배경 + `#C9A863` 포도나무 십자가)를 같은 벡터 좌표로 PNG 렌더. 모서리는 비우지 않은 정사각 불투명(iOS·안드로이드가 알아서 둥글게 깎음) |
 | 매니페스트 | `manifest.webmanifest` — 이름 `참포도나무교회` / 짧은 이름 `참포도나무` / `start_url`·`scope` `./`(저장소 하위 경로 안전) / `standalone` / 테마 `#1B3B2B` / 바탕 `#0B1712` |
 | iOS 메타 | `apple-touch-icon` · `apple-mobile-web-app-capable` · `apple-mobile-web-app-title`(`참포도나무`) · 상태바 `black` |
-| 서비스 워커 | **넣지 않음** — 매주 주보를 새로 올릴 때 예전 주보가 캐시에 남는 꼬임을 막기 위해서입니다. 홈 화면 아이콘은 서비스 워커 없이도 그대로 동작합니다 |
+| 서비스 워커 | 이때는 **넣지 않았습니다**(예전 주보 캐시 고착 방지). 2026-12-06 v6.7에서 **네트워크 우선** 방식으로 넣었습니다 — 0-11 참고 |
 | 상태바 | `black-translucent` 대신 `black`. 사이트 상단 바가 화면 맨 위에 붙어 있어 투명 상태바를 쓰면 시계·배터리가 교회 로고를 덮습니다(`safe-area` 여백을 CSS에 넣으려면 레이아웃을 건드려야 함) |
 
 검증: 매니페스트 JSON·HTTP 200 및 MIME, 아이콘 3종 200, 라이브 콘솔 에러 0건.
@@ -221,9 +240,11 @@ v6의 움직임·구조·문구·주보·약도는 그대로 두고, **한 몸�
 
 ```
 index.html                     홈페이지 전체 (한 페이지)
+sw.js                          서비스 워커 — 네트워크 우선(항상 최신 주보), 오프라인일 때만 캐시
+manifest.webmanifest           웹앱(PWA) 설정 — 이름·색·아이콘·standalone 실행
 assets/
-  styles.css                   디자인·타이포·모션·인쇄 스타일 (v5.1: ?v=16)
-  main.js                      히어로·파티클·낭독·틸트·독·공유·큰글씨 (v5.1: ?v=16)
+  styles.css                   디자인·타이포·모션·설치 안내·인쇄 스타일 (?v=25)
+  main.js                      히어로·파티클·낭독·틸트·독·공유·큰글씨·설치 안내 (?v=25)
   audio/
     month-word.mp3             12월 묵상 말씀 성우 음성 (모노 · 24kHz · 약 20초 · 생성: edge-tts ko-KR-SunHiNeural --rate=-10%)
   hero-christmas.jpg           첫 화면 사진 (1672×941) · og:image

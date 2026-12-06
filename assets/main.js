@@ -1424,4 +1424,210 @@
     }
     scrollFrame();
   });
+
+  /* ---------------- 서비스 워커 (네트워크 우선 · 오프라인일 때만 캐시) ---------------- */
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  /* ---------------- 홈 화면에 앱으로 담기 ---------------- */
+  (function installApp() {
+    var band = $('installBand');
+    var btn = $('installBtn');
+    var modal = $('installModal');
+    if (!band || !btn || !modal) return;
+
+    var descEl = $('installModalDesc');
+    var noteEl = $('installNote');
+    var stepsEl = $('installSteps');
+    var closeBtn = $('installClose');
+    var okBtn = $('installOk');
+    var lastFocus = null;
+
+    /* 이미 앱으로 열려 있으면 안내가 필요 없습니다. */
+    function isStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        window.navigator.standalone === true;
+    }
+    if (isStandalone()) {
+      if (band.parentNode) band.parentNode.removeChild(band);
+      return;
+    }
+    root.classList.add('has-install');
+
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    var isKakao = /KAKAOTALK/i.test(ua);
+    var isSamsung = /SamsungBrowser/i.test(ua);
+    var isOtherInApp = /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps/i.test(ua);
+    var isIPadLike = isIOS && Math.min(window.screen.width, window.screen.height) >= 700;
+
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferred = null;
+      root.classList.remove('has-install');
+      toast('홈 화면에 추가되었습니다');
+    });
+
+    /* 환경에 맞는 안내 문구와 순서 */
+    function guide() {
+      var share = '<span class="im-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.8v9.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.5 7.1 12 3.6l3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 11.4H5.5A1.5 1.5 0 0 0 4 12.9v5.7a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-5.7a1.5 1.5 0 0 0-1.5-1.5h-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      var dots = '<span class="im-glyph" aria-hidden="true">⋮</span>';
+      var bars = '<span class="im-glyph" aria-hidden="true">≡</span>';
+
+      if (isKakao) {
+        return {
+          desc: '카카오톡 안에서는 홈 화면에 바로 담을 수 없어요. 브라우저로 한 번만 옮겨 주시면 됩니다.',
+          note: '',
+          steps: [
+            '오른쪽 아래(또는 위) ' + dots + ' 버튼을 누릅니다.',
+            '<b>다른 브라우저로 열기</b>를 선택합니다.',
+            '열린 브라우저에서 이 화면의 <b>홈 화면에 추가하기</b> 버튼을 다시 눌러 주세요.'
+          ]
+        };
+      }
+
+      if (isIOS) {
+        if (isOtherInApp || /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua)) {
+          return {
+            desc: '아이폰에서는 사파리(Safari) 브라우저로 열어야 홈 화면에 담을 수 있어요.',
+            note: '지금 보시는 브라우저에서는 바로 담을 수 없습니다.',
+            steps: [
+              '오른쪽 아래(또는 위) ' + dots + ' 메뉴에서 <b>Safari로 열기</b>를 선택합니다.',
+              '열린 사파리에서 아래 가운데 ' + share + ' <b>공유</b> 버튼을 누릅니다.',
+              '목록을 내려 <b>홈 화면에 추가</b>를 누른 뒤 오른쪽 위 <b>추가</b>를 누릅니다.'
+            ]
+          };
+        }
+        return {
+          desc: isIPadLike
+            ? '아이패드 사파리에서 두세 번만 눌러 주시면 됩니다.'
+            : '아이폰 사파리에서 두세 번만 눌러 주시면 됩니다.',
+          note: '',
+          steps: [
+            '화면 아래 가운데 ' + share + ' <b>공유</b> 버튼을 누릅니다.',
+            '목록을 조금 내려 <b>홈 화면에 추가</b>를 누릅니다.',
+            '오른쪽 위 <b>추가</b>를 누릅니다.'
+          ]
+        };
+      }
+
+      if (isSamsung) {
+        return {
+          desc: '삼성 인터넷에서 세 번만 눌러 주시면 됩니다.',
+          note: '',
+          steps: [
+            '오른쪽 아래 ' + bars + ' 메뉴를 누릅니다.',
+            '<b>현재 페이지 추가</b>를 누릅니다.',
+            '<b>홈 화면</b>을 선택합니다.'
+          ]
+        };
+      }
+
+      if (isAndroid) {
+        return {
+          desc: '크롬 브라우저에서 세 번만 눌러 주시면 됩니다.',
+          note: '',
+          steps: [
+            '오른쪽 위 ' + dots + ' 메뉴를 누릅니다.',
+            '<b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 누릅니다.',
+            '<b>설치</b>를 누릅니다.'
+          ]
+        };
+      }
+
+      return {
+        desc: '휴대폰에서 이 홈페이지를 열면 바탕화면에 앱처럼 담을 수 있어요.',
+        note: '',
+        steps: [
+          '휴대폰 브라우저에서 <b>lessil.github.io/truevinechurch</b> 를 엽니다.',
+          '화면 아래 <b>홈 화면에 추가하기</b> 버튼을 누릅니다.',
+          '안내에 따라 <b>추가</b>를 누릅니다.'
+        ]
+      };
+    }
+
+    function openModal() {
+      var g = guide();
+      stepsEl.innerHTML = '';
+      g.steps.forEach(function (text, i) {
+        var li = doc.createElement('li');
+        li.className = 'im-step';
+        li.innerHTML = '<span class="im-n">' + (i + 1) + '</span><span>' + text + '</span>';
+        stepsEl.appendChild(li);
+      });
+      if (descEl) descEl.textContent = g.desc;
+      if (noteEl) {
+        noteEl.innerHTML = g.note || '';
+        noteEl.hidden = !g.note;
+      }
+
+      lastFocus = doc.activeElement;
+      modal.hidden = false;
+      var sbw = window.innerWidth - root.clientWidth;
+      root.classList.add('install-lock');
+      if (sbw > 0) doc.body.style.paddingRight = sbw + 'px';
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      root.classList.remove('install-lock');
+      doc.body.style.paddingRight = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      lastFocus = null;
+    }
+
+    btn.addEventListener('click', function () {
+      if (deferred && typeof deferred.prompt === 'function') {
+        var prompt = deferred;
+        deferred = null;
+        prompt.prompt();
+        if (prompt.userChoice && prompt.userChoice.then) {
+          prompt.userChoice.then(function (res) {
+            if (res && res.outcome === 'accepted') toast('홈 화면에 추가되었습니다');
+            else openModal();
+          }).catch(function () { openModal(); });
+        }
+        return;
+      }
+      openModal();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (okBtn) okBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-im-close')) closeModal();
+    });
+
+    doc.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      var items = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      var list = Array.prototype.filter.call(items, function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!list.length) return;
+      var first = list[0];
+      var last = list[list.length - 1];
+      if (e.shiftKey && (doc.activeElement === first || doc.activeElement === modal)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && doc.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  })();
 })();
