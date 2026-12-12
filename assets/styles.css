@@ -2585,10 +2585,10 @@ cite { font-style: normal; }
 
   .sum-card { padding: 22px 20px 24px; }
   /* 설교 제목 — 화면 폭에 맞춰 크기를 정해 「그리스도의 형상을 따라 새롭게」 (13자 + 공백 3) 가
-     320~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다(실측 여유 5% 이상 — 320→16.0px · 360→18.6px · 390→20.6px).
+     320~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다. 글자 폭 14.35px/1px 로 실측해 여유 3% 이상(320→15.1px · 360→17.8px · 390→19.8px).
      글자 수가 더 긴 제목은 text-wrap: balance로 두 줄을 고르게 나눈다. */
   .sum-title {
-    font-size: clamp(1rem, 6.45vw - 4.6px, 1.6rem);
+    font-size: clamp(0.9375rem, 6.77vw - 6.6px, 1.6rem);
     letter-spacing: -0.04em;
   }
   .sum-verse p { font-size: 1rem; }
