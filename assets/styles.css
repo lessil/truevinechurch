@@ -2584,12 +2584,12 @@ cite { font-style: normal; }
   .pl-status { font-size: 0.8125rem; }
 
   .sum-card { padding: 22px 20px 24px; }
-  /* 설교 제목 — 화면 폭에 맞춰 크기를 정해 「하늘의 지혜와 땅의 지혜」(15자)가
-     360~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다(여유 5~7%).
-     더 긴 제목은 text-wrap: balance로 두 줄을 고르게 나눈다. */
+  /* 설교 제목 — 화면 폭에 맞춰 크기를 정해 「그리스도의 형상을 따라 새롭게」 (13자 + 공백 3) 가
+     320~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다.
+     글자 수가 더 긴 제목은 text-wrap: balance로 두 줄을 고르게 나눈다. */
   .sum-title {
-    font-size: clamp(1.1875rem, 7.7vw - 5.5px, 1.6rem);
-    letter-spacing: -0.032em;
+    font-size: clamp(1.0625rem, 5.45vw - 0.2px, 1.6rem);
+    letter-spacing: -0.04em;
   }
   .sum-verse p { font-size: 1rem; }
   .bulletin { margin-top: 30px; }
@@ -3243,6 +3243,97 @@ html.install-lock { overflow: hidden; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .bcard:hover { transform: none; }
   .im-backdrop, .im-panel { animation: none !important; }
+}
+
+/* ============================================================
+   v6.7 — 2026-12-13(제26권 50호)
+   · 새가족 카드에 초등부 예배 시간 한 줄
+   · 이달의 대표기도 '이번 주' 표시
+   · 지난 주보 보관함 (날짜별 아카이브)
+   ============================================================ */
+
+/* 새가족 카드 — 함께 적는 초등부 예배 시간 */
+.s-sub {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.55;
+  color: var(--gold-light);
+}
+.worship .bcard.is-featured .s-sub { color: var(--gold-ink); }
+
+/* 이달의 대표기도 — 이번 주 줄 */
+.wj-now-tag {
+  margin-left: 8px;
+  padding: 1px 8px 2px;
+  border-radius: var(--r-pill);
+  background: rgba(184, 147, 82, 0.16);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+
+/* 지난 주보 보관함 — 순정 선 하나로 조용히 접어 둡니다 */
+.jubo-archive {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line-soft);
+}
+.jubo-archive summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+.jubo-archive summary::-webkit-details-marker { display: none; }
+.jubo-archive summary:hover .ja-label { color: var(--gold-ink); }
+.jubo-archive summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-left: 1px;
+  border-right: 1.6px solid var(--gold-ink);
+  border-bottom: 1.6px solid var(--gold-ink);
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform 0.22s ease;
+}
+.jubo-archive[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.jubo-archive summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.ja-label { font-weight: 700; letter-spacing: 0.01em; color: var(--text); transition: color 0.2s ease; }
+.ja-count, .ja-unit { font-weight: 700; color: var(--gold-ink); }
+.ja-list { margin-top: 10px; display: flex; flex-direction: column; gap: 9px; }
+.ja-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.ja-date b { color: var(--text); font-weight: 700; }
+.ja-links { display: inline-flex; flex-wrap: wrap; gap: 12px; }
+.ja-links a {
+  color: var(--gold-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 147, 82, 0.45);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.ja-links a:hover { color: var(--forest); border-color: var(--forest); }
+.ja-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 560px) {
+  .ja-list li { font-size: 0.8438rem; gap: 3px 12px; }
+  .ja-links { gap: 14px; }
+  .ja-links a { min-height: 24px; display: inline-flex; align-items: center; }
 }
 
 /* ---------- Print: 주보 A4 2장 ---------- */
