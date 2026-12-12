@@ -23,7 +23,7 @@
 | 그림 | `bulletin_1.png` 1080×**2560**(1면에 기도문이 들어가 570px 길어짐) · `bulletin_2.png` 1080×**1875** · `bulletin.pdf` 2쪽 |
 | 설교 삽화 | `assets/sermon-art-2026-12-13.jpg`(1200×900 · 4:3 · 434KB · 샤갈풍) — 초록·크림·금 스테인드글라스, 금빛 옷을 입은 그리스도와 비둘기, 낡은 검은 옷을 벗어 버리고 새 옷을 입는 사람, 포도송이 테두리 |
 | 본문 낭독 | `assets/audio/week-word.mp3?v=2` — `ko-KR-SunHiNeural --rate=-10%`, 52.7초(`약 1분`) |
-| 캐시 버스팅 | 주보 그림·PDF `?v=53`, `main.js?v=26`, `styles.css?v=29`, `week-word.mp3?v=2`, `sw.js VERSION = v1-2026-12-13` |
+| 캐시 버스팅 | 주보 그림·PDF `?v=53`, `main.js?v=26`, `styles.css?v=30`, `week-word.mp3?v=2`, `sw.js VERSION = v1-2026-12-13.2` |
 
 **코코가 전해 온 점검 3건**
 

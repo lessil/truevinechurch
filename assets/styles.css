@@ -2579,10 +2579,13 @@ cite { font-style: normal; }
   .bento--week > .bcard { min-height: 0; }
   .bcard { padding: 22px 20px 24px; border-radius: var(--r-card); }
 
-  .player { flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: 20px; }
-  .pl-main { flex: 1 1 auto; min-height: 48px; padding: 0 16px 0 13px; font-size: 0.9375rem; }
-  .eq { padding: 0 2px; }
-  .pl-stop { min-height: 44px; padding: 0 12px 0 10px; }
+  /* 플레이어 — 재생 버튼이 카드 폭을 다 차지하지 않게 자연폭으로 두고(부담 없는 크기),
+     정지 버튼이 다음 줄로 밀리지 않도록 줄바꿈을 막습니다. 좁은 화면에서는 장식인
+     이퀄라이저를 접어 한 줄을 지킵니다. */
+  .player { flex-wrap: nowrap; gap: 8px; padding: 6px; border-radius: 20px; }
+  .pl-main { flex: 0 1 auto; min-height: 46px; padding: 0 14px 0 12px; gap: 8px; font-size: clamp(0.8125rem, 3.6vw, 0.9375rem); }
+  .eq { display: none; }
+  .pl-stop { flex: none; min-height: 44px; padding: 0 11px 0 9px; }
   .pl-status { font-size: 0.8125rem; }
 
   .sum-card { padding: 22px 20px 24px; }
@@ -2649,6 +2652,14 @@ cite { font-style: normal; }
   .textsize { padding: 0; justify-content: center; }
   .hero-actions .lbl-full { display: none; }
   .hero-actions .lbl-short { display: inline; }
+}
+
+/* 아주 좁은 화면(320~360px) — 플레이어는 여백만 줄여 한 줄 유지 */
+@media (max-width: 360px) {
+  .player { gap: 6px; padding: 5px; }
+  .pl-main { padding: 0 13px 0 11px; gap: 7px; }
+  .pl-stop { padding: 0 9px 0 8px; font-size: 0.75rem; }
+  .pl-stop svg { width: 13px; height: 13px; }
 }
 
 /* 아주 작은 화면(아이폰SE 1세대 등) — 히어로가 상단 바 아래로 넘치지 않도록 */
