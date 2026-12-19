@@ -25,7 +25,7 @@
 | 설교 삽화 | `assets/sermon-art-2026-12-20.jpg`(1200×900 · 4:3 · 396KB · 샤갈풍) — 별빛 코발트 스테인드글라스 밤하늘, 금빛 옷과 초록 망토를 입은 그리스도가 나무 문을 두드리고 문의 하트 창으로 따뜻한 금빛이 새어 나오며, 흰 비둘기·큰 별·포도넝쿨·베들레헴 언덕과 양들 |
 | 본문 낭독 | `assets/audio/week-word.mp3?v=3` — `ko-KR-SunHiNeural --rate=-10%`, 55.2초(`약 1분`) |
 | 지난 주보 | **2026-12-13(50호, 1·2면+PDF)** 를 `assets/bulletin-archive/2026-12-13/`에 보관 — 보관함은 3주 |
-| 캐시 버스팅 | 주보 그림·PDF `?v=55`, `main.js?v=27`, `styles.css?v=32`, `week-word.mp3?v=3`, `sw.js VERSION = v1-2026-12-20` |
+| 캐시 버스팅 | 주보 그림·PDF `?v=55`, `main.js?v=27`, `styles.css?v=33`, `week-word.mp3?v=3`, `sw.js VERSION = v1-2026-12-20` |
 
 **성탄 인사 배너(`work/truevine-christmas-draft/`)는 붙이지 않았습니다.** 초안의 인사말은 목사님 승인 전 문구이고(초안 체크리스트 1번), 51호 교회소식 2번이 `절기를 외적으로 크게 드러내기보다 예배의 본질에 집중`한다고 밝혀 축하 배너와 방향이 맞지 않습니다. 히어로의 예배당 사진·트리 반짝임과 12월 묵상 말씀은 그대로입니다.
 
@@ -349,7 +349,7 @@ README.md
 | 주보 전문 머리 한 줄 | `<span class="num">2026. 12. 20</span> 성탄예배` | 1 |
 | 확대 뷰어 제목 위 | `주보 <span class="num">2026. 12. 20</span> · 제<span class="num">26</span>권 <span class="num">51</span>호` | 1 |
 | 주보 그림 설명(alt) | `2026년 12월 20일 주보 1면` / `2면` | index.html 3곳 + `assets/main.js` 1곳 |
-| 주보 그림 경로 | `assets/bulletin_1.png?v=55` · `_2.png?v=55` · `bulletin.pdf?v=55` (지난 주 캐시를 피하려고 호수로 올립니다) | index.html 6곳 + `assets/main.js` 2곳 |
+| 주보 그림 경로 | `assets/bulletin_1.png?v=55` · `_2.png?v=55` · `bulletin.pdf?v=55` (지난 주 캐시를 피하려고 호수로 올립니다) | index.html 5곳 + `assets/main.js` 2곳 |
 
 > 그림을 덮어쓰기 **전에** `assets/bulletin-archive/YYYY-MM-DD/`(1면·2면·PDF)로 한 벌 복사해 두고, 주보 섹션 맨 아래 `지난 주보` 목록에 그 주를 한 줄 더합니다(2026-12-13부터).
 

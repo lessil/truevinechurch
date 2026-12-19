@@ -1199,6 +1199,7 @@ cite { font-style: normal; }
 }
 .sum-meta { margin-top: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); word-break: keep-all; }
 .sum-meta .dot, .sum-when .dot { margin-inline: 8px; color: var(--gold-ink); }
+.sum-meta .sum-preacher { display: inline-block; white-space: nowrap; } /* 「설교 오국희 목사」가 줄 끝에서 '목사'만 떨어지지 않게 한 덩어리로 */
 .sum-verse {
   margin: clamp(16px, 2vw, 22px) 0;
   padding-left: 16px;
