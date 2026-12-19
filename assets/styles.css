@@ -1197,7 +1197,7 @@ cite { font-style: normal; }
   /* 2026-12-13: 최대 2.1rem→1.85rem — 「그리스도의 형상을 따라 새롭게」(폭 489px@33.6px)가
      PC 카드 안쪽 456px에 한 줄로 들어오도록(29.6px에서 431px). 761~980px 태블릿 폭은 두 줄. */
 }
-.sum-meta { margin-top: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); }
+.sum-meta { margin-top: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); word-break: keep-all; }
 .sum-meta .dot, .sum-when .dot { margin-inline: 8px; color: var(--gold-ink); }
 .sum-verse {
   margin: clamp(16px, 2vw, 22px) 0;
