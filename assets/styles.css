@@ -1221,6 +1221,17 @@ cite { font-style: normal; }
   color: var(--gold-ink);
   vertical-align: 2px;
 }
+/* 2026-12-20(51호) — 본문이 여러 책에 걸칠 때(골 2:16 · 갈 4:10 · 계 3:20) 책 이름까지 붙여 표시 */
+.sum-verse .vref {
+  display: inline-block;
+  min-width: 44px;
+  margin-right: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+  vertical-align: 2px;
+  white-space: nowrap;
+}
 .sum-when {
   margin-top: auto;
   padding-top: 16px;
@@ -1526,6 +1537,72 @@ cite { font-style: normal; }
   color: var(--forest);
 }
 .wj-closing cite { display: block; margin-top: 7px; font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; color: var(--gold-ink); }
+
+/* 2026-12-20(제26권 51호 · 성탄예배) — 큰 글씨 판 맨 위 기도문 */
+.wj-season-prayer {
+  grid-column: 1 / -1;
+  padding: clamp(22px, 2.6vw, 30px) clamp(18px, 2.6vw, 32px) clamp(24px, 2.8vw, 32px);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(120% 130% at 50% 0%, rgba(184, 147, 82, 0.13) 0%, transparent 56%),
+    var(--white);
+  box-shadow: var(--sh-card);
+  text-align: center;
+}
+.wj-sp-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold-ink); }
+.wj-sp-title {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.wj-sp-rule {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.wj-sp-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+}
+.wj-sp-body {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 오늘의 본문 — 여러 책·절이 한 줄에 길게 늘어설 때 자연스럽게 줄바꿈 */
+.wj-h-row--long { flex-wrap: wrap; }
+.wj-h-row--long .wj-ref-strong { white-space: normal; }
+.wj-vref {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--gold-ink);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
 
 .bulletin-print { display: none; }
 
