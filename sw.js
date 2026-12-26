@@ -9,7 +9,7 @@
      GitHub Pages 서브패스(/truevinechurch/)에서도 그대로 동작합니다.
    ============================================================ */
 
-var VERSION = 'v1-2026-12-27.3';
+var VERSION = 'v1-2026-12-27.4';
 var CACHE_NAME = 'tvc-' + VERSION;
 var CACHE_PREFIX = 'tvc-';
 var MAX_ENTRIES = 80; /* 캐시가 끝없이 불어나지 않도록 하는 넉넉한 상한 */
