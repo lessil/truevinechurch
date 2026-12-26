@@ -100,7 +100,7 @@
   var shareJubo = $('shareJubo');
   if (shareJubo) {
     shareJubo.addEventListener('click', function () {
-      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2026. 12. 20) · 제26권 51호', '이번 주 주보 주소가 복사되었습니다');
+      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2026. 12. 27) · 제26권 52호', '이번 주 주보 주소가 복사되었습니다');
     });
   }
 
@@ -815,8 +815,8 @@
       page = n;
       errBox.hidden = true;
       img.hidden = false;
-      img.src = 'assets/bulletin_' + n + '.png?v=56';
-      img.alt = '주보 ' + n + '면 — 2026년 12월 20일';
+      img.src = 'assets/bulletin_' + n + '.png?v=57';
+      img.alt = '주보 ' + n + '면 — 2026년 12월 27일';
       title.innerHTML = '주보 <span class="num">' + n + '</span>면';
       pageBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.dataset.page) === n));
@@ -952,7 +952,7 @@
 
       if (canPrint) { window.print(); return; }
 
-      var url = 'assets/bulletin.pdf?v=56';
+      var url = 'assets/bulletin.pdf?v=57';
       var w = null;
       try { w = window.open(url, '_blank'); } catch (err) { w = null; }
       if (!w) window.location.href = url;
@@ -1629,5 +1629,231 @@
         first.focus();
       }
     });
+  })();
+
+  /* ---------------- 2027 새해 말씀 뽑기 (말씀 뽑기 버튼 · 로고 5번 탭 이스터 에그) ---------------- */
+  (function verseDraw() {
+    var modal = $('verseModal');
+    if (!modal) return;
+    var panel = modal.querySelector('.vm-panel');
+    var closeBtn = $('verseClose');
+    var againBtn = $('verseAgain');
+    var copyBtn = $('verseCopy');
+    var card = $('verseCard');
+    var refEl = $('verseRef');
+    var textEl = $('verseText');
+    var tagEl = $('verseTag');
+    var canvas = $('verseSparks');
+    var triggerBtn = $('verseDrawBtn');
+    var brandMark = doc.querySelector('.brand-mark');
+
+    /* 성경전서 개역개정판(대한성서공회) 본문 그대로 — 19구절 */
+    var VERSES = [
+      { ref: '갈라디아서 4:19', tag: '2027 새해 표어', text: '나의 자녀들아 너희 속에 그리스도의 형상을 이루기까지 다시 너희를 위하여 해산하는 수고를 하노니' },
+      { ref: '골로새서 3:9-10', tag: '2027년 1월 묵상 말씀', text: '너희가 서로 거짓말을 하지 말라 옛 사람과 그 행위를 벗어 버리고 새 사람을 입었으니 이는 자기를 창조하신 이의 형상을 따라 지식에까지 새롭게 하심을 입은 자니라' },
+      { ref: '야고보서 4:10', tag: '', text: '주 앞에서 낮추라 그리하면 주께서 너희를 높이시리라' },
+      { ref: '요한복음 15:5', tag: '', text: '나는 포도나무요 너희는 가지라 그가 내 안에, 내가 그 안에 거하면 사람이 열매를 많이 맺나니 나를 떠나서는 너희가 아무 것도 할 수 없음이라' },
+      { ref: '시편 23:1', tag: '', text: '여호와는 나의 목자시니 내게 부족함이 없으리로다' },
+      { ref: '잠언 3:5-6', tag: '', text: '너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라' },
+      { ref: '빌립보서 4:13', tag: '', text: '내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라' },
+      { ref: '이사야 41:10', tag: '', text: '두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라' },
+      { ref: '로마서 8:28', tag: '', text: '우리가 알거니와 하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라' },
+      { ref: '여호수아 1:9', tag: '', text: '내가 네게 명령한 것이 아니냐 강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라' },
+      { ref: '마태복음 11:28', tag: '', text: '수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라' },
+      { ref: '데살로니가전서 5:16-18', tag: '', text: '항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라' },
+      { ref: '시편 121:1-2', tag: '', text: '내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올까 나의 도움은 천지를 지으신 여호와에게서로다' },
+      { ref: '예레미야 29:11', tag: '', text: '여호와의 말씀이니라 너희를 향한 나의 생각을 내가 아나니 평안이요 재앙이 아니니라 너희에게 미래와 희망을 주는 것이니라' },
+      { ref: '시편 119:105', tag: '', text: '주의 말씀은 내 발에 등이요 내 길에 빛이니이다' },
+      { ref: '요한복음 14:27', tag: '', text: '평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라 너희는 마음에 근심하지도 말고 두려워하지도 말라' },
+      { ref: '마태복음 6:33', tag: '', text: '그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라' },
+      { ref: '시편 46:1', tag: '', text: '하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라' },
+      { ref: '시편 118:24', tag: '', text: '이 날은 여호와께서 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다' }
+    ];
+
+    var lastIdx = -1;
+    var current = null;
+    var lastFocus = null;
+
+    function pick() {
+      var i;
+      do { i = Math.floor(Math.random() * VERSES.length); } while (VERSES.length > 1 && i === lastIdx);
+      lastIdx = i;
+      return VERSES[i];
+    }
+
+    function render(v, animate) {
+      current = v;
+      refEl.textContent = v.ref;
+      textEl.textContent = '“' + v.text + '”';
+      if (tagEl) {
+        tagEl.textContent = v.tag || '';
+        tagEl.hidden = !v.tag;
+      }
+      if (animate) {
+        card.classList.remove('is-drawn');
+        void card.offsetWidth;
+        card.classList.add('is-drawn');
+      }
+    }
+
+    function copyString(v) {
+      var lines = [];
+      if (v.tag) lines.push('[' + v.tag + ']');
+      lines.push('“' + v.text + '”');
+      lines.push(v.ref + ' · 개역개정');
+      lines.push('참포도나무교회 · 2027 새해 말씀 뽑기');
+      return lines.join('\n');
+    }
+
+    /* ---- 은은한 황금빛 폭죽/반짝임 (캔버스 파티클) ---- */
+    var sparks = [];
+    var sparkRaf = 0;
+    var sparkLast = 0;
+    var sparkCtx = canvas ? canvas.getContext('2d') : null;
+
+    function sizeCanvas() {
+      if (!canvas) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      if (sparkCtx) sparkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnSparks(count, strong) {
+      if (!canvas || reduceMQ.matches) return;
+      var W = window.innerWidth, H = window.innerHeight;
+      var cx = W / 2, cy = H * (strong ? 0.34 : 0.42);
+      var colors = ['#F6DFAE', '#EBC47C', '#FFF4D8', '#D9AE5E', '#F0D3A0'];
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var sp = (strong ? 1.6 : 0.9) + Math.random() * (strong ? 2.8 : 1.6);
+        sparks.push({
+          x: cx + (Math.random() - 0.5) * (strong ? W * 0.34 : W * 0.2),
+          y: cy + (Math.random() - 0.5) * (strong ? 90 : 50),
+          vx: Math.cos(ang) * sp * 60,
+          vy: Math.sin(ang) * sp * 60 - (strong ? 40 : 20),
+          life: 0.9 + Math.random() * 0.7,
+          age: 0,
+          r: (strong ? 1.4 : 1) + Math.random() * 1.8,
+          c: colors[(Math.random() * colors.length) | 0]
+        });
+      }
+      if (!sparkRaf) sparkRaf = window.requestAnimationFrame(sparkFrame);
+    }
+
+    function sparkFrame(t) {
+      sparkRaf = 0;
+      if (!sparkCtx) return;
+      var dt = sparkLast ? Math.min(0.05, (t - sparkLast) / 1000) : 0.016;
+      sparkLast = t;
+      sparkCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var alive = [];
+      for (var i = 0; i < sparks.length; i++) {
+        var s = sparks[i];
+        s.age += dt;
+        if (s.age >= s.life) continue;
+        s.vy += 60 * dt;
+        s.vx *= 0.985;
+        s.vy *= 0.985;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        var k = 1 - s.age / s.life;
+        sparkCtx.globalAlpha = Math.max(0, k) * 0.9;
+        sparkCtx.fillStyle = s.c;
+        sparkCtx.beginPath();
+        sparkCtx.arc(s.x, s.y, s.r * (0.4 + k * 0.8), 0, Math.PI * 2);
+        sparkCtx.fill();
+        alive.push(s);
+      }
+      sparkCtx.globalAlpha = 1;
+      sparks = alive;
+      if (sparks.length) {
+        sparkRaf = window.requestAnimationFrame(sparkFrame);
+      } else {
+        sparkLast = 0;
+        sparkCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function openModal(trigger, easter) {
+      lastFocus = trigger || doc.activeElement;
+      render(pick(), false);
+      modal.hidden = false;
+      root.classList.add('verse-lock');
+      if (canvas) sizeCanvas();
+      if (easter) {
+        spawnSparks(90, true);
+        window.setTimeout(function () { spawnSparks(46, false); }, 380);
+      } else {
+        spawnSparks(26, false);
+      }
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      root.classList.remove('verse-lock');
+      sparks = [];
+      if (sparkCtx) sparkCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      lastFocus = null;
+    }
+
+    if (triggerBtn) triggerBtn.addEventListener('click', function () { openModal(triggerBtn, false); });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-vm-close')) closeModal();
+    });
+    if (againBtn) againBtn.addEventListener('click', function () {
+      render(pick(), true);
+      spawnSparks(18, false);
+    });
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      if (!current) return;
+      Promise.resolve(copyText(copyString(current))).then(function (ok) {
+        toast(ok === false ? '복사하지 못했습니다. 길게 눌러 선택해 주세요.' : '말씀이 복사되었습니다. 카톡에 붙여 나눠 보세요.');
+      });
+    });
+
+    doc.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      var items = panel.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      var list = Array.prototype.filter.call(items, function (el) { return !el.disabled && el.offsetParent !== null; });
+      if (!list.length) return;
+      var first = list[0];
+      var last = list[list.length - 1];
+      if (e.shiftKey && (doc.activeElement === first || !panel.contains(doc.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && doc.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () { if (!modal.hidden && canvas) sizeCanvas(); });
+
+    /* 로고 5번 탭 — 은은한 황금빛 폭죽과 함께 같은 말씀 뽑기 모달 (이스터 에그) */
+    if (brandMark) {
+      var taps = 0, tapTimer = 0;
+      brandMark.addEventListener('click', function (e) {
+        taps += 1;
+        brandMark.classList.remove('is-tap');
+        void brandMark.offsetWidth;
+        brandMark.classList.add('is-tap');
+        window.clearTimeout(tapTimer);
+        tapTimer = window.setTimeout(function () { taps = 0; }, 2400);
+        if (taps >= 5) {
+          taps = 0;
+          window.clearTimeout(tapTimer);
+          e.preventDefault();
+          e.stopPropagation();
+          openModal(brandMark, true);
+        }
+      });
+    }
   })();
 })();

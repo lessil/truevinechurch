@@ -46,6 +46,10 @@
   --gold-deep: #8A6A2C;
   --gold-ink: #6B4F1F;
   --wine: #5E1F28;
+  /* plum — 2027 새해 표어 · 말씀 뽑기 (주보 플럼 계열) */
+  --plum: #5B3651;
+  --plum-ink: #3A2238;
+  --plum-soft: #8B6C90;
   /* text — 7:1 이상 고대비 */
   --ink: #12180F;
   --text: #3A423A;
@@ -1188,14 +1192,16 @@ cite { font-style: normal; }
 .sum-title {
   margin-top: clamp(14px, 1.8vw, 20px);
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.6rem, 2.4vw, 1.7rem);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.028em;
   color: var(--ink);
   text-wrap: balance;   /* 긴 제목이 두 줄이 될 때 한 글자만 남는 꺾임 방지 */
   /* 2026-12-13: 최대 2.1rem→1.85rem — 「그리스도의 형상을 따라 새롭게」(폭 489px@33.6px)가
-     PC 카드 안쪽 456px에 한 줄로 들어오도록(29.6px에서 431px). 761~980px 태블릿 폭은 두 줄. */
+     PC 카드 안쪽 456px에 한 줄로 들어오도록(29.6px에서 431px). 761~980px 태블릿 폭은 두 줄.
+     2026-12-27(52호): 「주 앞에서 낮출 때 높이시는 하나님」(14자)이 1440px 카드 안쪽 456px에
+     한 줄로 들어오도록 최대 1.85rem→1.7rem(27.2px에서 432px, 여유 5%). */
 }
 .sum-meta { margin-top: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--text); word-break: keep-all; }
 .sum-meta .dot, .sum-when .dot { margin-inline: 8px; color: var(--gold-ink); }
@@ -2671,7 +2677,9 @@ cite { font-style: normal; }
      320~390px에서도 두 줄로 꺾이지 않고 한 줄에 들어오게 한다. 글자 폭 14.35px/1px 로 실측해 여유 3% 이상(320→15.1px · 360→17.8px · 390→19.8px).
      글자 수가 더 긴 제목은 text-wrap: balance로 두 줄을 고르게 나눈다. */
   .sum-title {
-    font-size: clamp(0.9375rem, 6.77vw - 6.6px, 1.6rem);
+    /* 2026-12-27(52호) 「주 앞에서 낮출 때 높이시는 하나님」(14자) — 390→18.2px · 360→16.4px ·
+       320→14.1px 모두 카드 안쪽(308/278/238px)에 한 줄(여유 6% 이상)로 들어오도록 다시 잡음. */
+    font-size: clamp(0.875rem, 5.9vw - 4.8px, 1.55rem);
     letter-spacing: -0.04em;
   }
   .sum-verse p { font-size: 1rem; }
@@ -3474,4 +3482,267 @@ html.install-lock { overflow: hidden; }
     print-color-adjust: exact;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================================
+   2026-12-27 (제26권 52호 · 송구영신예배) — 2027 새해 표어 띠 · 새해 말씀 뽑기
+   플럼 · 크림 · 골드
+   ============================================================ */
+
+/* ---------- 2027 새해 표어 띠 ---------- */
+.motto--newyear {
+  background:
+    radial-gradient(72% 130% at 90% -10%, rgba(139, 108, 144, 0.16) 0%, transparent 62%),
+    linear-gradient(180deg, #FBF7EE 0%, #F4ECE3 100%);
+  border-top: 1px solid rgba(184, 147, 82, 0.26);
+  border-bottom: 1px solid var(--line-gold);
+}
+.motto--newyear .m-label { color: var(--plum); }
+.motto--newyear .motto-rule { background: linear-gradient(180deg, var(--plum-soft), rgba(139, 108, 144, 0.12)); }
+.motto-body { min-width: 0; }
+.motto-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--plum-ink);
+  text-wrap: pretty;
+}
+.motto--newyear .motto-text { margin-top: 10px; }
+.motto-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: clamp(16px, 2.1vw, 24px);
+}
+.motto-cta-note { font-size: 0.9375rem; line-height: 1.6; color: var(--text-2); }
+
+.btn--motto {
+  min-height: 58px;
+  padding: 0 28px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #EBD2A4 0%, #CBA562 100%);
+  border: 1px solid rgba(138, 106, 44, 0.38);
+  color: #2A1B2E;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(138, 106, 44, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+.btn--motto:hover {
+  background: linear-gradient(135deg, #F3DCB2 0%, #D4AE6B 100%);
+  box-shadow: 0 14px 30px rgba(138, 106, 44, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.66);
+  transform: translateY(-1px);
+}
+.btn--motto:active { transform: translateY(0); }
+.btn--motto[hidden] { display: none !important; }
+
+/* 로고 5번 탭 반응 — 짧은 반짝임 */
+.brand-mark.is-tap img { animation: brandTap 0.42s ease; }
+@keyframes brandTap {
+  0% { transform: scale(1); filter: brightness(1); }
+  40% { transform: scale(1.14); filter: brightness(1.22); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* ---------- 작은 글씨 웹주보: 2027 새해 표어 · 1월 묵상 말씀 ---------- */
+.wj-motto {
+  grid-column: 1 / -1;
+  padding: clamp(18px, 2.2vw, 24px) clamp(18px, 2.6vw, 30px) clamp(20px, 2.4vw, 26px);
+  border: 1px solid rgba(139, 108, 144, 0.28);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(110% 130% at 88% -10%, rgba(139, 108, 144, 0.16) 0%, transparent 58%),
+    linear-gradient(175deg, #FFFFFF 0%, #FBF6EC 100%);
+  box-shadow: var(--sh-card);
+  text-align: center;
+}
+.wj-motto-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; color: var(--plum); }
+.wj-motto-title {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--plum-ink);
+}
+.wj-motto-ref { margin-top: 4px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; color: var(--gold-ink); }
+.wj-motto-text {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.wj-med--next {
+  background: #F4F0F1;
+  border-color: rgba(139, 108, 144, 0.20);
+}
+.wj-med--next .wj-h { color: var(--plum-ink); }
+
+/* ---------- 2027 새해 말씀 뽑기 모달 ---------- */
+.verse-modal[hidden] { display: none !important; }
+.verse-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 380;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 4vw, 32px);
+}
+.vm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 13, 26, 0.62);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: imFade 0.26s ease both;
+}
+.vm-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+.vm-panel {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(28px, 4.4vw, 40px) clamp(18px, 4.4vw, 36px) clamp(20px, 3.6vw, 28px);
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(184, 147, 82, 0.5);
+  background:
+    radial-gradient(120% 80% at 50% -12%, rgba(139, 108, 144, 0.22) 0%, transparent 56%),
+    linear-gradient(180deg, #FCF9F2 0%, #F5EDE2 100%);
+  box-shadow: 0 34px 80px rgba(18, 10, 22, 0.5), 0 2px 6px rgba(18, 10, 22, 0.25);
+  animation: imRise 0.34s var(--ease-out) both;
+}
+.vm-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.vm-close svg { width: 18px; height: 18px; }
+.vm-close:hover { background: #FFFFFF; border-color: var(--plum); color: var(--plum-ink); }
+.vm-head { text-align: center; padding-top: 4px; }
+.vm-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; color: var(--gold-ink); }
+.vm-title {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--plum-ink);
+}
+.vm-desc { margin-top: 6px; font-size: 0.9375rem; line-height: 1.7; color: var(--text-2); word-break: keep-all; }
+
+.vm-card {
+  position: relative;
+  margin-top: clamp(16px, 2.4vw, 22px);
+  padding: clamp(22px, 3.4vw, 32px) clamp(16px, 3.2vw, 30px) clamp(20px, 3vw, 28px);
+  border-radius: 22px;
+  border: 1px solid rgba(184, 147, 82, 0.44);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(139, 108, 144, 0.16) 0%, transparent 56%),
+    linear-gradient(170deg, #FFFFFF 0%, #FBF6EC 58%, #F5ECE4 100%);
+  box-shadow: 0 12px 30px rgba(58, 34, 56, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+.vm-card::before {
+  content: "“";
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  font-family: var(--serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: rgba(184, 147, 82, 0.34);
+  pointer-events: none;
+}
+.vm-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(139, 108, 144, 0.14);
+  border: 1px solid rgba(139, 108, 144, 0.26);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--plum-ink);
+}
+.vm-card-tag[hidden] { display: none !important; }
+.vm-card-ref {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-ink);
+}
+.vm-card-tag + .vm-card-ref { margin-top: 8px; }
+.vm-card-text {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(1.3125rem, 1vw + 1rem, 1.75rem);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: -0.014em;
+  color: var(--plum-ink);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.vm-card.is-drawn { animation: vmCardIn 0.5s var(--ease-out) both; }
+@keyframes vmCardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.vm-actions { display: flex; gap: 10px; margin-top: clamp(16px, 2.2vw, 20px); }
+.vm-actions .btn { flex: 1 1 0; min-height: 54px; padding: 0 12px; font-size: 1rem; border-radius: 16px; }
+.vm-actions .btn svg { width: 18px; height: 18px; }
+.vm-foot { margin-top: 12px; text-align: center; font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+.verse-modal :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+html.verse-lock { overflow: hidden; }
+
+@media (max-width: 520px) {
+  .vm-actions { flex-direction: column; }
+  .vm-actions .btn { width: 100%; }
+  .motto--newyear .motto-cta .btn--motto { width: 100%; }
+}
+@media (max-width: 760px) {
+  .motto--newyear { padding-block: 0; }
+  .motto-title { font-size: clamp(1.375rem, 5.8vw, 1.75rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verse-modal .vm-backdrop,
+  .verse-modal .vm-panel,
+  .verse-modal .vm-card.is-drawn,
+  .brand-mark.is-tap img { animation: none !important; }
+}
+@media print {
+  .verse-modal { display: none !important; }
+  .motto--newyear { display: none !important; }
 }
