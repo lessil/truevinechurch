@@ -637,7 +637,7 @@
   })();
 
   /* ---------------- 말씀 낭독 플레이어 (성우 음성 MP3) ---------------- */
-  /* 두 낭독(12월 묵상 말씀 · 이번 주 설교 본문)이 겹쳐 재생되지 않도록
+  /* 두 낭독(1월 묵상 말씀 · 이번 주 설교 본문)이 겹쳐 재생되지 않도록
      한쪽을 누르면 다른 쪽은 스스로 멈춥니다. */
   (function players() {
     var live = [];
@@ -765,11 +765,11 @@
       });
     }
 
-    /* ① 12월 묵상 말씀 (이번 주 · 말씀 섹션) */
+    /* ① 1월 묵상 말씀 (이번 주 · 말씀 섹션) */
     init({
       btn: 'listenBtn', stopBtn: 'stopBtn', box: 'player',
       label: 'listenLabel', status: 'playerStatus', audio: 'wordAudio',
-      part: '12월 묵상 말씀', src: 'assets/audio/month-word.mp3', play: '오늘의 말씀 듣기'
+      part: '1월 묵상 말씀', src: 'assets/audio/month-word.mp3', play: '오늘의 말씀 듣기'
     });
 
     /* ② 이번 주 설교 본문 (주보 섹션 · 이번 주 설교 카드) */

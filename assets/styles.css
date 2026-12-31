@@ -576,7 +576,8 @@ cite { font-style: normal; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 48%;
+  /* 2027 새해 사진(hero-newyear.jpg)은 원목 십자가가 가운데(50%) 있어, 좁은 화면에서도 십자가가 중심에 오도록 50% */
+  object-position: 50% 48%;
 }
 .hero-scrim {
   position: absolute;
@@ -3579,11 +3580,6 @@ html.install-lock { overflow: hidden; }
   color: var(--ink);
   word-break: keep-all;
 }
-.wj-med--next {
-  background: #F4F0F1;
-  border-color: rgba(139, 108, 144, 0.20);
-}
-.wj-med--next .wj-h { color: var(--plum-ink); }
 
 /* ---------- 2027 새해 말씀 뽑기 모달 ---------- */
 .verse-modal[hidden] { display: none !important; }
