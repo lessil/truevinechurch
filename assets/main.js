@@ -100,7 +100,7 @@
   var shareJubo = $('shareJubo');
   if (shareJubo) {
     shareJubo.addEventListener('click', function () {
-      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2026. 12. 27) · 제26권 52호', '이번 주 주보 주소가 복사되었습니다');
+      sharePage('참포도나무교회 이번 주 주보', '참포도나무교회 이번 주 주보 (2027. 1. 3) · 제26권 53호', '이번 주 주보 주소가 복사되었습니다');
     });
   }
 
@@ -251,6 +251,7 @@
   window.addEventListener('resize', onScroll, { passive: true });
 
   /* ---------------- 히어로 Canvas 파티클 ---------------- */
+  /* 금빛 보케 + 손끝 입자만 그립니다. (겨울 눈송이 파티클은 2027-01-03 53호에서 제거) */
   (function heroCanvas() {
     var cvs = $('heroCanvas');
     if (!cvs) return;
@@ -258,7 +259,7 @@
     if (!ctx) return;
 
     var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    var bokeh = [], snow = [], sparks = [], raf = 0, last = 0, visible = true;
+    var bokeh = [], sparks = [], raf = 0, last = 0, visible = true;
     var tx = 0, ty = 0, px = 0, py = 0;
     var sparkBudget = 0;
 
@@ -282,11 +283,6 @@
       [0.62, 'rgba(240, 196, 126, 0.16)'],
       [1, 'rgba(240, 196, 126, 0)']
     ]);
-    var flake = sprite(64, [
-      [0, 'rgba(255, 255, 255, 0.95)'],
-      [0.36, 'rgba(240, 248, 255, 0.55)'],
-      [1, 'rgba(230, 240, 255, 0)']
-    ]);
     var sparkSprite = sprite(64, [
       [0, 'rgba(255, 253, 245, 1)'],
       [0.2, 'rgba(255, 238, 200, 0.95)'],
@@ -298,10 +294,8 @@
 
     function seed() {
       bokeh = [];
-      snow = [];
       var small = W < 660;
       var nb = small ? 16 : (W < 1100 ? 26 : 38);
-      var ns = small ? 34 : (W < 1100 ? 56 : 84);
 
       for (var i = 0; i < nb; i++) {
         var right = Math.random() < 0.68;
@@ -316,38 +310,18 @@
           depth: rand(0.35, 1)
         });
       }
-      for (var j = 0; j < ns; j++) {
-        snow.push({
-          x: rand(0, W),
-          y: rand(-0.1 * H, H),
-          r: rand(0.7, small ? 2.1 : 2.6),
-          a: rand(0.16, 0.5),
-          vy: rand(9, 26),
-          ph: rand(0, Math.PI * 2),
-          sw: rand(0.4, 1.5),
-          depth: rand(0.15, 0.6)
-        });
-      }
     }
 
     function paint(t) {
       ctx.clearRect(0, 0, W, H);
 
-      var i, b, s;
+      var i, b;
       for (i = 0; i < bokeh.length; i++) {
         b = bokeh[i];
         var ox = Math.sin(b.ph) * 12 + px * 20 * b.depth;
         var oy = Math.cos(b.ph * 0.83) * 9 + py * 14 * b.depth;
         ctx.globalAlpha = b.a * (0.72 + 0.28 * Math.sin(b.ph * 2.1));
         ctx.drawImage(glow, b.x + ox - b.r, b.y + oy - b.r, b.r * 2, b.r * 2);
-      }
-      for (i = 0; i < snow.length; i++) {
-        s = snow[i];
-        var sx = s.x + Math.sin(s.ph) * 9 + px * 26 * s.depth;
-        var sy = s.y + py * 18 * s.depth;
-        var size = s.r * 6;
-        ctx.globalAlpha = s.a;
-        ctx.drawImage(flake, sx - size / 2, sy - size / 2, size, size);
       }
       for (i = 0; i < sparks.length; i++) {
         var k = sparks[i];
@@ -388,15 +362,6 @@
         b.y += b.vy * dts;
         if (b.y < -b.r) b.y = H + b.r;
         else if (b.y > H + b.r) b.y = -b.r;
-      }
-      for (i = 0; i < snow.length; i++) {
-        var s = snow[i];
-        s.ph += 0.0007 * dt * s.sw;
-        s.y += s.vy * dts;
-        s.x += Math.sin(s.ph) * 7 * dts;
-        if (s.y > H + 8) { s.y = -8; s.x = rand(0, W); }
-        if (s.x < -10) s.x = W + 10;
-        else if (s.x > W + 10) s.x = -10;
       }
       for (i = sparks.length - 1; i >= 0; i--) {
         var k = sparks[i];
@@ -815,8 +780,8 @@
       page = n;
       errBox.hidden = true;
       img.hidden = false;
-      img.src = 'assets/bulletin_' + n + '.png?v=58';
-      img.alt = '주보 ' + n + '면 — 2026년 12월 27일';
+      img.src = 'assets/bulletin_' + n + '.png?v=59';
+      img.alt = '주보 ' + n + '면 — 2027년 1월 3일';
       title.innerHTML = '주보 <span class="num">' + n + '</span>면';
       pageBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.dataset.page) === n));
@@ -952,7 +917,7 @@
 
       if (canPrint) { window.print(); return; }
 
-      var url = 'assets/bulletin.pdf?v=58';
+      var url = 'assets/bulletin.pdf?v=59';
       var w = null;
       try { w = window.open(url, '_blank'); } catch (err) { w = null; }
       if (!w) window.location.href = url;
